@@ -7,13 +7,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E4%BF%A5%E5%82%8C%E7%9B%B8%E4%BB%95%E5%B8%A5%E7%82%AE%E5%85%B5%E8%BB%8A%E9%A6%AC%E8%B1%A1%E5%A3%AB%E5%B0%87%E7%A0%B2%E5%8D%92%E6%A5%9A%E6%B2%B3%E6%BC%A2%E7%95%8C&display=swap">
 <style>
-/* VOICE everyday learning, warm and patient, like a teacher beside a wooden board
+/* VOICE everyday learning, warm and patient, like a teacher beside the board
    IDEA a lesson book that comes with a real board: each lesson is a page, the board is always the hero
-   PICTURE large wooden board with turned-wood pieces (cream faces, carved red or black characters)
-   COLOUR white paper, wood #e7bf7a, lacquer red #b3261e, ink black; green for good moves, amber for hints
+   PICTURE clean pale-blue board, white pieces with carved red or black characters
+   COLOUR white paper, blue #1d5fc4 for the interface, red #c62828 / black ink for the pieces; green for good moves, amber for hints
    TYPE Be Vietnam Pro for text, Noto Serif SC heavy for the carved characters
    LAYOUT board left and lesson panel right on wide screens; on phone title, board, controls, text */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110d);--ink:light-dark(#1d1914,#f3ede3);--mut:light-dark(#5e554a,#b9ae9e);--line:light-dark(#e8dfd0,#3a3128);--soft:light-dark(#f8f1e4,#221b14);--red:light-dark(#b3261e,#ff8b7b);--acc:light-dark(#8a4b0f,#f0b46a);--ok:light-dark(#11663f,#8fe0b4);--okbg:light-dark(#dff3e8,#123524);--bad:light-dark(#a3221a,#ff9d90);--badbg:light-dark(#fde4e1,#3d1512)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1424);--ink:light-dark(#0e1f36,#e5eefb);--mut:light-dark(#4f6280,#a6b6cd);--line:light-dark(#d9e4f3,#24344d);--soft:light-dark(#f0f6fe,#111d31);--pri:light-dark(#1d5fc4,#79acff);--hdr:light-dark(#1d5fc4,#13294d);--red:light-dark(#c62828,#ff8b7b);--acc:light-dark(#9a5b00,#f0b46a);--ok:light-dark(#11663f,#8fe0b4);--okbg:light-dark(#dff3e8,#123524);--bad:light-dark(#a3221a,#ff9d90);--badbg:light-dark(#fde4e1,#3d1512)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
@@ -24,39 +24,39 @@ h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 8px;font-weight:7
 h3{font-size:18px;margin:16px 0 6px;font-weight:600}
 p{margin:0 0 12px}
 .lead{color:var(--mut);max-width:64ch}
-.top{background:var(--soft);border-bottom:1px solid var(--line)}
+.top{background:var(--hdr);color:#fff;border-bottom:1px solid var(--line)}.top .lead{color:rgba(255,255,255,.88)}.top .nav a{border-color:transparent}.top .seg{border-color:rgba(255,255,255,.45)}.top .seg button{background:rgba(255,255,255,.1);color:#fff}.top .seg button[aria-pressed=true]{background:#fff;color:#1d5fc4;font-weight:600}.top .nav a.go{background:transparent;color:#fff;border:1.5px solid #fff;font-weight:600}.top .nav a.go:hover{background:rgba(255,255,255,.14)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
 .nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--bg);padding:8px 14px;border-radius:999px;font-size:15px;display:inline-block}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:auto}
 .seg button{font:inherit;font-size:14px;border:0;background:var(--bg);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.seg button[aria-pressed=true]{background:var(--pri);color:#fff}
 .two{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:16px}
 .board{width:100%;max-width:460px;display:block;touch-action:manipulation;user-select:none}
 .sticky{position:sticky;top:10px}
 .alt{background:var(--soft);border-block:1px solid var(--line)}
-.kicker{color:var(--red);font-weight:600;font-size:15px;margin:0 0 4px}
+.kicker{color:var(--pri);font-weight:600;font-size:15px;margin:0 0 4px}
 .list{display:grid;gap:8px}
 .item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
 .item b{display:block;font-weight:600}
 .item small{display:block;color:var(--mut);font-size:14px;line-height:1.45}
-.item[aria-pressed=true]{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red);background:var(--soft)}
+.item[aria-pressed=true]{border-color:var(--pri);box-shadow:inset 4px 0 0 var(--pri);background:var(--soft)}
 .item svg{flex:none}
-button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 .grp{font-size:14px;color:var(--mut);font-weight:600;margin:14px 0 6px}
 .pill{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap}
 .tot,.thang{background:var(--okbg);color:var(--ok)}.nhe{background:light-dark(#fdf0d9,#3a2a0e);color:var(--acc)}.hoa{background:light-dark(#e6eef8,#14243a);color:light-dark(#1f4f86,#9cc3f0)}.manh{background:light-dark(#fdf0d9,#3a2a0e);color:var(--acc)}.loi{background:var(--badbg);color:var(--bad)}.can{background:var(--soft);color:var(--mut);border:1px solid var(--line)}.xau{background:var(--badbg);color:var(--bad)}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .ctl button{font:inherit;font-size:15px;min-height:44px;min-width:64px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.ctl button.main{background:var(--red);border-color:var(--red);color:#fff}
+.ctl button.main{background:var(--pri);border-color:var(--pri);color:#fff}
 .say{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:15.5px;min-height:3.4em}
 .say.ok{background:var(--okbg);border-color:transparent;color:var(--ok)}.say.no{background:var(--badbg);border-color:transparent;color:var(--bad)}
 .moves{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:3px 6px;margin:12px 0;font-size:15px}
 .moves .n{color:var(--mut);padding:6px 2px;text-align:right}
 .mv{font:inherit;text-align:left;border:1px solid transparent;background:none;color:inherit;border-radius:8px;padding:6px 8px;cursor:pointer}
-.mv.on{background:var(--soft);border-color:var(--red)}.mv.me{font-weight:600}.mv.fork{outline:2px dashed var(--acc);outline-offset:-2px}
+.mv.on{background:var(--soft);border-color:var(--pri)}.mv.me{font-weight:600}.mv.fork{outline:2px dashed var(--acc);outline-offset:-2px}
 .qs{counter-reset:q;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px}
 .qs li{counter-increment:q;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
-.qs li::before{content:counter(q);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:700;font-size:20px}
+.qs li::before{content:counter(q);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:#fff;font-weight:700;font-size:20px}
 select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
 .note{font-size:14px;color:var(--mut)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
@@ -64,7 +64,7 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 @media(prefers-reduced-motion:reduce){.pulse{animation:none}}
 .plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0 6px}
 .plan>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px}
-.plan b{display:block;margin-bottom:4px;color:var(--red)}
+.plan b{display:block;margin-bottom:4px;color:var(--pri)}
 .plan ul{margin:0;padding-left:18px}
 .rvm{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px;margin:12px 0}
 .rvm .mv{display:flex;justify-content:space-between;gap:6px;align-items:center}
@@ -76,7 +76,7 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 <header class="band top"><div class="wrap">
 <h1>Khóa cờ tướng: Quá cung pháo và Uyên ương pháo</h1>
 <p class="lead">Học từ con cờ đầu tiên đến hai thế khai cuộc của bạn: Quá cung pháo khi cầm Đỏ, Uyên ương pháo khi cầm Đen, và cách cầm Đen chống các khai cuộc khác. Mọi nước trong bài đã được máy Pikafish chấm ở độ sâu 24. Bàn tập: máy đi nước của đối thủ, bạn tự đi nước của mình. Bài 8 xem lại chính các ván của bạn.</p>
-<div class="bar"><nav class="nav bar" style="margin:0"><a href="#bai-1">1. Quân cờ</a><a href="#bai-2">2. Thói quen</a><a href="#bai-3">3. Quá cung pháo</a><a href="#bai-4">4. Uyên ương pháo</a><a href="#bai-5">5. Khi Đỏ không đi pháo đầu</a><a href="#bai-6">6. Bàn tập</a><a href="#bai-7">7. Tàn cuộc</a><a href="#bai-8">8. Ván của bạn</a></nav>
+<div class="bar"><nav class="nav bar" style="margin:0"><a href="#bai-1">1. Quân cờ</a><a href="#bai-2">2. Thói quen</a><a href="#bai-3">3. Quá cung pháo</a><a href="#bai-4">4. Uyên ương pháo</a><a href="#bai-5">5. Khi Đỏ không đi pháo đầu</a><a href="#bai-6">6. Bàn tập</a><a href="#bai-7">7. Tàn cuộc</a><a href="#bai-8">8. Ván của bạn</a><a class="go" href="phan-tich.html">Phân tích ván ›</a></nav>
 <div class="seg" role="group" aria-label="Chữ trên quân cờ"><button id="lh" aria-pressed="true">Chữ Hán</button><button id="lv" aria-pressed="false">Chữ Việt</button></div></div>
 </div></header>
 
@@ -175,7 +175,7 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 
 <section class="band alt" id="bai-8"><div class="wrap">
 <p class="kicker">Bài 8</p><h2>Xem lại ván của bạn: tìm nước tốt hơn</h2>
-<p class="lead">47 thế lấy từ 8 ván bạn đã đánh, chấm bằng máy Pikafish (độ sâu 24). Mũi tên đỏ là nước bạn đã đi. Thử tự tìm nước tốt hơn, rồi bấm "Xem nước máy" để so.</p><p class="note" style="margin-top:4px">Điểm tính theo phía bạn, đơn vị là tốt: +1.0 nghĩa là bạn hơn khoảng 1 tốt, −1.0 là kém 1 tốt. Nhãn theo số điểm mất so với nước máy chọn: <b>Tốt</b> (mất tối đa 0.5), <b>Chưa chính xác</b> (đến 1.5), <b>Sai</b> (đến 3), <b>Sai nặng</b> (hơn 3).</p>
+<p class="lead">47 thế lấy từ 8 ván bạn đã đánh, chấm bằng máy Pikafish (độ sâu 24). Mũi tên đỏ là nước bạn đã đi. Thử tự tìm nước tốt hơn, rồi bấm "Xem nước máy" để so. Muốn chấm một ván mới vừa đánh: mở <a href="phan-tich.html">trang Phân tích ván</a>, dán các nước vào là máy chấm từng nước.</p><p class="note" style="margin-top:4px">Điểm tính theo phía bạn, đơn vị là tốt: +1.0 nghĩa là bạn hơn khoảng 1 tốt, −1.0 là kém 1 tốt. Nhãn theo số điểm mất so với nước máy chọn: <b>Tốt</b> (mất tối đa 0.5), <b>Chưa chính xác</b> (đến 1.5), <b>Sai</b> (đến 3), <b>Sai nặng</b> (hơn 3).</p>
 <div class="two">
 <div class="sticky"><svg class="board" id="rb" viewBox="0 0 380 434" role="img" aria-label="Bàn xem lại ván"></svg>
 <div class="ctl"><button id="rp">‹ Thế trước</button><button id="rh">Xem nước máy</button><button id="rn" class="main">Thế sau ›</button></div>
@@ -234,21 +234,21 @@ const apply=(b,m)=>{const g=grid(b);g[m[2]][m[3]]=g[m[0]][m[1]];g[m[0]][m[1]]='.
 
 function piece(x,y,ch,s){
  const red=isR(ch),ink=red?'#b3261e':'#1e1d1b';
- s.push(`<ellipse cx="${x+1.5}" cy="${y+3.5}" rx="18" ry="17" fill="rgba(70,35,5,.28)"/><circle cx="${x}" cy="${y}" r="18" fill="#f4e3c1" stroke="#7c4d1c" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="14.6" fill="#fbf1dc" stroke="${ink}" stroke-width="1.5"/>`);
+ s.push(`<ellipse cx="${x+1.5}" cy="${y+3.5}" rx="18" ry="17" fill="rgba(20,45,90,.25)"/><circle cx="${x}" cy="${y}" r="18" fill="#e9f1fc" stroke="#6f8db8" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="14.6" fill="#ffffff" stroke="${ink}" stroke-width="1.5"/>`);
  if(LBL==='han')s.push(`<text x="${x}" y="${y+7.5}" text-anchor="middle" style="font:900 21px 'Noto Serif SC','Songti SC','PingFang SC',serif;fill:${ink}">${HAN[ch]}</text>`);
  else{const w=VN[ch.toUpperCase()],long=w.length>=4,fs=long?13.5:15;s.push(`<text x="${x}" y="${y+fs/2.8}" text-anchor="middle"${long?' textLength="28" lengthAdjust="spacingAndGlyphs"':''} style="font:700 ${fs}px 'Be Vietnam Pro',sans-serif;fill:${ink}">${w}</text>`)}
 }
 function draw(svg,pos,o={}){
- const F=!!o.flip,X=c=>M+(F?8-c:c)*Q,Y=r=>T+(F?9-r:r)*Q,LN='#6b3f12',s=[];
+ const F=!!o.flip,X=c=>M+(F?8-c:c)*Q,Y=r=>T+(F?9-r:r)*Q,LN='#3a5f93',s=[];
  const ln=(a,b,c,d,w)=>s.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${LN}" stroke-width="${w||1}"/>`);
  s.push(`<defs><marker id="${svg.id}a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d7a55"/></marker><marker id="${svg.id}w" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>`);
- s.push(`<rect x="${M-22}" y="${T-22}" width="${8*Q+44}" height="${9*Q+44}" rx="10" fill="#e7bf7a"/><rect x="${M-5}" y="${T-5}" width="${8*Q+10}" height="${9*Q+10}" fill="none" stroke="${LN}" stroke-width="2"/>`);
+ s.push(`<rect x="${M-22}" y="${T-22}" width="${8*Q+44}" height="${9*Q+44}" rx="10" fill="#dce9fa"/><rect x="${M-5}" y="${T-5}" width="${8*Q+10}" height="${9*Q+10}" fill="none" stroke="${LN}" stroke-width="2"/>`);
  for(let r=0;r<10;r++)ln(M,T+r*Q,M+8*Q,T+r*Q);
  for(let c=0;c<9;c++){if(c==0||c==8)ln(M+c*Q,T,M+c*Q,T+9*Q);else{ln(M+c*Q,T,M+c*Q,T+4*Q);ln(M+c*Q,T+5*Q,M+c*Q,T+9*Q)}}
  for(const r of[0,7]){ln(M+3*Q,T+r*Q,M+5*Q,T+(r+2)*Q);ln(M+5*Q,T+r*Q,M+3*Q,T+(r+2)*Q)}
  const mk=(r,c)=>{const x=M+c*Q,y=T+r*Q,d=4,l=8;for(const sx of[-1,1]){if((c==0&&sx<0)||(c==8&&sx>0))continue;for(const sy of[-1,1])s.push(`<path d="M${x+sx*(d+l)} ${y+sy*d}H${x+sx*d}V${y+sy*(d+l)}" fill="none" stroke="${LN}" stroke-width="1"/>`)}};
  for(const r of[2,7])for(const c of[1,7])mk(r,c);for(const r of[3,6])for(const c of[0,2,4,6,8])mk(r,c);
- s.push(`<text x="${M+2*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:900 22px 'Noto Serif SC',serif;fill:#7a4a17">楚 河</text><text x="${M+6*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:900 22px 'Noto Serif SC',serif;fill:#7a4a17">漢 界</text>`);
+ s.push(`<text x="${M+2*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:900 22px 'Noto Serif SC',serif;fill:#2c5590">楚 河</text><text x="${M+6*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:900 22px 'Noto Serif SC',serif;fill:#2c5590">漢 界</text>`);
  for(let c=0;c<9;c++)s.push(`<text x="${M+c*Q}" y="${T-26}" text-anchor="middle" style="font:700 13px 'Be Vietnam Pro',sans-serif;fill:${F?'var(--red)':'currentColor'}">${c+1}</text><text x="${M+c*Q}" y="${T+9*Q+38}" text-anchor="middle" style="font:700 14px 'Be Vietnam Pro',sans-serif;fill:${F?'currentColor':'var(--red)'}">${9-c}</text>`);
  if(o.last){const[a,b]=o.last;s.push(`<circle cx="${X(b)}" cy="${Y(a)}" r="7" fill="none" stroke="#1d7a55" stroke-width="2.5"/>`)}
  pos.forEach((row,r)=>row.forEach((ch,c)=>{if(ch!=='.')piece(X(c),Y(r),ch,s)}));

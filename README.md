@@ -1,6 +1,6 @@
 # Khóa cờ tướng: Quá cung pháo và Uyên ương pháo
 
-Trang học cờ tướng một file (`index.html`), mở thẳng bằng trình duyệt, không cần cài gì.
+Trang học cờ tướng một file (`index.html`), mở thẳng bằng trình duyệt, không cần cài gì. Trang phân tích ván thật: `phan-tich.html`.
 Bản trên mạng: https://mihhle2006-beep.github.io/cotuong/
 
 - Bài 1–2: quân cờ, thói quen trước mỗi nước.
@@ -10,6 +10,18 @@ Bản trên mạng: https://mihhle2006-beep.github.io/cotuong/
 - Bài 6: bàn tập, máy đi nước đối thủ, bạn tự đi nước của mình.
 - Bài 7: tàn cuộc, đánh với máy ngay trên trình duyệt.
 - Bài 8: xem lại 8 ván của bạn, chấm bằng máy Pikafish: tự tìm nước tốt hơn rồi so với máy.
+
+## Trang phân tích ván (`phan-tich.html`)
+
+Dán một ván thật vào là trang chấm từng nước, giống các phần mềm phân tích cờ tướng:
+
+- bàn cờ có thanh điểm, mũi tên xanh cho 3 nước máy chọn, bấm quân để đi thử nhánh khác;
+- khung máy phân tích: 3 đường đi tốt nhất kèm điểm, các nước có trong cơ sở dữ liệu kèm tỉ lệ thắng, hòa, thua;
+- danh sách nước có chấm màu (tốt nhất, tốt, chưa chính xác, sai, sai nặng), biểu đồ điểm cả ván, bảng tổng kết từng bên và các nước mất điểm nhiều nhất;
+- nhập ván theo cách ghi tiếng Việt (`Pháo 2 bình 5`, `P2-5`, `M2.3`), cách ghi quốc tế (`C2=5`, `N2+3`), hoặc UCI (`h2e2`); có thể bắt đầu từ một thế cờ (FEN ở dòng đầu);
+- ván được lưu trong trình duyệt và trong đường link, nên chép link là gửi được cả ván.
+
+Điểm lấy từ [ChessDB](https://www.chessdb.cn/), cơ sở dữ liệu cờ tướng trực tuyến được máy chấm sẵn rất sâu; trang chỉ gửi thế cờ đang xem. Thế lạ mà ChessDB chưa có thì trang gửi yêu cầu phân tích và tự hỏi lại sau. Chạy Pikafish ngay trong trình duyệt (không cần mạng) cần biên dịch Pikafish sang WebAssembly bằng Emscripten; phần này chưa làm.
 
 ## Các biến khai cuộc được dựng thế nào
 
