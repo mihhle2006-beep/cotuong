@@ -93,6 +93,11 @@ main{max-width:1500px;margin:0 auto;padding:16px max(3vw,14px) 28px;display:grid
 .ebar.flip{flex-direction:column}
 .board{width:100%;display:block;touch-action:manipulation;user-select:none}
 .nav{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.fol{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px;font-size:13.5px;color:var(--mut);flex-wrap:wrap}
+.fol .sg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--bg)}
+.fol .sg button{border:0;background:none;font:inherit;font-size:13.5px;padding:4px 13px;min-height:34px;color:var(--mut);cursor:pointer}
+.fol .sg button[aria-pressed=true]{background:var(--soft2);color:var(--pri);font-weight:600}
+.fol .note{flex-basis:100%;text-align:center;margin:0;min-height:0}
 .nav button,.btn{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:42px;min-width:52px;padding:6px 12px;cursor:pointer;font-size:15px}
 .btn.main,.nav button.main{background:var(--pri);border-color:var(--pri);color:#fff}
 .btn:disabled{opacity:.5;cursor:default}
@@ -109,15 +114,27 @@ main{max-width:1500px;margin:0 auto;padding:16px max(3vw,14px) 28px;display:grid
 .q-best{background:#1f7a4c}.q-good{background:#7cc49e}.q-inacc{background:#e0a21b}.q-mist{background:#e8590c}.q-blun{background:#c62828}.q-unk{background:transparent;border:1px dashed var(--mut)}
 .pill{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;white-space:nowrap}
 .p-best{background:#dff1e6;color:var(--pri)}.p-good{background:var(--okbg);color:var(--ok)}.p-inacc{background:var(--warnbg);color:var(--acc)}.p-mist,.p-blun{background:var(--badbg);color:var(--bad)}.p-unk{background:var(--soft);color:var(--mut);border:1px solid var(--line)}
-.eh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.eh .big{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.1}
-.eh .w{color:var(--mut)}
-.ln{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px;cursor:pointer;background:var(--bg);width:100%;text-align:left;display:block}
-.ln:hover{border-color:var(--pri)}
-.ln .h{display:flex;gap:8px;align-items:center;margin-bottom:2px}
-.sc{font-variant-numeric:tabular-nums;font-weight:600;padding:1px 8px;border-radius:8px;font-size:13.5px}
-.sc.r{background:#fde8e8;color:var(--red)}.sc.b{background:#e6ebf2;color:var(--blk)}.sc.e{background:var(--soft);color:var(--mut)}
-.ln .pv{font-size:13.5px;color:var(--mut)}.ln .pv b{color:var(--ink);font-weight:600}
+.eh{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.eh .big{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;padding:9px 12px;border-radius:12px;background:var(--soft2);color:var(--pri);white-space:nowrap}
+.eh .big.r{background:#fdecea;color:var(--red)}.eh .big.b{background:#eceff0;color:#2b3530}
+.eh .w{display:flex;flex-direction:column;line-height:1.35}.eh .w b{font-weight:600;font-size:15.5px}.eh .w small{color:var(--mut);font-size:12.5px}
+.duo{display:grid;gap:6px;margin:0 0 12px}
+.d1{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:10px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer}
+.d1 .sw{grid-row:1/3;width:26px;height:12px}
+.d1 .who{font-size:12.5px;color:var(--mut);line-height:1.3}
+.d1 .mv{font-weight:600;font-size:15.5px;line-height:1.35}.d1.r .mv{color:var(--red)}
+.d1:hover{border-color:var(--line2);background:var(--soft)}.d1.none{cursor:default}.d1.none:hover{background:var(--bg);border-color:var(--line)}
+.lt{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:0 0 2px;padding-top:10px;border-top:1px solid var(--line)}
+.ln{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:start;width:100%;text-align:left;font:inherit;background:none;border:0;border-radius:8px;padding:6px 4px;margin:0;cursor:pointer;color:var(--mut)}
+.ln:hover{background:var(--soft)}
+.ln .sc{text-align:center;margin-top:1px}
+.ln .pv{font-size:13.5px;line-height:1.6}
+.pv .pr{color:#b0463e}.pv .pk{color:var(--ink)}.pv b{font-weight:600}.pv .no{color:var(--mut);font-variant-numeric:tabular-nums}
+.more{background:none;border:0;padding:6px 4px 0;color:var(--pri);font:inherit;font-size:14px;cursor:pointer}.more:hover{text-decoration:underline}
+.sc{font-variant-numeric:tabular-nums;font-weight:600;padding:1px 7px;border-radius:8px;font-size:13px}
+.sc.r{background:#fdecea;color:var(--red)}.sc.b{background:#eceff0;color:#2b3530}.sc.e{background:var(--soft);color:var(--mut)}
+.lm{display:inline-block;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle,#d99a1e 0 2px,#fff 2.5px);border:2px solid #d99a1e;vertical-align:-1px;margin-right:5px}
+.st .bk{background:none;border:0;padding:0;color:var(--pri);font:inherit;cursor:pointer;text-decoration:underline}
 .cd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:7px 4px;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
 .cd:first-child{border-top:0}
 .cd:hover{background:var(--soft)}
@@ -168,6 +185,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px) 30px;color:var(--m
 <div class="bw"><div class="ebar" id="eb" aria-hidden="true"><i id="ebi" style="height:50%"></i></div>
 <svg class="board" id="bd" viewBox="0 0 380 434" role="img" aria-label="Bàn cờ phân tích"></svg></div>
 <div class="nav"><button id="nF" aria-label="Về đầu ván">|‹</button><button id="nP" aria-label="Lùi một nước">‹</button><button id="nN" class="main" aria-label="Tới một nước">›</button><button id="nL" aria-label="Tới cuối ván">›|</button></div>
+<div class="fol" role="group" aria-label="Nút › và phím mũi tên phải đi theo"><span>Nút › và phím → đi theo</span><span class="sg"><button id="fG">Ván đấu</button><button id="fB">Nước tốt nhất</button></span><span class="note" id="folS" role="status"></span></div>
 <p class="st" id="st" aria-live="polite"></p>
 </section>
 
@@ -297,7 +315,7 @@ function save(){
  try{history.replaceState(null,'','#'+h)}catch(e){}
 }
 function loadFrom(fen,uciList,cur){
- const f=parseFen(fen)||parseFen(STARTFEN);G.start=f.b;G.startRed=f.red;G.moves=[];
+ BACK=null;const f=parseFen(fen)||parseFen(STARTFEN);G.start=f.b;G.startRed=f.red;G.moves=[];
  let b=f.b,red=f.red;
  for(const u of uciList){if(!/^[a-i]\d[a-i]\d$/.test(u))break;const m=fromUci(u);if(b[m[0]][m[1]]==='.'||isR(b[m[0]][m[1]])!==red||!legalFrom(b,m[0],m[1]).some(x=>x[2]===m[2]&&x[3]===m[3]))break;
   G.moves.push(mkMove(b,m));b=apply(b,m);red=!red}
@@ -392,11 +410,12 @@ function piece(x,y,ch,s){
  if(LBL==='han')s.push(`<text x="${x}" y="${y+7.5}" text-anchor="middle" style="font:700 21px 'Noto Serif SC','Songti SC','PingFang SC',serif;fill:${ink}">${HAN[ch]}</text>`);
  else{const w=VN[ch.toUpperCase()],long=w.length>=4,fs=long?13.5:15;s.push(`<text x="${x}" y="${y+fs/2.8}" text-anchor="middle"${long?' textLength="28" lengthAdjust="spacingAndGlyphs"':''} style="font:700 ${fs}px 'Be Vietnam Pro',sans-serif;fill:${ink}">${w}</text>`)}
 }
-const ARC=['#1f7a4c','#4a9e72','#8cc4a5'];
+const ARW={me:'#2f7fd6',opp:'#e2566b'},LM='#d99a1e'; // arrows: best move for the side to move (blue), the other side's answer (pink); last move (gold)
+const QB={best:'#1f9d55',good:'#5bb283',inacc:'#e0a21b',mist:'#e8590c',blun:'#c62828'}; // move-quality badge colours
 function draw(svg,pos,o={}){
  const F=!!o.flip,X=c=>M+(F?8-c:c)*Q,Y=r=>T+(F?9-r:r)*Q,LN='#7fa28d',s=[];
  const ln=(a,b,c,d,w)=>s.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${LN}" stroke-width="${w||1}"/>`);
- s.push('<defs>'+ARC.map((c,i)=>`<marker id="ah${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')+'</defs>');
+ s.push('<defs>'+Object.entries(ARW).map(([k,c])=>`<marker id="ah${k}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.3" markerHeight="3.3" orient="auto"><path d="M0 0.6L10 5L0 9.4z" fill="${c}"/></marker>`).join('')+'<filter id="glw" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>');
  s.push(`<rect x="${M-22}" y="${T-22}" width="${8*Q+44}" height="${9*Q+44}" rx="10" fill="#e1efe6"/><rect x="${M-5}" y="${T-5}" width="${8*Q+10}" height="${9*Q+10}" fill="none" stroke="${LN}" stroke-width="1.5"/>`);
  for(let r=0;r<10;r++)ln(M,T+r*Q,M+8*Q,T+r*Q);
  for(let c=0;c<9;c++){if(c==0||c==8)ln(M+c*Q,T,M+c*Q,T+9*Q);else{ln(M+c*Q,T,M+c*Q,T+4*Q);ln(M+c*Q,T+5*Q,M+c*Q,T+9*Q)}}
@@ -405,13 +424,19 @@ function draw(svg,pos,o={}){
  for(const r of[2,7])for(const c of[1,7])mk(r,c);for(const r of[3,6])for(const c of[0,2,4,6,8])mk(r,c);
  s.push(`<text x="${M+2*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:700 21px 'Noto Serif SC',serif;fill:#8fb19c">楚 河</text><text x="${M+6*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:700 21px 'Noto Serif SC',serif;fill:#8fb19c">漢 界</text>`);
  for(let c=0;c<9;c++)s.push(`<text x="${M+c*Q}" y="${T-26}" text-anchor="middle" style="font:500 12.5px 'Be Vietnam Pro',sans-serif;fill:${F?'var(--red)':'var(--mut)'}">${c+1}</text><text x="${M+c*Q}" y="${T+9*Q+38}" text-anchor="middle" style="font:500 13px 'Be Vietnam Pro',sans-serif;fill:${F?'var(--mut)':'var(--red)'}">${9-c}</text>`);
- if(o.last){const[a,b,c,d]=o.last;s.push(`<rect x="${X(b)-19}" y="${Y(a)-19}" width="38" height="38" rx="8" fill="#1f7a4c" opacity=".16"/><rect x="${X(d)-21}" y="${Y(c)-21}" width="42" height="42" rx="9" fill="#1f7a4c" opacity=".22"/>`)}
+  if(o.last){const[a,b,c,d]=o.last; // last move: a target mark where the piece left, a soft glow under the piece that moved
+  s.push(`<circle cx="${X(b)}" cy="${Y(a)}" r="8.5" fill="#fff" stroke="${LM}" stroke-width="2"/><circle cx="${X(b)}" cy="${Y(a)}" r="2.6" fill="${LM}"/><circle cx="${X(d)}" cy="${Y(c)}" r="22.5" fill="#f5b938" opacity=".75" filter="url(#glw)"/>`)}
  pos.forEach((row,r)=>row.forEach((ch,c)=>{if(ch!=='.')piece(X(c),Y(r),ch,s)}));
- if(o.check)s.push(`<circle cx="${X(o.check[1])}" cy="${Y(o.check[0])}" r="21.5" fill="none" stroke="#c62828" stroke-width="3.5"/>`);
- if(o.sel)s.push(`<circle cx="${X(o.sel[1])}" cy="${Y(o.sel[0])}" r="21.5" fill="none" stroke="#e0a21b" stroke-width="3.5"/>`);
- for(const m of o.dots||[]){const[r,c]=[m[2],m[3]];if(pos[r][c]==='.')s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="6.5" fill="#1f7a4c" opacity=".85"/>`);else s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="21.5" fill="none" stroke="#1f7a4c" stroke-width="3" stroke-dasharray="5 3"/>`)}
- (o.arrows||[]).slice().reverse().forEach((m,ri,arr)=>{const i=arr.length-1-ri,[a,b,c,d]=m,x1=X(b),y1=Y(a),dx=X(d)-x1,dy=Y(c)-y1,l=Math.hypot(dx,dy),k=(l-17)/l;
-  s.push(`<line x1="${x1}" y1="${y1}" x2="${x1+dx*k}" y2="${y1+dy*k}" stroke="${ARC[i]}" stroke-width="${[6,4.5,3.5][i]}" stroke-linecap="round" opacity="${[.92,.8,.75][i]}" marker-end="url(#ah${i})"/>`)});
+ if(o.last){const[,,c,d]=o.last;s.push(`<circle cx="${X(d)}" cy="${Y(c)}" r="19.6" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/>`)}
+ if(o.check)s.push(`<circle cx="${X(o.check[1])}" cy="${Y(o.check[0])}" r="21" fill="none" stroke="#d6453b" stroke-width="2.6"/>`);
+ if(o.sel)s.push(`<circle cx="${X(o.sel[1])}" cy="${Y(o.sel[0])}" r="21" fill="none" stroke="#1f8a55" stroke-width="2.6"/>`);
+ for(const m of o.dots||[]){const[r,c]=[m[2],m[3]];if(pos[r][c]==='.')s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="5.5" fill="#1f8a55" opacity=".7"/>`);else s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="21" fill="none" stroke="#1f8a55" stroke-width="2.4" stroke-dasharray="5 3"/>`)}
+ for(const a of o.arrows||[]){const[r0,c0,r1,c1]=a.m,x1=X(c0),y1=Y(r0),dx=X(c1)-x1,dy=Y(r1)-y1,l=Math.hypot(dx,dy)||1,k0=3/l,k=(l-11)/l;
+  s.push(`<line x1="${x1+dx*k0}" y1="${y1+dy*k0}" x2="${x1+dx*k}" y2="${y1+dy*k}" stroke="${ARW[a.k]}" stroke-width="2.8" stroke-linecap="round" opacity=".72" marker-end="url(#ah${a.k})"/>`)}
+ if(o.badge){const{r,c,q}=o.badge,x=X(c)+14.5,y=Y(r)-14.5,g=QB[q];if(g){ // quality of the move just played, on the piece that moved
+  const star=[...Array(10)].map((_,j)=>{const t=-Math.PI/2+j*Math.PI/5,rr=j%2?2.3:5.2;return (j?'L':'M')+(x+rr*Math.cos(t)).toFixed(2)+' '+(y+rr*Math.sin(t)).toFixed(2)}).join('')+'z';
+  s.push(`<circle cx="${x}" cy="${y}" r="8.6" fill="${g}" stroke="#fff" stroke-width="1.6"/>`+(q==='best'?`<path d="${star}" fill="#fff"/>`:q==='good'?`<path d="M${x-3.6} ${y+.2}L${x-1.1} ${y+2.7}L${x+3.7} ${y-2.4}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
+   :`<text x="${x}" y="${y+3.4}" text-anchor="middle" style="font:700 9.5px 'Be Vietnam Pro',sans-serif;fill:#fff">${{inacc:'?!',mist:'?',blun:'??'}[q]}</text>`))}}
  svg.innerHTML=s.join('');
 }
 function tap(svg,flip,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
@@ -422,23 +447,37 @@ let SEL=null,DOTS=[],ARROWS=true;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function pvNames(b,red,list,max=14){const out=[];for(const u of list.slice(0,max)){const m=fromUci(u);if(b[m[0]][m[1]]==='.'||isR(b[m[0]][m[1]])!==red||!legalFrom(b,m[0],m[1]).some(x=>x[2]===m[2]&&x[3]===m[3]))break;out.push(mvName(b,m));b=apply(b,m);red=!red}return out}
 const plyNo=i=>{const k=i+(G.startRed?0:1);return{n:Math.floor(k/2)+1,red:k%2===0}};
-function pvHtml(i,names){ // names start at ply i (position index)
- let h='';names.forEach((nm,j)=>{const{n,red}=plyNo(i+j);if(red||j===0)h+=`${n}.${red?'':' …'} `;h+=(j===0?`<b>${esc(nm)}</b>`:esc(nm))+' '});return h}
-function engineArrows(){if(!ARROWS)return[];const fen=fenAt(G.cur),v=SRC==='pf'&&EV.get(fen);let t;
- if(v&&v.lines.length)t=v.lines;else{const e=C.get(fen);if(!e||e.st!=='ok')return[];t=topLines(e)}
- return t.filter((x,i)=>i===0||t[0].s-x.s<=40).map(x=>fromUci(x.u))}
+function pvHtml(i,names){ // names start at ply i (position index); red moves tinted red
+ let h='';names.forEach((nm,j)=>{const{n,red}=plyNo(i+j);if(red||j===0)h+=`<span class="no">${n}.${red?'':' …'}</span> `;h+=`<span class="${red?'pr':'pk'}">${j===0?`<b>${esc(nm)}</b>`:esc(nm)}</span> `});return h}
+function bestPv(fen){ // principal line of the chosen source: [best move, the other side's best answer, ...]
+ const v=SRC==='pf'&&EV.get(fen);if(v&&v.lines.length)return v.lines[0].pv&&v.lines[0].pv.length?v.lines[0].pv:[v.lines[0].u];
+ const e=C.get(fen);if(!e||e.st!=='ok'||!e.list.length)return null;const t=topLines(e)[0];return e.pv&&e.pv.pv[0]===t.u?e.pv.pv:[t.u]}
+function engineArrows(){if(!ARROWS)return[];const pv=bestPv(fenAt(G.cur));if(!pv)return[];
+ const out=[{m:fromUci(pv[0]),k:'me'}];if(pv[1])out.unshift({m:fromUci(pv[1]),k:'opp'});return out}
+const swatch=k=>`<svg class="sw" viewBox="0 0 26 12" aria-hidden="true"><line x1="2" y1="6" x2="16" y2="6" stroke="${ARW[k]}" stroke-width="2.6" stroke-linecap="round"/><path d="M15 1.5L24 6L15 10.5z" fill="${ARW[k]}"/></svg>`;
+function duo(b,red,pv){ // the best move for the side to move and the other side's best answer
+ if(!pv||!pv.length)return'';const nm=pvNames(b,red,pv,2);if(!nm.length)return'';const me=red?'Đỏ':'Đen',op=red?'Đen':'Đỏ';
+ return `<div class="duo"><button class="d1${red?' r':''}" data-seq="${pv[0]}" title="Đi thử nước này">${swatch('me')}<span class="who">${me} nên đi</span><span class="mv">${esc(nm[0])}</span></button>`+
+  (nm[1]?`<button class="d1${red?'':' r'}" data-seq="${pv[0]} ${pv[1]}" title="Đi thử cả hai nước">${swatch('opp')}<span class="who">${op} đáp tốt nhất</span><span class="mv">${esc(nm[1])}</span></button>`
+        :`<div class="d1 none">${swatch('opp')}<span class="who">${op} đáp tốt nhất</span><span class="mv ld">…</span></div>`)+'</div>'}
+function evalHead(v){return `<div class="eh"><span class="big ${scCls(v)}">${scTxt(v)}</span><span class="w"><b>${scWord(v)}</b><small>theo phía Đỏ · đơn vị: tốt</small></span></div>`}
+function lineRows(i,b,red,toRed,lines){ // lines: [{u, s from the side to move, pv or null while loading}]
+ return '<div class="lt">Các hướng chính</div>'+lines.map(x=>{const vv=toRed(x.s);
+  return `<button class="ln" data-play="${x.u}"><span class="sc ${scCls(vv)}">${scShort(vv)}</span><span class="pv">${pvHtml(i,pvNames(b,red,x.pv||[x.u],10))}${x.pv?'':'<span class="ld">…</span>'}</span></button>`}).join('')}
 function drawBoard(){
  const b=P[G.cur],red=RT[G.cur],k=inCheck(b,red)?kingAt(b,red):null;
- draw($('bd'),b,{flip:G.flip,last:G.cur>0?G.moves[G.cur-1].m:null,sel:SEL,dots:DOTS,check:k,arrows:engineArrows()});
+ const lm=G.cur>0?G.moves[G.cur-1].m:null,me=lm&&moveEval(G.cur-1);
+ draw($('bd'),b,{flip:G.flip,last:lm,sel:SEL,dots:DOTS,check:k,arrows:engineArrows(),badge:me&&me.q!=='unk'?{r:lm[2],c:lm[3],q:me.q}:null});
  $('eb').classList.toggle('flip',G.flip);
 }
 function renderStatus(){
  const i=G.cur,b=P[i],red=RT[i],n=G.moves.length;let t=`<b>Nước ${i}/${n}</b>`;
- if(i>0){const{n:no,red:r}=plyNo(i-1),x=G.moves[i-1];t+=` · ${no}. ${r?'Đỏ':'Đen'} vừa đi <b>${esc(NOT==='wx'?x.wx:x.vn)}</b>`;
+ if(i>0){const{n:no,red:r}=plyNo(i-1),x=G.moves[i-1];t+=` · <span class="lm" aria-hidden="true"></span>${no}. ${r?'Đỏ':'Đen'} vừa đi <b>${esc(NOT==='wx'?x.wx:x.vn)}</b>`;
   const me=moveEval(i-1);if(me)t+=` <span class="pill p-${me.q}">${QUAL[me.q]}</span>`+(me.q!=='best'&&me.q!=='unk'?` · máy chọn ${esc(mvName(P[i-1],fromUci(me.best.u)))}`:'')}
  if(terminal(b,red))t+=`<br>${red?'Đỏ':'Đen'} ${inCheck(b,red)?'bị chiếu bí':'hết nước đi'}: <b>${red?'Đen':'Đỏ'} thắng</b>.`;
  else t+=`<br>Đến lượt <b>${red?'Đỏ':'Đen'}</b>${inCheck(b,red)?' (đang bị chiếu)':''}. Bấm quân để đi tiếp.`;
- $('st').innerHTML=t;
+ if(BACK)t+=`<br>Đang đi thử nhánh khác. <button class="bk" data-back>Quay lại ván gốc (${BACK.moves.length} nước)</button>`;
+ $('st').innerHTML=t;const bk=$('st').querySelector('[data-back]');if(bk)bk.onclick=restore;
 }
 function renderMoves(){
  const n=G.moves.length;let h='';$('mcount').textContent=n?`${n} nước`:'';
@@ -468,11 +507,10 @@ function renderEngine(){if(RUN)setTimeout(autoRun);
  else{
   const top=e.list[0],v=toRed(top.s);renderEval(v);
   $('src').textContent='ChessDB'+(e.pv&&e.pv.pv.length?` · biết trước ${e.pv.pv.length} nước`:'');
-  h+=`<div class="eh"><span class="big" style="color:${v>=50?'var(--red)':v<=-50?'var(--blk)':'var(--ink)'}">${scTxt(v)}</span><span class="w">${scWord(v)} · tính theo phía Đỏ, đơn vị tốt</span></div>`;
-  topLines(e).forEach((x,k)=>{
+  const lines=topLines(e).map((x,k)=>{
    let pvl=null;if(k===0&&e.pv&&e.pv.pv[0]===x.u)pvl=e.pv.pv;else if(k===0&&e.pv!==undefined)pvl=[x.u];else{const cf=toFen(apply(b,fromUci(x.u)),!red),cp=PVC.get(cf)||(C.get(cf)||{}).pv;if(cp)pvl=[x.u,...cp.pv];else if(PVC.has(cf))pvl=[x.u]}
-   const names=pvNames(b,red,pvl||[x.u]),vv=toRed(x.s);
-   h+=`<button class="ln" data-play="${x.u}"><span class="h"><span class="sc ${scCls(vv)}">${scShort(vv)}</span><span class="pill p-${k===0?'best':'unk'}" style="${k===0?'':'border:0'}">${k===0?'Nước tốt nhất':'Hướng '+(k+1)}</span></span><span class="pv">${pvHtml(i,names)}${pvl?'':'<span class="ld">…</span>'}</span></button>`});
+   return{u:x.u,s:x.s,pv:pvl}});
+  h+=evalHead(v)+duo(b,red,bestPv(fen))+(lines.length?lineRows(i,b,red,toRed,lines):'');
   if(!e.list.length)h+='<p>ChessDB không có nước nào cho thế này.</p>';
   cd=cdbList(e,b,red,toRed);
  }
@@ -497,10 +535,8 @@ function renderPf(i,fen,b,red,toRed){
  $('src').textContent=v?`Pikafish · độ sâu ${v.d} · ${(v.nps/1e6).toFixed(1)} triệu thế/giây · ${PF.thr} luồng${run?' · đang tính':''}`:`Pikafish · ${PF.thr} luồng`;
  if(!v||!v.lines.length){$('eng').innerHTML=`<p class="ld">${gaRun?'Đang chấm cả ván, thế này sẽ có điểm khi tới lượt…':'Pikafish đang tính…'}</p>`;renderEval(evalRed(i));return}
  const top=toRed(v.lines[0].s);renderEval(top);
- h+=`<div class="eh"><span class="big" style="color:${top>=50?'var(--red)':top<=-50?'var(--blk)':'var(--ink)'}">${scTxt(top)}</span><span class="w">${scWord(top)} · tính theo phía Đỏ, đơn vị tốt</span></div>`;
- v.lines.forEach((x,k)=>{const vv=toRed(x.s);
-  h+=`<button class="ln" data-play="${x.u}"><span class="h"><span class="sc ${scCls(vv)}">${scShort(vv)}</span><span class="pill p-${k===0?'best':'unk'}" style="${k===0?'':'border:0'}">${k===0?'Nước tốt nhất':'Hướng '+(k+1)}</span></span><span class="pv">${pvHtml(i,pvNames(b,red,x.pv))}</span></button>`});
- if(!run&&!gaRun)h+=`<div class="row" style="justify-content:flex-start"><button class="btn" data-deeper>Tính sâu hơn (độ sâu ${Math.min(40,v.d+4)})</button></div>`;
+ h+=evalHead(top)+duo(b,red,bestPv(fen))+lineRows(i,b,red,toRed,v.lines.map(x=>({u:x.u,s:x.s,pv:x.pv&&x.pv.length?x.pv:[x.u]})));
+ if(!run&&!gaRun)h+=`<button class="more" data-deeper>Tính sâu hơn (độ sâu ${Math.min(40,v.d+4)}) ›</button>`;
  $('eng').innerHTML=h;
 }
 function renderGraph(){
@@ -611,9 +647,10 @@ function pfLive(){
  if(PF.job&&PF.job.fen===fen&&PF.job.depth===want)return;
  pfSearch(fen,{mpv:3,depth:want},()=>{if(fenAt(G.cur)===fen)soon()}).then(j=>{if(!j.cancel&&fenAt(G.cur)===fen){render()}});
 }
+let BACK=null; // the game as it was before trying another line from the middle of it
 function play(m){
  const b=P[G.cur],u=toUci(m);
- if(G.cur<G.moves.length){if(G.moves[G.cur].u===u){go(G.cur+1);return}G.moves=G.moves.slice(0,G.cur)}
+ if(G.cur<G.moves.length){if(G.moves[G.cur].u===u){go(G.cur+1);return}if(!BACK)BACK={moves:G.moves.slice(),cur:G.cur};G.moves=G.moves.slice(0,G.cur)}
  G.moves.push(mkMove(b,m));rebuild();go(G.cur+1);
 }
 
@@ -731,11 +768,23 @@ $('bd').addEventListener('click',e=>{
  if(p!=='.'&&isR(p)===red){SEL=sq;DOTS=legalFrom(b,sq[0],sq[1])}else{SEL=null;DOTS=[]}
  drawBoard();
 });
-$('nF').onclick=()=>go(0);$('nP').onclick=()=>go(G.cur-1);$('nN').onclick=()=>go(G.cur+1);$('nL').onclick=()=>go(G.moves.length);
+let FOLLOW=store.get('pt-follow','game'),folT=0; // 'game': › steps through the game; 'best': › plays the engine's best move
+function setFollow(v){FOLLOW=v;store.set('pt-follow',v);$('fG').setAttribute('aria-pressed',v==='game');$('fB').setAttribute('aria-pressed',v==='best');$('folS').textContent=''}
+function folSay(t){$('folS').textContent=t;clearTimeout(folT);folT=setTimeout(()=>{$('folS').textContent=''},3000)}
+function next(){
+ if(FOLLOW!=='best')return go(G.cur+1);
+ if(terminal(P[G.cur],RT[G.cur]))return folSay('Ván đã kết thúc ở thế này.');
+ const pv=bestPv(fenAt(G.cur));if(!pv)return folSay('Máy chưa tính xong thế này, chờ một chút rồi bấm lại.');
+ playUci(pv[0]);
+}
+$('fG').onclick=()=>setFollow('game');$('fB').onclick=()=>setFollow('best');setFollow(FOLLOW);
+$('nF').onclick=()=>go(0);$('nP').onclick=()=>go(G.cur-1);$('nN').onclick=next;$('nL').onclick=()=>go(G.moves.length);
 $('mvs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i)});
 $('gaSum').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(b)go(+b.dataset.go)});
+function restore(){if(!BACK)return;G.moves=BACK.moves;const c=BACK.cur;BACK=null;rebuild();go(c)}
 const playUci=u=>{const m=fromUci(u),b=P[G.cur];if(b[m[0]][m[1]]!=='.'&&legalFrom(b,m[0],m[1]).some(x=>x[2]===m[2]&&x[3]===m[3]))play(m)};
 $('eng').addEventListener('click',e=>{
+ const q=e.target.closest('[data-seq]');if(q){for(const u of q.dataset.seq.split(' '))playUci(u);return}
  if(e.target.closest('[data-deeper]')){const f=fenAt(G.cur),v=EV.get(f);DEEP.set(f,Math.min(40,(v?v.d:LIVE)+4));pfLive();renderEngine();return}
  if(e.target.closest('[data-pfretry]')){sessionStorage.removeItem('pt-coi');PF.st='off';pfStart();return}
  const r=e.target.closest('[data-retry]');if(r){const f=fenAt(G.cur);C.delete(f);wantEngine();return}const b=e.target.closest('[data-play]');if(b)playUci(b.dataset.play)});
@@ -766,7 +815,7 @@ function setLbl(v){LBL=v;store.set('kct-lbl',v);$('lh').setAttribute('aria-press
 function setNot(v){NOT=v;store.set('pt-not',v);$('nv').setAttribute('aria-pressed',v==='vn');$('nw').setAttribute('aria-pressed',v==='wx');render()}
 $('lh').onclick=()=>setLbl('han');$('lv').onclick=()=>setLbl('vn');$('nv').onclick=()=>setNot('vn');$('nw').onclick=()=>setNot('wx');
 document.addEventListener('keydown',e=>{if(e.target.closest('textarea,input,dialog'))return;
- if(e.key==='ArrowLeft'){go(G.cur-1);e.preventDefault()}else if(e.key==='ArrowRight'){go(G.cur+1);e.preventDefault()}else if(e.key==='Home')go(0);else if(e.key==='End')go(G.moves.length)});
+ if(e.key==='ArrowLeft'){go(G.cur-1);e.preventDefault()}else if(e.key==='ArrowRight'){next();e.preventDefault()}else if(e.key==='Home')go(0);else if(e.key==='End')go(G.moves.length)});
 window.addEventListener('hashchange',()=>{const h=new URLSearchParams(location.hash.slice(1));const mv=(h.get('m')||'').split(',').filter(Boolean).join(',');if(h.has('t')||mv!==G.moves.map(x=>x.u).join(',')){gaRun=0;init();RUN=sessionStorage.getItem('pt-run')==='1';go(G.moves.length);if(RUN_NOTE)$('gaSt').textContent=RUN_NOTE}});
 
 G.flip=store.get('pt-flip','')==='1';ARROWS=store.get('pt-arw','1')==='1';$('arw').checked=ARROWS;

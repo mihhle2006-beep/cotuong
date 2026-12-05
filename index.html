@@ -297,7 +297,7 @@ function piece(x,y,ch,s){
 function draw(svg,pos,o={}){
  const F=!!o.flip,X=c=>M+(F?8-c:c)*Q,Y=r=>T+(F?9-r:r)*Q,LN='#7fa28d',s=[];
  const ln=(a,b,c,d,w)=>s.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${LN}" stroke-width="${w||1}"/>`);
- s.push(`<defs><marker id="${svg.id}a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d7a55"/></marker><marker id="${svg.id}w" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>`);
+ s.push(`<defs><marker id="${svg.id}a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.3" markerHeight="3.3" orient="auto"><path d="M0 0.6L10 5L0 9.4z" fill="#2f7fd6"/></marker><marker id="${svg.id}w" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.3" markerHeight="3.3" orient="auto"><path d="M0 0.6L10 5L0 9.4z" fill="#d6453b"/></marker><filter id="${svg.id}g" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>`);
  s.push(`<rect x="${M-22}" y="${T-22}" width="${8*Q+44}" height="${9*Q+44}" rx="10" fill="#e1efe6"/><rect x="${M-5}" y="${T-5}" width="${8*Q+10}" height="${9*Q+10}" fill="none" stroke="${LN}" stroke-width="1.5"/>`);
  for(let r=0;r<10;r++)ln(M,T+r*Q,M+8*Q,T+r*Q);
  for(let c=0;c<9;c++){if(c==0||c==8)ln(M+c*Q,T,M+c*Q,T+9*Q);else{ln(M+c*Q,T,M+c*Q,T+4*Q);ln(M+c*Q,T+5*Q,M+c*Q,T+9*Q)}}
@@ -306,15 +306,17 @@ function draw(svg,pos,o={}){
  for(const r of[2,7])for(const c of[1,7])mk(r,c);for(const r of[3,6])for(const c of[0,2,4,6,8])mk(r,c);
  s.push(`<text x="${M+2*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:700 21px 'Noto Serif SC',serif;fill:#8fb19c">楚 河</text><text x="${M+6*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:700 21px 'Noto Serif SC',serif;fill:#8fb19c">漢 界</text>`);
  for(let c=0;c<9;c++)s.push(`<text x="${M+c*Q}" y="${T-26}" text-anchor="middle" style="font:500 12.5px 'Be Vietnam Pro',sans-serif;fill:${F?'var(--red)':'var(--mut)'}">${c+1}</text><text x="${M+c*Q}" y="${T+9*Q+38}" text-anchor="middle" style="font:500 13px 'Be Vietnam Pro',sans-serif;fill:${F?'var(--mut)':'var(--red)'}">${9-c}</text>`);
- if(o.last){const[a,b]=o.last;s.push(`<circle cx="${X(b)}" cy="${Y(a)}" r="7" fill="none" stroke="#1d7a55" stroke-width="2.5"/>`)}
+ if(o.last){const[a,b,c,d]=o.last; // last move: a target mark where the piece left, a soft glow under the piece that moved
+  s.push(`<circle cx="${X(b)}" cy="${Y(a)}" r="8.5" fill="#fff" stroke="#d99a1e" stroke-width="2"/><circle cx="${X(b)}" cy="${Y(a)}" r="2.6" fill="#d99a1e"/><circle cx="${X(d)}" cy="${Y(c)}" r="22.5" fill="#f5b938" opacity=".75" filter="url(#${svg.id}g)"/>`)}
  pos.forEach((row,r)=>row.forEach((ch,c)=>{if(ch!=='.')piece(X(c),Y(r),ch,s)}));
- if(o.last){const[,,c,d]=o.last;s.push(`<circle cx="${X(d)}" cy="${Y(c)}" r="21.5" fill="none" stroke="#1d7a55" stroke-width="3"/>`)}
- if(o.sel)s.push(`<circle cx="${X(o.sel[1])}" cy="${Y(o.sel[0])}" r="21.5" fill="none" stroke="#e0a21b" stroke-width="3.5"/>`);
- for(const[r,c]of o.hint||[])s.push(`<circle class="pulse" cx="${X(c)}" cy="${Y(r)}" r="22" fill="none" stroke="#e0a21b" stroke-width="4"/>`);
- for(const m of o.dots||[]){const[r,c]=[m[2],m[3]];if(pos[r][c]==='.')s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="6.5" fill="#1d7a55" opacity=".85"/>`);else s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="21.5" fill="none" stroke="#1d7a55" stroke-width="3" stroke-dasharray="5 3"/>`)}
- for(const[a,b,c,d]of o.warn||[]){const x1=X(b),y1=Y(a),dx=X(d)-x1,dy=Y(c)-y1,l=Math.hypot(dx,dy),k=(l-17)/l;s.push(`<line x1="${x1}" y1="${y1}" x2="${x1+dx*k}" y2="${y1+dy*k}" stroke="#c0392b" stroke-width="5" stroke-linecap="round" opacity=".8" marker-end="url(#${svg.id}w)"/>`)}
- for(const[a,b,c,d]of o.arrows||[]){const x1=X(b),y1=Y(a),dx=X(d)-x1,dy=Y(c)-y1,l=Math.hypot(dx,dy),k=(l-17)/l;s.push(`<line x1="${x1}" y1="${y1}" x2="${x1+dx*k}" y2="${y1+dy*k}" stroke="#1d7a55" stroke-width="5" stroke-linecap="round" opacity=".9" marker-end="url(#${svg.id}a)"/>`)}
- if(o.bad)s.push(`<circle cx="${X(o.bad[1])}" cy="${Y(o.bad[0])}" r="22" fill="none" stroke="#c0392b" stroke-width="4"/>`);
+ if(o.last){const[,,c,d]=o.last;s.push(`<circle cx="${X(d)}" cy="${Y(c)}" r="19.6" fill="none" stroke="#fff" stroke-width="1.6" opacity=".9"/>`)}
+ if(o.sel)s.push(`<circle cx="${X(o.sel[1])}" cy="${Y(o.sel[0])}" r="21" fill="none" stroke="#1f8a55" stroke-width="2.6"/>`);
+ for(const[r,c]of o.hint||[])s.push(`<circle class="pulse" cx="${X(c)}" cy="${Y(r)}" r="21.5" fill="none" stroke="#1f8a55" stroke-width="3"/>`);
+ for(const m of o.dots||[]){const[r,c]=[m[2],m[3]];if(pos[r][c]==='.')s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="5.5" fill="#1f8a55" opacity=".7"/>`);else s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="21" fill="none" stroke="#1f8a55" stroke-width="2.4" stroke-dasharray="5 3"/>`)}
+ const arw=(m,col,id)=>{const[a,b,c,d]=m,x1=X(b),y1=Y(a),dx=X(d)-x1,dy=Y(c)-y1,l=Math.hypot(dx,dy)||1,k0=3/l,k=(l-11)/l;s.push(`<line x1="${x1+dx*k0}" y1="${y1+dy*k0}" x2="${x1+dx*k}" y2="${y1+dy*k}" stroke="${col}" stroke-width="2.8" stroke-linecap="round" opacity=".75" marker-end="url(#${svg.id}${id})"/>`)};
+ for(const m of o.warn||[])arw(m,'#d6453b','w');
+ for(const m of o.arrows||[])arw(m,'#2f7fd6','a');
+ if(o.bad)s.push(`<circle cx="${X(o.bad[1])}" cy="${Y(o.bad[0])}" r="21" fill="none" stroke="#d6453b" stroke-width="3"/>`);
  svg.innerHTML=s.join('');
 }
 function tap(svg,flip,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
@@ -345,7 +347,7 @@ function explorer(pre,op){
  const start=x=>x.g==='Bài học'&&x.id!=='qc_x'?0:x.f;
  function show(){
   const x=lines[li],mv=x.mv;let pos=grid(START);for(let i=0;i<st;i++)pos=apply(pos,mv[i]);
-  draw($(pre+'b'),pos,{flip,...(st?{last:mv[st-1],arrows:[mv[st-1]]}:{})});
+  draw($(pre+'b'),pos,{flip,...(st?{last:mv[st-1]}:{})});
   let h='',g='';lines.forEach((y,i)=>{if(y.g!==g){g=y.g;h+=`<div class="grp">${g}</div>`}
    h+=`<button class="item" data-i="${i}" aria-pressed="${i===li}"><span><b>${y.t}<span class="pill ${y.v}">${TONE[y.v]}</span></b><small>${Math.ceil(y.mv.length/2)} nước</small></span></button>`});
   $(pre+'L').innerHTML=`<div class="list">${h}</div>`;$(pre+'N').textContent=x.n;
