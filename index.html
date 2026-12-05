@@ -9,13 +9,13 @@
 <style>
 /* VOICE everyday learning, warm and patient, like a teacher beside the board
    IDEA a lesson book that comes with a real board: one lesson per page, picked from a menu, the board is always the hero
-   PICTURE white top bar, a pale green title band with the lesson's numbers, white page, pale green board; light theme only
+   PICTURE green top bar and green title band with the lesson's numbers, pale green page with white cards, pale green board; light theme only
    COLOUR white, green #1f7a4c for the interface, red #c62828 / black ink for the pieces; amber for hints
    TYPE Be Vietnam Pro for text, Noto Serif SC heavy for the carved characters
    LAYOUT board left and lesson panel right on wide screens; on phone title, board, controls, text */
-:root{color-scheme:light;--bg:#ffffff;--ink:#1c2b23;--mut:#5c7066;--line:#e1ebe4;--line2:#bcd6c5;--soft:#f4f9f5;--soft2:#e8f4ec;--pri:#1f7a4c;--top:#ffffff;--hero:#f4faf6;--red:#c62828;--blk:#34423b;--acc:#9a5b00;--ok:#11663f;--okbg:#e3f4ea;--bad:#a3221a;--badbg:#fde8e5;--warnbg:#fdf3e2}
+:root{color-scheme:light;--bg:#ffffff;--ink:#1c2b23;--mut:#5c7066;--line:#e1ebe4;--line2:#bcd6c5;--soft:#f2f8f4;--soft2:#e3f2e9;--pri:#1f7a4c;--top:#176b42;--hero:#1e8553;--page:#edf6f0;--red:#c62828;--blk:#34423b;--acc:#9a5b00;--ok:#11663f;--okbg:#e3f4ea;--bad:#a3221a;--badbg:#fde8e5;--warnbg:#fdf3e2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 h1{font-size:clamp(28px,4.4vw,40px);line-height:1.12;letter-spacing:-.01em;margin:0 0 10px;font-weight:600;text-wrap:balance}
@@ -66,48 +66,50 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 .rvm .mv{display:flex;justify-content:space-between;gap:6px;align-items:center}
 .pv{margin:10px 0 0;font-size:15px}
 @media(max-width:780px){.two{grid-template-columns:minmax(0,1fr)}.board{margin:0 auto}.sticky{position:static}.seg{margin-left:0}}
-.tb{position:sticky;top:0;z-index:20;background:var(--top);color:var(--ink);border-bottom:1px solid var(--line)}
+.tb{position:sticky;top:0;z-index:20;background:var(--top);color:#fff;border-bottom:1px solid rgba(255,255,255,.14)}
 .tb-in{max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:10px 14px;padding:9px max(3vw,14px);flex-wrap:wrap}
-.brand{color:var(--ink);text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap;display:flex;align-items:center;gap:8px}
-.brand .mk{width:28px;height:28px;border-radius:50%;background:#fff;color:#c0392b;display:grid;place-items:center;font:700 15px 'Noto Serif SC','Songti SC',serif;border:1.5px solid #e8b4ad}
+.brand{color:#fff;text-decoration:none;font-weight:600;font-size:17px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand .mk{width:28px;height:28px;border-radius:50%;background:#fff;color:#c0392b;display:grid;place-items:center;font:700 15px 'Noto Serif SC','Songti SC',serif}
 .pick{position:relative}
-.pick-b{display:flex;align-items:center;gap:8px;background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer;font:inherit;font-size:15px;max-width:min(64vw,460px)}
-.pick-b:hover{border-color:var(--line2)}
-.pick-b .g{color:var(--pri);white-space:nowrap}
+.pick-b{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:6px 14px;min-height:38px;cursor:pointer;font:inherit;font-size:15px;max-width:min(64vw,460px)}
+.pick-b:hover{background:rgba(255,255,255,.2)}
+.pick-b .g{color:#bfe9cf;white-space:nowrap}
 .pick-b .n{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pick-b svg{flex:none;color:var(--mut);transition:transform .15s}
+.pick-b svg{flex:none;color:#d6f2e1;transition:transform .15s}
 .pick-b[aria-expanded=true] svg{transform:rotate(180deg)}
-.pick-m{position:absolute;top:calc(100% + 8px);left:0;width:min(330px,92vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(20,50,35,.12);padding:6px 8px 8px;z-index:30;max-height:78vh;overflow:auto}
+.pick-m{position:absolute;top:calc(100% + 8px);left:0;width:min(330px,92vw);background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(10,50,30,.18);padding:6px 8px 8px;z-index:30;max-height:78vh;overflow:auto}
 .pick-m .pg{font-size:11.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:10px 10px 4px}
 .pick-m a{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;color:inherit;text-decoration:none;font-size:15px;line-height:1.3}
-.pick-m a b{width:24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12.5px;font-weight:600;color:var(--pri);flex:none}
+.pick-m a b{width:24px;height:24px;border-radius:50%;background:var(--soft2);display:grid;place-items:center;font-size:12.5px;font-weight:600;color:var(--pri);flex:none}
 .pick-m a small{color:var(--mut);margin-left:auto;font-size:12.5px;white-space:nowrap}
 .pick-m a:hover{background:var(--soft)}
-.pick-m a[aria-current=page]{background:var(--soft);color:var(--pri);font-weight:600}
+.pick-m a[aria-current=page]{background:var(--soft2);color:var(--pri);font-weight:600}
 .pick-m a[aria-current=page] b{background:var(--pri);color:#fff}
-.tabs{margin-left:auto;display:flex;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
-.tabs a{color:var(--mut);text-decoration:none;padding:5px 16px;border-radius:999px;font-size:15px;white-space:nowrap}
-.tabs a:hover{color:var(--ink)}
-.tabs a[aria-current=page]{background:var(--bg);color:var(--pri);font-weight:600;box-shadow:0 1px 3px rgba(20,50,35,.15)}
-.hero{background:var(--hero);color:var(--ink);border-bottom:1px solid var(--line)}
+.tabs{margin-left:auto;display:flex;background:rgba(0,0,0,.14);border-radius:999px;padding:3px;gap:2px}
+.tabs a{color:#e1f5e9;text-decoration:none;padding:5px 16px;border-radius:999px;font-size:15px;white-space:nowrap}
+.tabs a:hover{color:#fff;background:rgba(255,255,255,.1)}
+.tabs a[aria-current=page]{background:#fff;color:var(--pri);font-weight:600}
+.hero{background:var(--hero);color:#fff}
 .hero-in{margin:0 auto;display:flex;gap:18px 40px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
 .hero-tx{flex:1 1 480px;max-width:780px}.stats{flex:none}
-.hero .kicker{color:var(--pri);font-weight:500;font-size:14.5px;margin:0 0 4px}
-.hero h1{color:var(--ink);font-weight:600;margin:0 0 8px}
-.hero .lead{color:var(--mut);max-width:66ch;margin:0}
-.hero .lead a{color:var(--pri)}.hero .lead b{color:var(--ink);font-weight:600}
+.hero .kicker{color:#c9efd8;font-weight:500;font-size:14.5px;margin:0 0 4px}
+.hero h1{color:#fff;font-weight:600;margin:0 0 8px}
+.hero .lead{color:#e6f6ec;max-width:66ch;margin:0}
+.hero .lead a{color:#fff}.hero .lead b{color:#fff;font-weight:600}
 .hero-act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
-.hbtn{background:var(--pri);color:#fff;border:1px solid var(--pri);border-radius:10px;padding:7px 16px;font:inherit;font-weight:600;text-decoration:none;font-size:15px;min-height:42px;display:inline-flex;align-items:center;cursor:pointer}
-.hbtn:hover{filter:brightness(1.07)}
-.hbtn.o{background:var(--bg);color:var(--ink);border-color:var(--line);font-weight:400}
-.hbtn.o:hover{filter:none;border-color:var(--line2);background:var(--soft)}
-.hero .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0;background:var(--bg)}
-.hero .seg button{background:transparent;color:var(--mut);border:0;border-radius:0;font:inherit;font-size:14.5px;padding:7px 12px;min-height:40px;cursor:pointer}
-.hero .seg button[aria-pressed=true]{background:var(--soft2);color:var(--pri);font-weight:600}
+.hbtn{background:#fff;color:var(--pri);border:1px solid #fff;border-radius:10px;padding:7px 16px;font:inherit;font-weight:600;text-decoration:none;font-size:15px;min-height:42px;display:inline-flex;align-items:center;cursor:pointer}
+.hbtn:hover{background:#eefaf3}
+.hbtn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.5);font-weight:400}
+.hbtn.o:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.hero .seg{display:inline-flex;border:1px solid rgba(255,255,255,.45);border-radius:10px;overflow:hidden;margin:0;background:transparent}
+.hero .seg button{background:transparent;color:#e6f6ec;border:0;border-radius:0;font:inherit;font-size:14.5px;padding:7px 12px;min-height:40px;cursor:pointer}
+.hero .seg button:hover{background:rgba(255,255,255,.1)}
+.hero .seg button[aria-pressed=true]{background:#fff;color:var(--pri);font-weight:600}
 .stats{display:flex;gap:clamp(18px,3vw,34px);margin:0;flex-wrap:wrap}
 .stats>div{display:flex;flex-direction:column}
-.stats dt{order:2;font-size:13.5px;color:var(--mut)}
-.stats dd{order:1;margin:0;font-size:clamp(22px,2.6vw,28px);font-weight:600;color:var(--pri);line-height:1.15;font-variant-numeric:tabular-nums}
+.stats dt{order:2;font-size:13.5px;color:#d3f0de}
+.stats dd{order:1;margin:0;font-size:clamp(22px,2.6vw,28px);font-weight:600;color:#fff;line-height:1.15;font-variant-numeric:tabular-nums}
+.hero :focus-visible,.tb :focus-visible{outline-color:#fff}.pick-m :focus-visible{outline-color:var(--pri)}
 @media(max-width:720px){.tb{position:static}.tabs{margin-left:0;width:100%}.tabs a{flex:1;text-align:center;padding:5px 4px;font-size:14px}.pick{flex:1}.pick-b{max-width:none;width:100%}.pick-m{width:min(330px,calc(100vw - 28px))}}
 @media(max-width:430px){.pick-b .g{display:none}.brand{font-size:0;gap:0}}
 .hero{padding:0 max(5vw,16px)}.hero-in{max-width:1180px;padding:clamp(20px,2.8vw,34px) 0}
@@ -293,16 +295,16 @@ function piece(x,y,ch,s){
  else{const w=VN[ch.toUpperCase()],long=w.length>=4,fs=long?13.5:15;s.push(`<text x="${x}" y="${y+fs/2.8}" text-anchor="middle"${long?' textLength="28" lengthAdjust="spacingAndGlyphs"':''} style="font:700 ${fs}px 'Be Vietnam Pro',sans-serif;fill:${ink}">${w}</text>`)}
 }
 function draw(svg,pos,o={}){
- const F=!!o.flip,X=c=>M+(F?8-c:c)*Q,Y=r=>T+(F?9-r:r)*Q,LN='#86a894',s=[];
+ const F=!!o.flip,X=c=>M+(F?8-c:c)*Q,Y=r=>T+(F?9-r:r)*Q,LN='#7fa28d',s=[];
  const ln=(a,b,c,d,w)=>s.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${LN}" stroke-width="${w||1}"/>`);
  s.push(`<defs><marker id="${svg.id}a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d7a55"/></marker><marker id="${svg.id}w" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>`);
- s.push(`<rect x="${M-22}" y="${T-22}" width="${8*Q+44}" height="${9*Q+44}" rx="10" fill="#f1f8f3"/><rect x="${M-5}" y="${T-5}" width="${8*Q+10}" height="${9*Q+10}" fill="none" stroke="${LN}" stroke-width="1.5"/>`);
+ s.push(`<rect x="${M-22}" y="${T-22}" width="${8*Q+44}" height="${9*Q+44}" rx="10" fill="#e1efe6"/><rect x="${M-5}" y="${T-5}" width="${8*Q+10}" height="${9*Q+10}" fill="none" stroke="${LN}" stroke-width="1.5"/>`);
  for(let r=0;r<10;r++)ln(M,T+r*Q,M+8*Q,T+r*Q);
  for(let c=0;c<9;c++){if(c==0||c==8)ln(M+c*Q,T,M+c*Q,T+9*Q);else{ln(M+c*Q,T,M+c*Q,T+4*Q);ln(M+c*Q,T+5*Q,M+c*Q,T+9*Q)}}
  for(const r of[0,7]){ln(M+3*Q,T+r*Q,M+5*Q,T+(r+2)*Q);ln(M+5*Q,T+r*Q,M+3*Q,T+(r+2)*Q)}
  const mk=(r,c)=>{const x=M+c*Q,y=T+r*Q,d=4,l=8;for(const sx of[-1,1]){if((c==0&&sx<0)||(c==8&&sx>0))continue;for(const sy of[-1,1])s.push(`<path d="M${x+sx*(d+l)} ${y+sy*d}H${x+sx*d}V${y+sy*(d+l)}" fill="none" stroke="${LN}" stroke-width="1"/>`)}};
  for(const r of[2,7])for(const c of[1,7])mk(r,c);for(const r of[3,6])for(const c of[0,2,4,6,8])mk(r,c);
- s.push(`<text x="${M+2*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:700 21px 'Noto Serif SC',serif;fill:#9ab9a6">楚 河</text><text x="${M+6*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:700 21px 'Noto Serif SC',serif;fill:#9ab9a6">漢 界</text>`);
+ s.push(`<text x="${M+2*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:700 21px 'Noto Serif SC',serif;fill:#8fb19c">楚 河</text><text x="${M+6*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:700 21px 'Noto Serif SC',serif;fill:#8fb19c">漢 界</text>`);
  for(let c=0;c<9;c++)s.push(`<text x="${M+c*Q}" y="${T-26}" text-anchor="middle" style="font:500 12.5px 'Be Vietnam Pro',sans-serif;fill:${F?'var(--red)':'var(--mut)'}">${c+1}</text><text x="${M+c*Q}" y="${T+9*Q+38}" text-anchor="middle" style="font:500 13px 'Be Vietnam Pro',sans-serif;fill:${F?'var(--mut)':'var(--red)'}">${9-c}</text>`);
  if(o.last){const[a,b]=o.last;s.push(`<circle cx="${X(b)}" cy="${Y(a)}" r="7" fill="none" stroke="#1d7a55" stroke-width="2.5"/>`)}
  pos.forEach((row,r)=>row.forEach((ch,c)=>{if(ch!=='.')piece(X(c),Y(r),ch,s)}));
