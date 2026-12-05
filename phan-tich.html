@@ -778,7 +778,7 @@ function parseGame(text){
  const plain=strip(body).replace(/\{[^}]*\}|\([^)]*\)/g,' ');
  const longs=[...plain.matchAll(LONG)];let specs=[];
  if(longs.length)specs=longs.map(x=>({txt:x[0],sp:{types:LT[x[1]],...(/[1-9]/.test(x[2])?{file:+x[2]}:{who:LW[x[2]]}),acts:LA[x[3]],n:+x[4]}}));
- else specs=plain.replace(/[,;]/g,' ').split(/\s+/).map(t=>t.replace(/^\d+\.+/,'').replace(/^\.+/,'')).filter(t=>t&&!/^(\d+\.*|1-0|0-1|1\/2-1\/2|\*|…)$/.test(t)&&/[1-9一二三四五六七八九１-９]/.test(t)).map(t=>({txt:t,raw:t}));
+ else specs=plain.replace(/[,;]/g,' ').split(/\s+/).map(t=>t.replace(/^\d+\.+/,'').replace(/^\.+/,'')).filter(t=>t&&!/^(\d+\.*|1-0|0-1|1\/2-1\/2|\*|…)$/.test(t)&&(/[1-9一二三四五六七八九１-９]/.test(t)||COORD.test(t))).map(t=>({txt:t,raw:t})); // keep coordinates such as i0h0
  let vote=0,base=specs.some(s=>s.raw&&COORD.test(s.raw)&&/[a-i]10/.test(s.raw))?1:null; // xiangqi.com counts ranks 1-10
 
  for(let k=0;k<specs.length;k++){
