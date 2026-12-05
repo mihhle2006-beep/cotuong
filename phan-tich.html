@@ -64,7 +64,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 .hero :focus-visible,.tb :focus-visible{outline-color:#fff}.pick-m :focus-visible{outline-color:var(--pri)}
 @media(max-width:720px){.tb{position:static}.tabs{margin-left:0;width:100%}.tabs a{flex:1;text-align:center;padding:5px 4px;font-size:14px}.pick{flex:1}.pick-b{max-width:none;width:100%}.pick-m{width:min(330px,calc(100vw - 28px))}}
 @media(max-width:430px){.pick-b .g{display:none}.brand{font-size:0;gap:0}}
-.hero-in{max-width:1500px;padding:16px max(3vw,14px) 18px}.hero-tx{max-width:none}
+.hero-in{max-width:1500px;padding:16px max(3vw,14px) 18px;gap:14px 24px}.hero-tx{max-width:none}.stats{gap:clamp(16px,2vw,26px)}
 .hero h1{font-size:clamp(22px,2.4vw,26px);line-height:1.15;margin:0 0 2px}
 .hero .lead{font-size:15px}
 .hero-act{margin-top:12px;gap:8px}
@@ -137,6 +137,11 @@ dialog h2{margin:0 0 6px;font-size:18px}
 textarea{width:100%;min-height:180px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);resize:vertical}
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}
 .err{color:var(--bad);font-size:14px;margin:8px 0 0}
+.xq{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14.5px;transition:box-shadow .2s,border-color .2s}
+.xq.hi{border-color:var(--pri);box-shadow:0 0 0 3px var(--soft2)}
+.xq p{margin:0 0 8px}.xq ol{margin:8px 0 0;padding-left:20px;color:var(--mut);font-size:13.5px}.xq li{margin:2px 0}
+.bmr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bmr .note{margin:0}
+.bm{display:inline-flex;align-items:center;gap:6px;background:var(--pri);color:#fff;text-decoration:none;border-radius:10px;padding:7px 14px;font-weight:600;min-height:40px;cursor:grab}
 .tog{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);font-weight:400;margin-left:auto;cursor:pointer}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}.ld{animation:pulse 1.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.ld{animation:none}.ebar i,.bar i{transition:none}}
@@ -186,10 +191,15 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px) 30px;color:var(--m
 <div id="gaSum"></div></div>
 </section>
 </main>
-<footer><p><b>Máy phân tích.</b> <a href="https://github.com/official-pikafish/Pikafish" style="color:inherit">Pikafish</a> (mã nguồn mở, giấy phép GPLv3) được dịch sang WebAssembly và chạy ngay trong trình duyệt của bạn: lần đầu tải khoảng 48 MB (file mạng nơ-ron), các lần sau dùng lại bản đã lưu, không gửi ván đi đâu. Mã nguồn và cách dịch lại: thư mục <code>pikafish/wasm</code> của repo này. <a href="https://www.chessdb.cn/query_en/" style="color:inherit">ChessDB</a> là cơ sở dữ liệu cờ tướng trực tuyến được máy chấm sẵn rất sâu; trang gửi thế cờ đang xem (chỉ vị trí quân) tới ChessDB để lấy các nước và tỉ lệ thắng, hòa, thua. Ván đang xem được lưu trên trình duyệt này và trong đường link, nên chép link là gửi được cả ván.</p></footer>
+<footer><p><b>Máy phân tích.</b> <a href="https://github.com/official-pikafish/Pikafish" style="color:inherit">Pikafish</a> (mã nguồn mở, giấy phép GPLv3) được dịch sang WebAssembly và chạy ngay trong trình duyệt của bạn: lần đầu tải khoảng 48 MB (file mạng nơ-ron), các lần sau dùng lại bản đã lưu, không gửi ván đi đâu. Mã nguồn và cách dịch lại: thư mục <code>pikafish/wasm</code> của repo này. <a href="https://www.chessdb.cn/query_en/" style="color:inherit">ChessDB</a> là cơ sở dữ liệu cờ tướng trực tuyến được máy chấm sẵn rất sâu; trang gửi thế cờ đang xem (chỉ vị trí quân) tới ChessDB để lấy các nước và tỉ lệ thắng, hòa, thua. Ván đang xem được lưu trên trình duyệt này và trong đường link, nên chép link là gửi được cả ván. Dấu trang “Gửi sang Phân tích” chỉ đọc danh sách nước đang hiện trên trang ván bạn mở (ví dụ xiangqi.com) rồi mở trang này với các nước đó; nó không đọc gì khác và không gửi đi đâu.</p></footer>
 
 <dialog id="dImp"><h2>Nhập ván</h2>
-<p class="note" style="margin:0 0 8px">Dán các nước đi, mỗi nước cách nhau bằng dấu cách hoặc xuống dòng. Hiểu được: <b>Pháo 2 bình 5 Mã 8 tiến 7</b>, kiểu tắt <b>P2-5 M8.7 X1/1</b>, kiểu quốc tế <b>C2=5 h8+7</b>, hoặc tọa độ <b>h2e2 h9g7</b>. Số thứ tự nước có hay không đều được. Muốn bắt đầu từ một thế khác, dán chuỗi FEN ở dòng đầu.</p>
+<div class="xq" id="xq"><p><b>Ván chơi trên xiangqi.com.</b> Trang đó không cho trang khác đọc ván qua link, nên dùng nút dấu trang <b>Gửi sang Phân tích</b>: cài một lần, sau đó mở ván nào trên xiangqi.com, bấm dấu trang là ván tự mở ở đây và được chấm luôn.</p>
+<div class="bmr"><a class="bm" id="bmA" href="#">♟ Gửi sang Phân tích</a><button class="btn" id="bmC" type="button">Chép mã dấu trang</button><span class="note" id="bmS" role="status"></span></div>
+<ol><li><b>Máy tính:</b> kéo nút xanh lên thanh dấu trang (Ctrl+Shift+B nếu chưa thấy thanh đó).</li>
+<li><b>Điện thoại:</b> bấm “Chép mã dấu trang”, lưu một dấu trang bất kỳ rồi sửa nó: tên “Phân tích”, dán mã vào ô địa chỉ (URL).</li>
+<li>Mở ván trên xiangqi.com (link dạng play.xiangqi.com/game/…), bấm dấu trang đó. Trên điện thoại: gõ “Phân tích” vào thanh địa chỉ rồi chọn dấu trang.</li></ol></div>
+<p class="note" style="margin:0 0 8px">Hoặc dán các nước đi, mỗi nước cách nhau bằng dấu cách hoặc xuống dòng (chép cả bảng nước đi từ trang khác cũng được). Hiểu được: <b>Pháo 2 bình 5 Mã 8 tiến 7</b>, kiểu tắt <b>P2-5 M8.7 X1/1</b>, kiểu quốc tế <b>C2=5 h8+7</b>, chữ Hán <b>炮二平五 马8进7</b>, hoặc tọa độ <b>h2e2 h9g7</b>. Muốn bắt đầu từ một thế khác, dán chuỗi FEN ở dòng đầu.</p>
 <textarea id="tImp" spellcheck="false" placeholder="1. Pháo 2 bình 5   Mã 8 tiến 7&#10;2. Mã 2 tiến 3   Xe 9 bình 8"></textarea>
 <p class="err" id="eImp" role="alert"></p>
 <div class="row"><button class="btn" id="cImp">Hủy</button><button class="btn main" id="oImp">Nhập</button></div></dialog>
@@ -293,8 +303,11 @@ function loadFrom(fen,uciList,cur){
   G.moves.push(mkMove(b,m));b=apply(b,m);red=!red}
  rebuild();G.cur=Math.max(0,Math.min(G.moves.length,cur??G.moves.length));
 }
+let RUN=false,RUN_NOTE='';
 function init(){
  const h=new URLSearchParams(location.hash.slice(1));
+ if(h.has('t')){const r=parseGame(h.get('t'));loadFrom(toFen(r.start.b,r.start.red),r.moves.map(toUci));
+  RUN_NOTE=`Đã nhận ván ${r.moves.length} nước.`+(r.err?' '+r.err:'');if(h.get('run')==='1'&&r.moves.length){try{sessionStorage.setItem('pt-run','1')}catch(e){}}return}
  if(h.has('m')||h.has('f')){loadFrom((h.get('f')||STARTFEN).replace(/_/g,' '),(h.get('m')||'').split(',').filter(Boolean));return}
  try{const s=JSON.parse(store.get('pt-game','null'));if(s){loadFrom(s.f,(s.m||'').split(',').filter(Boolean),s.c);return}}catch(e){}
  loadFrom(STARTFEN,[]);
@@ -437,7 +450,11 @@ function renderMoves(){
  const c=$('mvs'),on=c.querySelector('.on');if(on){if(on.offsetTop<c.scrollTop)c.scrollTop=on.offsetTop-4;else if(on.offsetTop+on.offsetHeight>c.scrollTop+c.clientHeight)c.scrollTop=on.offsetTop+on.offsetHeight-c.clientHeight+4}
 }
 function renderEval(v){$('ebi').style.height=(v==null?50:redPct(v))+'%'}
-function renderEngine(){
+function autoRun(){ // a game sent from another site: score it as soon as the chosen engine can
+ if(!RUN||gaRun)return;if(SRC==='pf'&&['off','coi','loading','init'].includes(PF.st))return;
+ RUN=false;try{sessionStorage.removeItem('pt-run')}catch(e){}analyseGame();
+}
+function renderEngine(){if(RUN)setTimeout(autoRun);
  const i=G.cur,fen=fenAt(i),e=C.get(fen),red=RT[i],b=P[i];let h='',cd='';
  const toRed=s=>red?s:-s;
  $('sPF').setAttribute('aria-pressed',SRC==='pf');$('sDB').setAttribute('aria-pressed',SRC==='cdb');$('gdW').hidden=!(SRC==='pf'&&PF.st==='ready');
@@ -651,18 +668,32 @@ function matchSpec(b,red,sp){
  const out=[];for(const mv of allLegal(b,red)){const d=desc(b,mv);if(!sp.types.includes(d.t)||!sp.acts.includes(d.act)||d.n!==sp.n)continue;
   if(sp.file!==undefined?d.file!==sp.file:d.who!==sp.who)continue;out.push(mv)}return out;
 }
+const CNP={'车':'R','車':'R','俥':'R','马':'H','馬':'H','傌':'H','相':'E','象':'E','仕':'A','士':'A','帅':'K','帥':'K','将':'K','將':'K','炮':'C','砲':'C','包':'C','兵':'P','卒':'P'};
+const CNW={'前':'trước','后':'sau','後':'sau','中':'giữa'},CNA={'进':'tiến','進':'tiến','退':'thoái','平':'bình'};
+const CNN=c=>{let i='一二三四五六七八九'.indexOf(c);if(i<0)i='１２３４５６７８９'.indexOf(c);if(i<0)i='123456789'.indexOf(c);return i+1};
+const CNMOVE=/([车車俥马馬傌相象仕士帅帥将將炮砲包兵卒前后後中][车車俥马馬傌相象仕士帅帥将將炮砲包兵卒一二三四五六七八九1-9１-９][进進退平][一二三四五六七八九1-9１-９])/g;
+function cnSpec(t){ // Chinese notation: 炮二平五, 马8进7, 前车进1
+ const c=[...t];if(c.length!==4)return null;const act=CNA[c[2]],n=CNN(c[3]);if(!act||!n)return null;
+ if(CNP[c[0]]&&CNN(c[1]))return{types:[CNP[c[0]]],file:CNN(c[1]),acts:[act],n};
+ if(CNW[c[0]]&&CNP[c[1]])return{types:[CNP[c[1]]],who:CNW[c[0]],acts:[act],n};return null;
+}
+const COORD=/^([a-i])(\d{1,2})-?([a-i])(\d{1,2})$/;
 function parseGame(text){
  let start=parseFen(STARTFEN),body=text;const f=parseFen(text);if(f){start=f;body=text.replace(f.text,' ')}
+ body=body.replace(/https?:\/\/\S+/g,' ').replace(CNMOVE,' $1 ');
  let b=start.b,red=start.red;const moves=[];
  const plain=strip(body).replace(/\{[^}]*\}|\([^)]*\)/g,' ');
  const longs=[...plain.matchAll(LONG)];let specs=[];
  if(longs.length)specs=longs.map(x=>({txt:x[0],sp:{types:LT[x[1]],...(/[1-9]/.test(x[2])?{file:+x[2]}:{who:LW[x[2]]}),acts:LA[x[3]],n:+x[4]}}));
- else specs=plain.replace(/[,;]/g,' ').split(/\s+/).map(t=>t.replace(/^\d+\.+/,'').replace(/^\.+/,'')).filter(t=>t&&!/^(\d+\.*|1-0|0-1|1\/2-1\/2|\*|…)$/.test(t)).map(t=>({txt:t,raw:t}));
- let vote=0;
+ else specs=plain.replace(/[,;]/g,' ').split(/\s+/).map(t=>t.replace(/^\d+\.+/,'').replace(/^\.+/,'')).filter(t=>t&&!/^(\d+\.*|1-0|0-1|1\/2-1\/2|\*|…)$/.test(t)&&/[1-9一二三四五六七八九１-９]/.test(t)).map(t=>({txt:t,raw:t}));
+ let vote=0,base=specs.some(s=>s.raw&&COORD.test(s.raw)&&/[a-i]10/.test(s.raw))?1:null; // xiangqi.com counts ranks 1-10
+
  for(let k=0;k<specs.length;k++){
   const s=specs[k];let cand=[];
-  if(s.raw&&/^[a-i]\d-?[a-i]\d$/i.test(s.raw)){const u=s.raw.replace('-','').toLowerCase(),m=fromUci(u);if(b[m[0]][m[1]]!=='.'&&isR(b[m[0]][m[1]])===red&&legalFrom(b,m[0],m[1]).some(x=>x[2]===m[2]&&x[3]===m[3]))cand=[m]}
-  else{const sp=s.sp||shortSpec(s.raw);if(!sp)return{err:`Không hiểu nước thứ ${k+1}: “${s.txt}”.`,start,moves};
+  if(s.raw&&COORD.test(s.raw)){const q=COORD.exec(s.raw);
+   for(const bs of base===null?[0,1]:[base]){const r1=+q[2]-bs,r2=+q[4]-bs;if(r1<0||r1>9||r2<0||r2>9)continue;const m=fromUci(q[1]+r1+q[3]+r2);
+    if(b[m[0]][m[1]]!=='.'&&isR(b[m[0]][m[1]])===red&&legalFrom(b,m[0],m[1]).some(x=>x[2]===m[2]&&x[3]===m[3])){cand=[m];base=bs;break}}}
+  else{const sp=s.sp||shortSpec(s.raw)||cnSpec(s.raw);if(!sp)return{err:`Không hiểu nước thứ ${k+1}: “${s.txt}”.`,start,moves};
    cand=matchSpec(b,red,sp);
    if(cand.length>1&&s.raw){ // P, C, B, '.' and '-' mean different things in Vietnamese and international notation
     const wx=matchSpec(b,red,{...sp,types:sp.types.slice(0,1),acts:sp.acts.slice(0,1)}),vn=matchSpec(b,red,{...sp,types:sp.types.slice(-1),acts:sp.acts.slice(-1)});
@@ -675,9 +706,11 @@ function parseGame(text){
  }
  return{start,moves};
 }
+const LINKMSG='Link ván không đọc trực tiếp được: xiangqi.com không cho trang khác lấy ván. Mở link đó rồi bấm dấu trang “Gửi sang Phân tích” ở khung trên, hoặc chép bảng nước đi (tab Moves) dán vào đây.';
+function flashXq(){const x=$('xq');x.classList.add('hi');x.scrollIntoView({block:'nearest'});setTimeout(()=>x.classList.remove('hi'),2500)}
 function doImport(){
- const r=parseGame($('tImp').value);
- if(!r.moves.length&&r.err){$('eImp').textContent=r.err;return}
+ const txt=$('tImp').value,r=parseGame(txt),link=/https?:\/\//i.test(txt);
+ if(!r.moves.length){$('eImp').textContent=link?LINKMSG:r.err||'Chưa có nước nào để nhập.';if(link)flashXq();return}
  loadFrom(toFen(r.start.b,r.start.red),[]);let b=G.start;for(const m of r.moves){G.moves.push(mkMove(b,m));b=apply(b,m)}rebuild();
  $('eImp').textContent=r.err?r.err+' Bấm Hủy để xem phần đã nhập.':'';if(!r.err)$('dImp').close();
  go(G.moves.length);
@@ -711,7 +744,16 @@ $('gr').addEventListener('click',e=>{const p=$('gr').createSVGPoint();p.x=e.clie
 $('bNew').onclick=()=>{if(G.moves.length&&!confirm('Bắt đầu ván mới? Ván đang xem sẽ bị xóa (link cũ vẫn mở lại được).'))return;loadFrom(STARTFEN,[]);go(0)};
 $('bFlip').onclick=()=>{G.flip=!G.flip;store.set('pt-flip',G.flip?'1':'');render()};
 $('bUndo').onclick=()=>{if(!G.moves.length)return;G.moves.pop();rebuild();go(Math.min(G.cur,G.moves.length))};
-$('bImp').onclick=()=>{$('eImp').textContent='';$('dImp').showModal();$('tImp').focus()};
+$('bImp').onclick=()=>{$('eImp').textContent='';$('bmS').textContent='';$('dImp').showModal();$('tImp').focus()};
+function bookmarklet(){ // runs on the game page the user has open: reads the move list shown there, opens this page with it
+ const P='车車俥马馬傌相象仕士帅帥将將炮砲包兵卒',N='一二三四五六七八九1-9１-９',url=location.href.split('#')[0].split('?')[0];
+ const src=`(function(){var R=/^(?:[KAEHRCPkaehrcp][1-9]|[+-][KAEHRCPkaehrcp])[+=.-][1-9]$|^[${P}前后後中][${P}${N}][进進退平][${N}]$/,o=[],w=document.createTreeWalker(document.body,4),n,t;while(n=w.nextNode()){t=n.nodeValue.trim();if(R.test(t))o.push(t)}if(!o.length){alert('Không thấy nước đi nào trên trang này. Hãy mở trang ván cờ (ví dụ play.xiangqi.com/game/...), chọn tab Moves rồi bấm lại.');return}var u='${url}#t='+encodeURIComponent(o.join(' '))+'&run=1';if(!window.open(u,'_blank'))location.href=u})()`;
+ return 'javascript:'+encodeURIComponent(src);
+}
+$('bmA').href=bookmarklet();
+$('bmA').onclick=e=>{e.preventDefault();$('bmS').textContent='Kéo nút này lên thanh dấu trang, rồi bấm nó khi đang mở ván trên xiangqi.com.'};
+$('bmC').onclick=async()=>{try{await navigator.clipboard.writeText(bookmarklet());$('bmS').textContent='Đã chép mã. Dán vào ô địa chỉ (URL) của dấu trang mới.'}catch(e){$('tImp').value=bookmarklet();$('tImp').select();$('bmS').textContent='Không chép tự động được: mã đã nằm trong ô bên dưới, chép tay rồi xóa ô đó đi.'}};
+$('tImp').addEventListener('input',()=>{if(/xiangqi\.com\/(game|review)/i.test($('tImp').value)){$('eImp').textContent=LINKMSG;flashXq()}});
 $('cImp').onclick=()=>$('dImp').close();$('oImp').onclick=doImport;
 $('bExp').onclick=()=>{$('tExp').value=exportText();$('eExp').textContent='';$('dExp').showModal()};
 $('cExp').onclick=()=>$('dExp').close();
@@ -725,11 +767,11 @@ function setNot(v){NOT=v;store.set('pt-not',v);$('nv').setAttribute('aria-presse
 $('lh').onclick=()=>setLbl('han');$('lv').onclick=()=>setLbl('vn');$('nv').onclick=()=>setNot('vn');$('nw').onclick=()=>setNot('wx');
 document.addEventListener('keydown',e=>{if(e.target.closest('textarea,input,dialog'))return;
  if(e.key==='ArrowLeft'){go(G.cur-1);e.preventDefault()}else if(e.key==='ArrowRight'){go(G.cur+1);e.preventDefault()}else if(e.key==='Home')go(0);else if(e.key==='End')go(G.moves.length)});
-window.addEventListener('hashchange',()=>{const h=new URLSearchParams(location.hash.slice(1));const mv=(h.get('m')||'').split(',').filter(Boolean).join(',');if(mv!==G.moves.map(x=>x.u).join(',')){init();go(G.moves.length)}});
+window.addEventListener('hashchange',()=>{const h=new URLSearchParams(location.hash.slice(1));const mv=(h.get('m')||'').split(',').filter(Boolean).join(',');if(h.has('t')||mv!==G.moves.map(x=>x.u).join(',')){gaRun=0;init();RUN=sessionStorage.getItem('pt-run')==='1';go(G.moves.length);if(RUN_NOTE)$('gaSt').textContent=RUN_NOTE}});
 
 G.flip=store.get('pt-flip','')==='1';ARROWS=store.get('pt-arw','1')==='1';$('arw').checked=ARROWS;
 $('lh').setAttribute('aria-pressed',LBL==='han');$('lv').setAttribute('aria-pressed',LBL==='vn');$('nv').setAttribute('aria-pressed',NOT==='vn');$('nw').setAttribute('aria-pressed',NOT==='wx');
-init();save();render();wantEngine();if(SRC==='pf')pfStart();
+init();try{RUN=sessionStorage.getItem('pt-run')==='1'}catch(e){}save();render();wantEngine();if(SRC==='pf')pfStart();if(RUN_NOTE)$('gaSt').textContent=RUN_NOTE;
 window.__pt={G,C,EV,PF,parseGame,nameVN,nameWX,toFen,P:()=>P};
 }
 </script>

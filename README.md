@@ -23,7 +23,8 @@ Dán một ván thật vào là trang chấm từng nước, giống các phần
 - bàn cờ có thanh điểm, mũi tên cho các nước máy chọn, bấm quân để đi thử nhánh khác;
 - khung máy phân tích: 3 đường đi tốt nhất kèm điểm và độ sâu, nút "Tính sâu hơn"; khung ChessDB: các nước có trong cơ sở dữ liệu kèm tỉ lệ thắng, hòa, thua;
 - danh sách nước có chấm màu (tốt nhất, tốt, chưa chính xác, sai, sai nặng), biểu đồ điểm cả ván, bảng tổng kết từng bên và các nước mất điểm nhiều nhất;
-- nhập ván theo cách ghi tiếng Việt (`Pháo 2 bình 5`, `P2-5`, `M2.3`), cách ghi quốc tế (`C2=5`, `N2+3`), hoặc UCI (`h2e2`); có thể bắt đầu từ một thế cờ (FEN ở dòng đầu);
+- nhập ván theo cách ghi tiếng Việt (`Pháo 2 bình 5`, `P2-5`, `M2.3`), cách ghi quốc tế (`C2=5`, `N2+3`), chữ Hán (`炮二平五`, `马8进7`), hoặc tọa độ (`h2e2`, cả kiểu đếm hàng 1–10 của xiangqi.com); dán cả bảng nước đi chép từ trang khác cũng được; có thể bắt đầu từ một thế cờ (FEN ở dòng đầu);
+- ván chơi trên xiangqi.com: trang đó không cho trang khác đọc ván qua link, nên trong hộp "Nhập ván" có nút dấu trang **Gửi sang Phân tích**. Cài một lần (máy tính: kéo lên thanh dấu trang; điện thoại: chép mã rồi lưu thành dấu trang). Khi đang mở một ván trên xiangqi.com, bấm dấu trang đó: nó đọc danh sách nước đang hiện trên trang, mở trang phân tích với các nước đó (`#t=...&run=1`) và tự chấm cả ván bằng nguồn điểm đang chọn;
 - ván được lưu trong trình duyệt và trong đường link, nên chép link là gửi được cả ván.
 
 Hai nguồn điểm, chọn ở đầu khung máy phân tích:
