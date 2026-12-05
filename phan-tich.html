@@ -125,9 +125,11 @@ main{max-width:1500px;margin:0 auto;padding:16px max(3vw,14px) 28px;display:grid
 .d1 .mv{font-weight:600;font-size:15.5px;line-height:1.35}.d1.r .mv{color:var(--red)}
 .d1:hover{border-color:var(--line2);background:var(--soft)}.d1.none{cursor:default}.d1.none:hover{background:var(--bg);border-color:var(--line)}
 .lt{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:0 0 2px;padding-top:10px;border-top:1px solid var(--line)}
-.ln{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:start;width:100%;text-align:left;font:inherit;background:none;border:0;border-radius:8px;padding:6px 4px;margin:0;cursor:pointer;color:var(--mut)}
+.ln{display:grid;grid-template-columns:20px 52px minmax(0,1fr);gap:8px;align-items:start;width:100%;text-align:left;font:inherit;background:none;border:0;border-radius:8px;padding:6px 4px;margin:0;cursor:pointer;color:var(--mut)}
 .ln:hover{background:var(--soft)}
 .ln .sc{text-align:center;margin-top:1px}
+.nb{width:19px;height:19px;border-radius:50%;background:#3f6f52;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;margin-top:2px}
+.lth{text-transform:none;letter-spacing:0;font-weight:400}
 .ln .pv{font-size:13.5px;line-height:1.6}
 .pv .pr{color:#b0463e}.pv .pk{color:var(--ink)}.pv b{font-weight:600}.pv .no{color:var(--mut);font-variant-numeric:tabular-nums}
 .more{background:none;border:0;padding:6px 4px 0;color:var(--pri);font:inherit;font-size:14px;cursor:pointer}.more:hover{text-decoration:underline}
@@ -158,6 +160,8 @@ textarea{width:100%;min-height:180px;font:14px/1.5 ui-monospace,Menlo,Consolas,m
 .xq.hi{border-color:var(--pri);box-shadow:0 0 0 3px var(--soft2)}
 .xq p{margin:0 0 8px}.xq ol{margin:8px 0 0;padding-left:20px;color:var(--mut);font-size:13.5px}.xq li{margin:2px 0}
 .bmr{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bmr .note{margin:0}
+.bmt{margin:10px 0 0!important;font-size:13.5px;font-weight:600}
+.bmo{margin-top:6px;font-size:13.5px}.bmo summary{cursor:pointer;color:var(--pri)}.bmo b.h{display:block;margin-top:8px;color:var(--ink)}.bmo ol{margin-top:2px}
 .bm{display:inline-flex;align-items:center;gap:6px;background:var(--pri);color:#fff;text-decoration:none;border-radius:10px;padding:7px 14px;font-weight:600;min-height:40px;cursor:grab}
 .tog{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);font-weight:400;margin-left:auto;cursor:pointer}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}.ld{animation:pulse 1.2s ease-in-out infinite}
@@ -214,9 +218,8 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px) 30px;color:var(--m
 <dialog id="dImp"><h2>Nhập ván</h2>
 <div class="xq" id="xq"><p><b>Ván chơi trên xiangqi.com.</b> Trang đó không cho trang khác đọc ván qua link, nên dùng nút dấu trang <b>Gửi sang Phân tích</b>: cài một lần, sau đó mở ván nào trên xiangqi.com, bấm dấu trang là ván tự mở ở đây và được chấm luôn.</p>
 <div class="bmr"><a class="bm" id="bmA" href="#">♟ Gửi sang Phân tích</a><button class="btn" id="bmC" type="button">Chép mã dấu trang</button><span class="note" id="bmS" role="status"></span></div>
-<ol><li><b>Máy tính:</b> kéo nút xanh lên thanh dấu trang (Ctrl+Shift+B nếu chưa thấy thanh đó).</li>
-<li><b>Điện thoại:</b> bấm “Chép mã dấu trang”, lưu một dấu trang bất kỳ rồi sửa nó: tên “Phân tích”, dán mã vào ô địa chỉ (URL).</li>
-<li>Mở ván trên xiangqi.com (link dạng play.xiangqi.com/game/…), bấm dấu trang đó. Trên điện thoại: gõ “Phân tích” vào thanh địa chỉ rồi chọn dấu trang.</li></ol></div>
+<p class="bmt" id="bmT"></p><ol id="bmH"></ol>
+<details class="bmo"><summary>Cách cài trên trình duyệt khác</summary><div id="bmO"></div></details></div>
 <p class="note" style="margin:0 0 8px">Hoặc dán các nước đi, mỗi nước cách nhau bằng dấu cách hoặc xuống dòng (chép cả bảng nước đi từ trang khác cũng được). Hiểu được: <b>Pháo 2 bình 5 Mã 8 tiến 7</b>, kiểu tắt <b>P2-5 M8.7 X1/1</b>, kiểu quốc tế <b>C2=5 h8+7</b>, chữ Hán <b>炮二平五 马8进7</b>, hoặc tọa độ <b>h2e2 h9g7</b>. Muốn bắt đầu từ một thế khác, dán chuỗi FEN ở dòng đầu.</p>
 <textarea id="tImp" spellcheck="false" placeholder="1. Pháo 2 bình 5   Mã 8 tiến 7&#10;2. Mã 2 tiến 3   Xe 9 bình 8"></textarea>
 <p class="err" id="eImp" role="alert"></p>
@@ -410,7 +413,7 @@ function piece(x,y,ch,s){
  if(LBL==='han')s.push(`<text x="${x}" y="${y+7.5}" text-anchor="middle" style="font:700 21px 'Noto Serif SC','Songti SC','PingFang SC',serif;fill:${ink}">${HAN[ch]}</text>`);
  else{const w=VN[ch.toUpperCase()],long=w.length>=4,fs=long?13.5:15;s.push(`<text x="${x}" y="${y+fs/2.8}" text-anchor="middle"${long?' textLength="28" lengthAdjust="spacingAndGlyphs"':''} style="font:700 ${fs}px 'Be Vietnam Pro',sans-serif;fill:${ink}">${w}</text>`)}
 }
-const ARW={me:'#2f7fd6',opp:'#e2566b'},LM='#d99a1e'; // arrows: best move for the side to move (blue), the other side's answer (pink); last move (gold)
+const ARW={me:'#2b8f55',opp:'#e2566b'},LM='#d99a1e'; // arrows: numbered choices for the side to move (green), the other side's answer to choice 1 (pink); last move (gold)
 const QB={best:'#1f9d55',good:'#5bb283',inacc:'#e0a21b',mist:'#e8590c',blun:'#c62828'}; // move-quality badge colours
 function draw(svg,pos,o={}){
  const F=!!o.flip,X=c=>M+(F?8-c:c)*Q,Y=r=>T+(F?9-r:r)*Q,LN='#7fa28d',s=[];
@@ -431,8 +434,10 @@ function draw(svg,pos,o={}){
  if(o.check)s.push(`<circle cx="${X(o.check[1])}" cy="${Y(o.check[0])}" r="21" fill="none" stroke="#d6453b" stroke-width="2.6"/>`);
  if(o.sel)s.push(`<circle cx="${X(o.sel[1])}" cy="${Y(o.sel[0])}" r="21" fill="none" stroke="#1f8a55" stroke-width="2.6"/>`);
  for(const m of o.dots||[]){const[r,c]=[m[2],m[3]];if(pos[r][c]==='.')s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="5.5" fill="#1f8a55" opacity=".7"/>`);else s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="21" fill="none" stroke="#1f8a55" stroke-width="2.4" stroke-dasharray="5 3"/>`)}
- for(const a of o.arrows||[]){const[r0,c0,r1,c1]=a.m,x1=X(c0),y1=Y(r0),dx=X(c1)-x1,dy=Y(r1)-y1,l=Math.hypot(dx,dy)||1,k0=3/l,k=(l-11)/l;
-  s.push(`<line x1="${x1+dx*k0}" y1="${y1+dy*k0}" x2="${x1+dx*k}" y2="${y1+dy*k}" stroke="${ARW[a.k]}" stroke-width="2.8" stroke-linecap="round" opacity=".72" marker-end="url(#ah${a.k})"/>`)}
+ for(const a of o.arrows||[]){const[r0,c0,r1,c1]=a.m,x1=X(c0),y1=Y(r0),dx=X(c1)-x1,dy=Y(r1)-y1,l=Math.hypot(dx,dy)||1,k0=3/l,k=(l-11)/l,op=a.n>1?.6:.75;
+  s.push(`<line x1="${x1+dx*k0}" y1="${y1+dy*k0}" x2="${x1+dx*k}" y2="${y1+dy*k}" stroke="${ARW[a.k]}" stroke-width="${a.n>1?2.5:2.8}" stroke-linecap="round" opacity="${op}" marker-end="url(#ah${a.k})"/>`);
+  if(a.n){const bx=x1+dx*.5,by=y1+dy*.5; // choice number in the middle of the arrow
+   s.push(`<circle cx="${bx}" cy="${by}" r="7.6" fill="#3f6f52" stroke="#fff" stroke-width="1.4" opacity=".95"/><text x="${bx}" y="${by+3.4}" text-anchor="middle" style="font:600 10px 'Be Vietnam Pro',sans-serif;fill:#fff">${a.n}</text>`)}}
  if(o.badge){const{r,c,q}=o.badge,x=X(c)+14.5,y=Y(r)-14.5,g=QB[q];if(g){ // quality of the move just played, on the piece that moved
   const star=[...Array(10)].map((_,j)=>{const t=-Math.PI/2+j*Math.PI/5,rr=j%2?2.3:5.2;return (j?'L':'M')+(x+rr*Math.cos(t)).toFixed(2)+' '+(y+rr*Math.sin(t)).toFixed(2)}).join('')+'z';
   s.push(`<circle cx="${x}" cy="${y}" r="8.6" fill="${g}" stroke="#fff" stroke-width="1.6"/>`+(q==='best'?`<path d="${star}" fill="#fff"/>`:q==='good'?`<path d="M${x-3.6} ${y+.2}L${x-1.1} ${y+2.7}L${x+3.7} ${y-2.4}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
@@ -452,8 +457,12 @@ function pvHtml(i,names){ // names start at ply i (position index); red moves ti
 function bestPv(fen){ // principal line of the chosen source: [best move, the other side's best answer, ...]
  const v=SRC==='pf'&&EV.get(fen);if(v&&v.lines.length)return v.lines[0].pv&&v.lines[0].pv.length?v.lines[0].pv:[v.lines[0].u];
  const e=C.get(fen);if(!e||e.st!=='ok'||!e.list.length)return null;const t=topLines(e)[0];return e.pv&&e.pv.pv[0]===t.u?e.pv.pv:[t.u]}
-function engineArrows(){if(!ARROWS)return[];const pv=bestPv(fenAt(G.cur));if(!pv)return[];
- const out=[{m:fromUci(pv[0]),k:'me'}];if(pv[1])out.unshift({m:fromUci(pv[1]),k:'opp'});return out}
+function choices(fen){ // the moves of the main lines, best first: up to 3
+ const v=SRC==='pf'&&EV.get(fen);if(v&&v.lines.length)return v.lines.slice(0,3).map(x=>x.u);return topLines(C.get(fen)).map(x=>x.u)}
+function engineArrows(){if(!ARROWS)return[];const fen=fenAt(G.cur),pv=bestPv(fen);if(!pv)return[];
+ const ch=choices(fen);if(!ch.length||ch[0]!==pv[0])ch.unshift(pv[0]);
+ const out=ch.slice(0,3).map((u,i)=>({m:fromUci(u),k:'me',n:i+1})).reverse(); // choice 1 drawn last, on top
+ if(pv[1])out.unshift({m:fromUci(pv[1]),k:'opp'});return out}
 const swatch=k=>`<svg class="sw" viewBox="0 0 26 12" aria-hidden="true"><line x1="2" y1="6" x2="16" y2="6" stroke="${ARW[k]}" stroke-width="2.6" stroke-linecap="round"/><path d="M15 1.5L24 6L15 10.5z" fill="${ARW[k]}"/></svg>`;
 function duo(b,red,pv){ // the best move for the side to move and the other side's best answer
  if(!pv||!pv.length)return'';const nm=pvNames(b,red,pv,2);if(!nm.length)return'';const me=red?'Đỏ':'Đen',op=red?'Đen':'Đỏ';
@@ -462,8 +471,8 @@ function duo(b,red,pv){ // the best move for the side to move and the other side
         :`<div class="d1 none">${swatch('opp')}<span class="who">${op} đáp tốt nhất</span><span class="mv ld">…</span></div>`)+'</div>'}
 function evalHead(v){return `<div class="eh"><span class="big ${scCls(v)}">${scTxt(v)}</span><span class="w"><b>${scWord(v)}</b><small>theo phía Đỏ · đơn vị: tốt</small></span></div>`}
 function lineRows(i,b,red,toRed,lines){ // lines: [{u, s from the side to move, pv or null while loading}]
- return '<div class="lt">Các hướng chính</div>'+lines.map(x=>{const vv=toRed(x.s);
-  return `<button class="ln" data-play="${x.u}"><span class="sc ${scCls(vv)}">${scShort(vv)}</span><span class="pv">${pvHtml(i,pvNames(b,red,x.pv||[x.u],10))}${x.pv?'':'<span class="ld">…</span>'}</span></button>`}).join('')}
+ return '<div class="lt">Các hướng chính <span class="lth">(số trên mũi tên)</span></div>'+lines.map((x,k)=>{const vv=toRed(x.s);
+  return `<button class="ln" data-play="${x.u}"><span class="nb">${k+1}</span><span class="sc ${scCls(vv)}">${scShort(vv)}</span><span class="pv">${pvHtml(i,pvNames(b,red,x.pv||[x.u],10))}${x.pv?'':'<span class="ld">…</span>'}</span></button>`}).join('')}
 function drawBoard(){
  const b=P[G.cur],red=RT[G.cur],k=inCheck(b,red)?kingAt(b,red):null;
  const lm=G.cur>0?G.moves[G.cur-1].m:null,me=lm&&moveEval(G.cur-1);
@@ -796,11 +805,21 @@ $('bUndo').onclick=()=>{if(!G.moves.length)return;G.moves.pop();rebuild();go(Mat
 $('bImp').onclick=()=>{$('eImp').textContent='';$('bmS').textContent='';$('dImp').showModal();$('tImp').focus()};
 function bookmarklet(){ // runs on the game page the user has open: reads the move list shown there, opens this page with it
  const P='车車俥马馬傌相象仕士帅帥将將炮砲包兵卒',N='一二三四五六七八九1-9１-９',url=location.href.split('#')[0].split('?')[0];
- const src=`(function(){var R=/^(?:[KAEHRCPkaehrcp][1-9]|[+-][KAEHRCPkaehrcp])[+=.-][1-9]$|^[${P}前后後中][${P}${N}][进進退平][${N}]$/,o=[],w=document.createTreeWalker(document.body,4),n,t;while(n=w.nextNode()){t=n.nodeValue.trim();if(R.test(t))o.push(t)}if(!o.length){alert('Không thấy nước đi nào trên trang này. Hãy mở trang ván cờ (ví dụ play.xiangqi.com/game/...), chọn tab Moves rồi bấm lại.');return}var u='${url}#t='+encodeURIComponent(o.join(' '))+'&run=1';if(!window.open(u,'_blank'))location.href=u})()`;
+ const src=`(function(){var R=/^(?:[KAEHRCPkaehrcp][1-9]|[+-][KAEHRCPkaehrcp])[+=.-][1-9]$|^[${P}前后後中][${P}${N}][进進退平][${N}]$/,o=[],w=document.createTreeWalker(document.body,4),n,t;while(n=w.nextNode()){t=n.nodeValue.trim();if(R.test(t))o.push(t)}if(!o.length){alert('Không thấy nước đi nào trên trang này. Hãy mở trang ván cờ (ví dụ play.xiangqi.com/game/...), chọn tab Moves rồi bấm lại.');return}var u='${url}#t='+encodeURIComponent(o.join(' '))+'&run=1';location.href=u})()`;
  return 'javascript:'+encodeURIComponent(src);
 }
 $('bmA').href=bookmarklet();
-$('bmA').onclick=e=>{e.preventDefault();$('bmS').textContent='Kéo nút này lên thanh dấu trang, rồi bấm nó khi đang mở ván trên xiangqi.com.'};
+const BMH={ // how to install and use the bookmarklet, per browser
+ macSafari:['Safari trên Mac',['Bấm <b>⇧⌘B</b> (Shift + Command + B) để hiện <b>thanh Mục ưa thích</b> ngay dưới ô địa chỉ.','Kéo nút xanh, thả vào <b>thanh Mục ưa thích</b>. Đừng thả vào ô địa chỉ hay thanh tab: Safari sẽ báo “Failed to run JavaScript”.','Mở ván trên xiangqi.com (link dạng play.xiangqi.com/game/…), bấm “♟ Gửi sang Phân tích” trên thanh Mục ưa thích.']],
+ desktop:['Chrome, Edge, Cốc Cốc, Firefox trên máy tính',['Bấm <b>Ctrl+Shift+B</b> (trên Mac: <b>⇧⌘B</b>) để hiện thanh dấu trang.','Kéo nút xanh, thả vào thanh dấu trang (không thả vào ô địa chỉ).','Mở ván trên xiangqi.com (link dạng play.xiangqi.com/game/…), bấm dấu trang “♟ Gửi sang Phân tích”.']],
+ ios:['iPhone, iPad (Safari)',['Bấm “Chép mã dấu trang”.','Bấm nút Chia sẻ → <b>Thêm dấu trang</b> để lưu trang này. Mở Dấu trang (hình quyển sách) → <b>Sửa</b> → chọn dấu trang vừa lưu: đặt tên “Phân tích”, xóa địa chỉ cũ rồi dán mã vào.','Mở ván trên xiangqi.com, bấm hình quyển sách rồi chọn “Phân tích” trong danh sách Dấu trang (đừng gõ vào ô địa chỉ).']],
+ android:['Chrome trên Android',['Bấm “Chép mã dấu trang”.','Bấm ⋮ → ☆ để lưu trang này, rồi bấm <b>Sửa</b>: tên “Phân tích”, ô URL dán mã vào.','Mở ván trên xiangqi.com, chạm ô địa chỉ, gõ “Phân tích” rồi chọn dòng có hình ngôi sao.']]};
+const UA=navigator.userAgent,IOS=/iPad|iPhone|iPod/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1);
+const BMK=IOS?'ios':/Android/.test(UA)?'android':/Macintosh/.test(UA)&&/Safari/.test(UA)&&!/Chrome|Chromium|Edg|OPR|Firefox|CocCoc/.test(UA)?'macSafari':'desktop';
+const bmList=k=>BMH[k][1].map(x=>`<li>${x}</li>`).join('');
+$('bmT').textContent='Cách cài cho '+BMH[BMK][0]+':';$('bmH').innerHTML=bmList(BMK);
+$('bmO').innerHTML=Object.keys(BMH).filter(k=>k!==BMK).map(k=>`<b class="h">${BMH[k][0]}</b><ol>${bmList(k)}</ol>`).join('');
+$('bmA').onclick=e=>{e.preventDefault();$('bmS').textContent=BMK==='macSafari'?'Đừng bấm ở đây: kéo nút này thả vào thanh Mục ưa thích (⇧⌘B để hiện).':BMK==='desktop'?'Đừng bấm ở đây: kéo nút này thả vào thanh dấu trang (Ctrl+Shift+B để hiện).':'Trên điện thoại hãy bấm “Chép mã dấu trang” rồi làm theo các bước bên dưới.'};
 $('bmC').onclick=async()=>{try{await navigator.clipboard.writeText(bookmarklet());$('bmS').textContent='Đã chép mã. Dán vào ô địa chỉ (URL) của dấu trang mới.'}catch(e){$('tImp').value=bookmarklet();$('tImp').select();$('bmS').textContent='Không chép tự động được: mã đã nằm trong ô bên dưới, chép tay rồi xóa ô đó đi.'}};
 $('tImp').addEventListener('input',()=>{if(/xiangqi\.com\/(game|review)/i.test($('tImp').value)){$('eImp').textContent=LINKMSG;flashXq()}});
 $('cImp').onclick=()=>$('dImp').close();$('oImp').onclick=doImport;
