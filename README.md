@@ -1,28 +1,42 @@
 # Khóa cờ tướng: Quá cung pháo và Uyên ương pháo
 
 Trang học cờ tướng một file (`index.html`), mở thẳng bằng trình duyệt, không cần cài gì.
+Bản trên mạng: https://mihhle2006-beep.github.io/cotuong/
 
 - Bài 1–2: quân cờ, thói quen trước mỗi nước.
-- Bài 3: Quá cung pháo (cầm Đỏ). Bài 4: Uyên ương pháo (cầm Đen).
-- Bài 5: bàn tập, máy đi nước đối thủ, bạn tự đi nước của mình.
-- Bài 6: tàn cuộc, đánh với máy ngay trên trình duyệt.
-- Bài 7: xem lại 8 ván của bạn, chấm bằng máy Pikafish: tự tìm nước tốt hơn rồi so với máy.
+- Bài 3: Quá cung pháo (cầm Đỏ): bộ khung, bẫy cần tránh, cách đáp 6 kiểu đi hay gặp của Đen.
+- Bài 4: Uyên ương pháo (cầm Đen): bộ khung, bản tốt 7 cũ (lỗi cần tránh), cách chống 6 kiểu đi của Đỏ.
+- Bài 5: khi Đỏ không đi pháo đầu (cầm Đen): phi tượng, tiến tốt, khởi mã, sĩ giác pháo, quá cung pháo.
+- Bài 6: bàn tập, máy đi nước đối thủ, bạn tự đi nước của mình.
+- Bài 7: tàn cuộc, đánh với máy ngay trên trình duyệt.
+- Bài 8: xem lại 8 ván của bạn, chấm bằng máy Pikafish: tự tìm nước tốt hơn rồi so với máy.
 
-Mọi nước trong các biến khai cuộc (bài 3–5) đã được Pikafish kiểm tra ở độ sâu 20. Ba nước của Đen trong Uyên ương pháo bị máy chấm kém hơn rõ (u3_C nước 22, u3_D2 nước 16, u3_D3 nước 26) đã được thay bằng nước máy chọn, phần sau của biến do máy đi tiếp; lời giảng cũng được sửa theo.
+## Các biến khai cuộc được dựng thế nào
+
+Mọi biến ở bài 3–5 do `pikafish/gen_lines.py` dựng bằng Pikafish ở độ sâu 24 (MultiPV 3):
+
+- nước của đối thủ: nước máy chọn;
+- nước của bạn: nước đầu tiên của hệ khai cuộc (danh sách `PREF`) mà máy chấm kém nước tốt nhất không quá 0.2 tốt; không có thì lấy nước máy chọn;
+- biến dừng ở độ dài định trước, đi thêm (tối đa 4 nước) nếu đang giữa loạt ăn quân.
+
+Trang hiện điểm máy chấm sau từng nước và các nước khác máy chấm gần ngang. Nhãn của mỗi biến lấy theo điểm cuối biến.
+Độ sâu 24 chọn sau khi đo thời gian (4 luồng, MultiPV 3): độ sâu 20 khoảng 1.3 giây một thế, 24 khoảng 5 giây, 28 khoảng 12 giây.
 
 ## Thư mục `pikafish/`
 
 | File | Dùng để |
 | --- | --- |
+| `gen_lines.py` | Dựng các biến khai cuộc, ghi `lines_gen.json` (mỗi nước kèm điểm và 3 nước tốt nhất) |
+| `extend_lines.py` | Đi tiếp các biến dừng giữa loạt ăn quân |
+| `course_text.py` | Lời giảng: tên biến, mô tả, chú thích từng nước, thứ tự các biến |
+| `build_course.py` | Ghép `lines_gen.json` và `course_text.py` thành `const DATA=` trong `index.html` |
 | `fens.json` | 47 thế cờ từ ván của bạn, kèm nước bạn đã đi |
-| `run_pikafish.py` | Chạy Pikafish trên `fens.json`, ghi ra `results.json` |
-| `results.json` | Kết quả: nước máy chọn (MultiPV 3), điểm nước bạn đi, số điểm mất |
-| `audit_lines.py` | Kiểm tra từng nước trong các biến khai cuộc của `index.html` |
-| `lines_audit_before.json` | Kiểm tra các biến khai cuộc trước khi sửa (lý do phải sửa) |
-| `lines_audit.json` | Kiểm tra lại các biến sau khi sửa |
-| `optimize_lines.py`, `optimize_changes.json` | Thay nước kém của người học bằng nước máy chọn; danh sách nước đã thay |
-| `build_review.py`, `inject_review.py` | Đưa `results.json` vào bài 7 của `index.html` |
-| `xq.py` | Hàm dùng chung: bàn cờ, FEN, UCI, tên nước tiếng Việt, gọi engine |
+| `run_pikafish.py` | Chạy Pikafish trên `fens.json`, ghi `results.json` |
+| `results.json` | Kết quả độ sâu 20: nước máy chọn (MultiPV 3), điểm nước bạn đi, số điểm mất |
+| `d24/results.json` | Cùng 47 thế, độ sâu 24; bài 8 dùng file này |
+| `build_review.py`, `inject_review.py` | Đưa kết quả vào bài 8 của `index.html` |
+| `audit_lines.py` | Chấm lại từng nước trong các biến đang có trên trang |
+| `xq.py` | Hàm dùng chung: bàn cờ, FEN, UCI, tên nước tiếng Việt, luật đi, gọi engine |
 
 Điểm luôn tính theo bên đến lượt đi, đơn vị centipawn (100 = 1 tốt); chiếu bí sau N nước ghi thành ±(30000 − N).
 
@@ -34,16 +48,32 @@ Lấy Pikafish (bản Linux ở trang release, hoặc build từ mã nguồn) v�
 git clone https://github.com/official-pikafish/Pikafish && cd Pikafish/src && make -j build
 ```
 
-Trong thư mục `pikafish/`:
+Trong thư mục `pikafish/`, dựng lại các biến (khoảng 40 phút), đi tiếp các biến dở, rồi ghép vào trang:
 
 ```bash
-python3 run_pikafish.py /đường/dẫn/tới/pikafish 20
+python3 gen_lines.py /đường/dẫn/tới/pikafish 24 lines_gen.json
 ```
 
 ```bash
-python3 audit_lines.py ../index.html /đường/dẫn/tới/pikafish 20 lines_audit.json
+python3 extend_lines.py /đường/dẫn/tới/pikafish 24 lines_gen.json
 ```
 
 ```bash
-python3 build_review.py > review.json && python3 inject_review.py ../index.html review.json
+python3 build_course.py ../index.html lines_gen.json
+```
+
+Chỉ dựng lại vài biến (ghép vào `lines_gen.json` đang có):
+
+```bash
+python3 gen_lines.py /đường/dẫn/tới/pikafish 24 lines_gen.json u_57,kh_pt
+```
+
+Chấm lại 47 thế cờ trong ván của bạn và đưa vào bài 8:
+
+```bash
+mkdir -p d24 && cp fens.json d24/ && cd d24 && python3 ../run_pikafish.py /đường/dẫn/tới/pikafish 24 && rm fens.json && cd ..
+```
+
+```bash
+python3 build_review.py fens.json d24/results.json > review.json && python3 inject_review.py ../index.html review.json
 ```

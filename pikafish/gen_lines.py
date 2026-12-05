@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the opening lines of the course with Pikafish.
-Usage: python3 gen_lines.py <path-to-pikafish> [depth=24] [out=lines_gen.json]
+Usage: python3 gen_lines.py <path-to-pikafish> [depth=24] [out=lines_gen.json] [only=id1,id2]
+With `only`, just those lines are generated and merged into an existing output file.
 
 Each line starts with fixed moves (the opponent's choice we want to teach), then:
 - learner moves: the first move of the opening system (PREF) that Pikafish rates within TOL centipawns
@@ -48,7 +49,14 @@ SPEC = [
     ('kh', 'b', 'kh_km', ['h0g2'], 18),
     ('kh', 'b', 'kh_sg', ['h2f2'], 18),
     ('kh', 'b', 'kh_qc', ['h2d2'], 18),
+    # The old tốt 7 line kept as a mistake to avoid: all moves fixed, only scored.
+    ('uu', 'b', 'uy_D', ['h2e2', 'b9c7', 'h0g2', 'g6g5', 'i0h0', 'i9i7', 'b2b4', 'i6i5', 'e3e4', 'b7b8', 'b4c4',
+                         'h9g7', 'e4e5', 'b8h8', 'e5e6', 'd9e8', 'e6d6', 'c9e7', 'h0h7', 'i7h7', 'c4c7', 'a9b9',
+                         'b0c2', 'c6c5', 'a0a1', 'b9b6', 'a1d1'], 27),
 ]
+ONLY = set(sys.argv[4].split(',')) if len(sys.argv) > 4 else None
+if ONLY:
+    SPEC = [s for s in SPEC if s[2] in ONLY]
 
 eng = xq.Engine(engine_path, multipv=3, hash_mb=512)
 cache = {}
@@ -70,7 +78,9 @@ def is_capture(b, u):
     return b[m[2]][m[3]] != '.'
 
 
-out = []
+import os
+keep = json.load(open(OUT, encoding='utf-8')) if ONLY and os.path.exists(OUT) else []
+out = [x for x in keep if x['id'] not in (ONLY or ())]
 for op, side, lid, prefix, target in SPEC:
     b, red, plies = xq.board_start(), True, []
     i = 0
@@ -101,7 +111,8 @@ for op, side, lid, prefix, target in SPEC:
             plies[-1]['check'] = True
         if i >= target:
             nxt = top3(xq.fen(b, red))
-            if i >= target + 4 or not nxt or not is_capture(b, nxt[0]['move']):
+            fixed = len(prefix) >= target  # a fully scripted line stops where the script ends
+            if fixed or i >= target + 4 or not nxt or not is_capture(b, nxt[0]['move']):
                 break
     fin = top3(xq.fen(b, red))
     final_red = (fin[0]['score'] if red else -fin[0]['score']) if fin else None
