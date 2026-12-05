@@ -1,12 +1,17 @@
 # Khóa cờ tướng: Quá cung pháo và Uyên ương pháo
 
-Trang học cờ tướng một file (`index.html`), mở thẳng bằng trình duyệt, không cần cài gì. Trang phân tích ván thật: `phan-tich.html`.
+Trang học cờ tướng (`index.html`) và trang phân tích ván (`phan-tich.html`), mở thẳng bằng trình duyệt.
 Bản trên mạng: https://mihhle2006-beep.github.io/cotuong/
 
+Thanh trên cùng giống nhau ở cả hai trang: nút chọn bài bên trái (mở danh sách các bài theo nhóm), ba mục bên phải (**Bài học**, **Luyện tập**, **Phân tích ván**). Mỗi bài là một trang riêng, có khung tiêu đề xanh với số liệu của bài (số biến, số bài đã tập xong…) và nút sang bài trước, bài sau. Đường link giữ đúng bài đang xem (`#bai-3`).
+
+**Bài học**
 - Bài 1–2: quân cờ, thói quen trước mỗi nước.
 - Bài 3: Quá cung pháo (cầm Đỏ): bộ khung, bẫy cần tránh, cách đáp 6 kiểu đi hay gặp của Đen.
 - Bài 4: Uyên ương pháo (cầm Đen): bộ khung, bản tốt 7 cũ (lỗi cần tránh), cách chống 6 kiểu đi của Đỏ.
 - Bài 5: khi Đỏ không đi pháo đầu (cầm Đen): phi tượng, tiến tốt, khởi mã, sĩ giác pháo, quá cung pháo.
+
+**Luyện tập**
 - Bài 6: bàn tập, máy đi nước đối thủ, bạn tự đi nước của mình.
 - Bài 7: tàn cuộc, đánh với máy ngay trên trình duyệt.
 - Bài 8: xem lại 8 ván của bạn, chấm bằng máy Pikafish: tự tìm nước tốt hơn rồi so với máy.
@@ -15,13 +20,16 @@ Bản trên mạng: https://mihhle2006-beep.github.io/cotuong/
 
 Dán một ván thật vào là trang chấm từng nước, giống các phần mềm phân tích cờ tướng:
 
-- bàn cờ có thanh điểm, mũi tên xanh cho 3 nước máy chọn, bấm quân để đi thử nhánh khác;
-- khung máy phân tích: 3 đường đi tốt nhất kèm điểm, các nước có trong cơ sở dữ liệu kèm tỉ lệ thắng, hòa, thua;
+- bàn cờ có thanh điểm, mũi tên cho các nước máy chọn, bấm quân để đi thử nhánh khác;
+- khung máy phân tích: 3 đường đi tốt nhất kèm điểm và độ sâu, nút "Tính sâu hơn"; khung ChessDB: các nước có trong cơ sở dữ liệu kèm tỉ lệ thắng, hòa, thua;
 - danh sách nước có chấm màu (tốt nhất, tốt, chưa chính xác, sai, sai nặng), biểu đồ điểm cả ván, bảng tổng kết từng bên và các nước mất điểm nhiều nhất;
 - nhập ván theo cách ghi tiếng Việt (`Pháo 2 bình 5`, `P2-5`, `M2.3`), cách ghi quốc tế (`C2=5`, `N2+3`), hoặc UCI (`h2e2`); có thể bắt đầu từ một thế cờ (FEN ở dòng đầu);
 - ván được lưu trong trình duyệt và trong đường link, nên chép link là gửi được cả ván.
 
-Điểm lấy từ [ChessDB](https://www.chessdb.cn/), cơ sở dữ liệu cờ tướng trực tuyến được máy chấm sẵn rất sâu; trang chỉ gửi thế cờ đang xem. Thế lạ mà ChessDB chưa có thì trang gửi yêu cầu phân tích và tự hỏi lại sau. Chạy Pikafish ngay trong trình duyệt (không cần mạng) cần biên dịch Pikafish sang WebAssembly bằng Emscripten; phần này chưa làm.
+Hai nguồn điểm, chọn ở đầu khung máy phân tích:
+
+- **Pikafish**: máy chạy ngay trong trình duyệt (WebAssembly, nhiều luồng; khoảng 1 triệu thế mỗi giây với 3 luồng). Lần đầu tải file mạng khoảng 48 MB, các lần sau dùng lại bản đã lưu. Xem thế đang mở tới độ sâu 22; chấm cả ván ở độ sâu 12, 16 hoặc 20 (ván 20 nước ở độ sâu 16 mất khoảng 6 giây). Các file máy ở thư mục `engine/`, cách dịch ở `pikafish/wasm/` (xem `engine/README.md`).
+- **ChessDB**: cơ sở dữ liệu cờ tướng trực tuyến được máy chấm sẵn rất sâu; trang chỉ gửi thế cờ đang xem. Thế lạ mà ChessDB chưa có thì trang gửi yêu cầu phân tích và tự hỏi lại sau.
 
 ## Các biến khai cuộc được dựng thế nào
 
@@ -49,6 +57,7 @@ Trang hiện điểm máy chấm sau từng nước và các nước khác máy 
 | `build_review.py`, `inject_review.py` | Đưa kết quả vào bài 8 của `index.html` |
 | `audit_lines.py` | Chấm lại từng nước trong các biến đang có trên trang |
 | `xq.py` | Hàm dùng chung: bàn cờ, FEN, UCI, tên nước tiếng Việt, luật đi, gọi engine |
+| `wasm/` | Dịch Pikafish sang WebAssembly cho trang phân tích (`build.sh`, `patch_uci.py`, `wasm_main.cpp`, `pre.js`) |
 
 Điểm luôn tính theo bên đến lượt đi, đơn vị centipawn (100 = 1 tốt); chiếu bí sau N nước ghi thành ±(30000 − N).
 

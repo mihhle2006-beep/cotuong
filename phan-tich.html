@@ -4,37 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phân tích ván cờ tướng</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E4%BF%A5%E5%82%8C%E7%9B%B8%E4%BB%95%E5%B8%A5%E7%82%AE%E5%85%B5%E8%BB%8A%E9%A6%AC%E8%B1%A1%E5%A3%AB%E5%B0%87%E7%A0%B2%E5%8D%92%E6%A5%9A%E6%B2%B3%E6%BC%A2%E7%95%8C&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E4%BF%A5%E5%82%8C%E7%9B%B8%E4%BB%95%E5%B8%A5%E7%82%AE%E5%85%B5%E8%BB%8A%E9%A6%AC%E8%B1%A1%E5%A3%AB%E5%B0%87%E7%A0%B2%E5%8D%92%E6%A5%9A%E6%B2%B3%E6%BC%A2%E7%95%8C&display=swap">
 <style>
 /* VOICE a calm analysis desk: short labels, numbers first, every number explained once
-   IDEA the analysis app the learner already knows (moves left, board centre, engine right), in the course's white and blue
-   PICTURE pale-blue board with white pieces, an evaluation bar beside it, blue arrows for the engine's moves
-   COLOUR white, blue #1d5fc4 for the interface and engine, red #c62828 / black for the sides, green / amber / red for move quality
+   IDEA the analysis app the learner already knows (moves left, board centre, engine right), in the course's green and white
+   PICTURE pale green board with white pieces, an evaluation bar beside it, green arrows for the engine's moves
+   COLOUR white, green #1f7a4c for the interface and engine, red #c62828 / black for the sides, green / amber / red for move quality
    TYPE Be Vietnam Pro, tabular figures for scores
    LAYOUT three columns on wide screens; on phone board, engine, moves, graph */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1424);--ink:light-dark(#0e1f36,#e5eefb);--mut:light-dark(#4f6280,#a6b6cd);--line:light-dark(#d9e4f3,#24344d);--soft:light-dark(#f0f6fe,#111d31);--pri:light-dark(#1d5fc4,#79acff);--hdr:light-dark(#1d5fc4,#13294d);--red:light-dark(#c62828,#ff8b7b);--blk:light-dark(#1b2738,#dfe7f3);--acc:light-dark(#9a5b00,#f0b46a);--ok:light-dark(#11663f,#8fe0b4);--okbg:light-dark(#dff3e8,#123524);--bad:light-dark(#a3221a,#ff9d90);--badbg:light-dark(#fde4e1,#3d1512);--warnbg:light-dark(#fdf0d9,#3a2a0e)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1611);--ink:light-dark(#11261a,#e3f0e7);--mut:light-dark(#4d6657,#a2bbab);--line:light-dark(#d6e6db,#233629);--soft:light-dark(#eff7f2,#122119);--pri:light-dark(#1f7a4c,#6fd19a);--top:light-dark(#163a27,#0a1d12);--hero:light-dark(#1f7a4c,#15432b);--red:light-dark(#c62828,#ff8b7b);--blk:light-dark(#1b2a22,#dfe9e2);--acc:light-dark(#9a5b00,#f0b46a);--ok:light-dark(#11663f,#8fe0b4);--okbg:light-dark(#dff3e8,#123524);--bad:light-dark(#a3221a,#ff9d90);--badbg:light-dark(#fde4e1,#3d1512);--warnbg:light-dark(#fdf0d9,#3a2a0e)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit}
 button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
-.top{background:var(--hdr);color:#fff;padding:14px max(3vw,14px)}
-.top .in{max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-.top h1{font-size:clamp(20px,2.4vw,26px);margin:0;line-height:1.2}
-.top a.back{color:#fff;text-decoration:none;opacity:.9;font-size:14px}
-.tools{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
-.tools button,.seg button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:7px 12px;min-height:40px;cursor:pointer;font-size:14px}
-.tools button:hover{background:rgba(255,255,255,.22)}
-.seg{display:inline-flex;border-radius:10px;overflow:hidden}
-.seg button{border-radius:0;margin-left:-1px}
-.seg button[aria-pressed=true]{background:#fff;color:#1d5fc4;font-weight:600}
-@media(max-width:560px){.top{padding:10px 12px}.tools{gap:5px;margin-left:0}.tools button,.seg button{padding:5px 9px;min-height:36px;font-size:13px}}
+.tb{position:sticky;top:0;z-index:20;background:var(--top);color:#fff}
+.tb-in{max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:10px 14px;padding:9px max(3vw,14px);flex-wrap:wrap}
+.brand{color:#fff;text-decoration:none;font-weight:700;font-size:18px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand .mk{width:30px;height:30px;border-radius:50%;background:#fff;color:#b3261e;display:grid;place-items:center;font:900 17px 'Noto Serif SC','Songti SC',serif;box-shadow:inset 0 0 0 2px #b3261e,0 0 0 2px #fff}
+.pick{position:relative}
+.pick-b{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font:inherit;font-size:15px;max-width:min(64vw,460px)}
+.pick-b:hover{background:rgba(255,255,255,.17)}
+.pick-b .g{color:#9fdcb9;font-weight:600;white-space:nowrap}
+.pick-b .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-b svg{flex:none;transition:transform .15s}
+.pick-b[aria-expanded=true] svg{transform:rotate(180deg)}
+.pick-m{position:absolute;top:calc(100% + 8px);left:0;width:min(330px,92vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(8,40,22,.22);padding:6px 8px 8px;z-index:30;max-height:78vh;overflow:auto}
+.pick-m .pg{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:10px 10px 4px}
+.pick-m a{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;color:inherit;text-decoration:none;font-size:15px;line-height:1.3}
+.pick-m a b{width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px;color:var(--pri);flex:none}
+.pick-m a small{color:var(--mut);margin-left:auto;font-size:12.5px;white-space:nowrap}
+.pick-m a:hover{background:var(--soft)}
+.pick-m a[aria-current=page]{background:var(--soft);font-weight:700}
+.pick-m a[aria-current=page] b{background:var(--pri);color:#fff}
+.tabs{margin-left:auto;display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px;gap:2px}
+.tabs a{color:#fff;text-decoration:none;padding:6px 16px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
+.tabs a:hover{background:rgba(255,255,255,.12)}
+.tabs a[aria-current=page]{background:#a9e5c3;color:#123d27}
+.hero{background:var(--hero);color:#fff}
+.hero-in{margin:0 auto;display:flex;gap:18px 40px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.hero-tx{flex:1 1 480px;max-width:780px}.stats{flex:none}
+.hero .kicker{color:#bdeccf;font-weight:600;font-size:15px;margin:0 0 4px}
+.hero h1{color:#fff;margin:0 0 8px}
+.hero .lead{color:rgba(255,255,255,.9);max-width:66ch;margin:0}
+.hero .lead a,.hero .lead b{color:#fff}
+.hero-act{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.hbtn{background:#fff;color:#14502f;border:1.5px solid #fff;border-radius:10px;padding:8px 16px;font:inherit;font-weight:700;text-decoration:none;font-size:15.5px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+.hbtn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);font-weight:600}
+.hbtn.o:hover{background:rgba(255,255,255,.12)}
+.hero .seg{display:inline-flex;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;overflow:hidden;margin:0}
+.hero .seg button{background:transparent;color:#fff;border:0;border-radius:0;font:inherit;font-size:14.5px;padding:7px 12px;min-height:41px;cursor:pointer}
+.hero .seg button[aria-pressed=true]{background:#fff;color:#14502f;font-weight:600}
+.stats{display:flex;gap:clamp(18px,3vw,34px);margin:0;flex-wrap:wrap}
+.stats>div{display:flex;flex-direction:column}
+.stats dt{order:2;font-size:14px;color:rgba(255,255,255,.85)}
+.stats dd{order:1;margin:0;font-size:clamp(24px,3vw,30px);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.hero :focus-visible,.tb :focus-visible{outline-color:#fff}
+@media(max-width:720px){.tb{position:static}.tabs{margin-left:0;width:100%}.tabs a{flex:1;text-align:center;padding:6px 4px;font-size:14px}.pick{flex:1}.pick-b{max-width:none;width:100%}.pick-m{width:min(330px,calc(100vw - 28px))}}
+@media(max-width:430px){.pick-b .g{display:none}.brand{font-size:0;gap:0}}
+.hero-in{max-width:1500px;padding:16px max(3vw,14px) 18px}.hero-tx{max-width:none}
+.hero h1{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 2px}
+.hero .lead{font-size:15px}
+.hero-act{margin-top:12px;gap:8px}
+.hero .hbtn{min-height:40px;padding:6px 14px;font-size:14.5px}
+.hero .seg button{min-height:37px;padding:5px 11px;font-size:14px}
+@media(max-width:720px){.hero .lead,.hero .kicker{display:none}.hero-in{padding:14px 14px 16px}.stats dd{font-size:22px}}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-weight:400}
+.seg2 button{border:0;background:var(--bg);padding:3px 11px;font-size:13px;cursor:pointer;min-height:30px}
+.seg2 button[aria-pressed=true]{background:var(--pri);color:#fff;font-weight:600}
+.esub{margin:-2px 0 6px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.pfc{border:1px solid var(--line);border-left:4px solid var(--pri);border-radius:12px;padding:10px 12px;background:var(--soft);margin:0 0 10px;font-size:14px}
+.pfc p{margin:0 0 8px}.pfc p:last-child{margin:0}
+.gd{display:flex;gap:8px;align-items:center;margin:0 0 8px;font-size:13.5px;color:var(--mut)}
+.gd select{font:inherit;font-size:13.5px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 main{max-width:1500px;margin:0 auto;padding:16px max(3vw,14px) 28px;display:grid;gap:16px;grid-template-columns:minmax(270px,330px) minmax(340px,600px) minmax(300px,1fr);grid-template-areas:"left mid right";align-items:start}
 #left{grid-area:left}#mid{grid-area:mid}#right{grid-area:right}
 @media(max-width:1180px){main{grid-template-columns:minmax(0,560px) minmax(0,1fr);grid-template-areas:"mid right" "left right"}}
 @media(max-width:780px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"mid" "right" "left"}}
 .panel{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:12px 14px;margin-bottom:14px}
-.panel h2{font-size:15px;margin:0 0 8px;font-weight:700;display:flex;align-items:center;gap:8px}
+.panel h2{font-size:15px;margin:0 0 8px;font-weight:700;display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap}
 .panel h2 .sp{margin-left:auto;font-weight:400;font-size:13px;color:var(--mut)}
 .note{font-size:13px;color:var(--mut);margin:6px 0 0}
 .bw{display:flex;gap:8px;align-items:stretch}
@@ -48,17 +96,17 @@ main{max-width:1500px;margin:0 auto;padding:16px max(3vw,14px) 28px;display:grid
 .btn:disabled{opacity:.5;cursor:default}
 .st{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);min-height:3em}
 .st b{font-weight:600}
-.mvs{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:2px 4px;max-height:420px;overflow:auto;font-size:14.5px;padding-right:4px}
-@media(max-width:780px){.mvs{max-height:none}}
+.mvs{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:2px 4px;max-height:420px;overflow:auto;font-size:14.5px;padding-right:4px}
+@media(max-width:780px){.mvs{max-height:300px}}
 .mvs .n{color:var(--mut);text-align:right;padding:5px 2px;font-variant-numeric:tabular-nums}
 .mvs button{border:1px solid transparent;background:none;border-radius:8px;padding:5px 6px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:6px;justify-content:space-between;font-size:14px;white-space:nowrap}
 .mvs button span:first-child{overflow:hidden;text-overflow:ellipsis}
 .mvs button.on{background:var(--soft);border-color:var(--pri)}
 .mvs .r{color:var(--red)}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
-.q-best{background:#1d5fc4}.q-good{background:#2e9d62}.q-inacc{background:#e0a21b}.q-mist{background:#e8590c}.q-blun{background:#c62828}.q-unk{background:transparent;border:1px dashed var(--mut)}
+.q-best{background:#14613b}.q-good{background:#62b98b}.q-inacc{background:#e0a21b}.q-mist{background:#e8590c}.q-blun{background:#c62828}.q-unk{background:transparent;border:1px dashed var(--mut)}
 .pill{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;white-space:nowrap}
-.p-best{background:light-dark(#e3ecfb,#14284a);color:var(--pri)}.p-good{background:var(--okbg);color:var(--ok)}.p-inacc{background:var(--warnbg);color:var(--acc)}.p-mist,.p-blun{background:var(--badbg);color:var(--bad)}.p-unk{background:var(--soft);color:var(--mut);border:1px solid var(--line)}
+.p-best{background:light-dark(#dff1e6,#123524);color:var(--pri)}.p-good{background:var(--okbg);color:var(--ok)}.p-inacc{background:var(--warnbg);color:var(--acc)}.p-mist,.p-blun{background:var(--badbg);color:var(--bad)}.p-unk{background:var(--soft);color:var(--mut);border:1px solid var(--line)}
 .eh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .eh .big{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
 .eh .w{color:var(--mut)}
@@ -94,13 +142,19 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px) 30px;color:var(--m
 </style>
 </head>
 <body>
-<header class="top"><div class="in">
-<div><a class="back" href="./">‹ Khóa cờ tướng</a><h1>Phân tích ván cờ</h1></div>
-<div class="tools" role="toolbar" aria-label="Công cụ">
-<button id="bNew">Ván mới</button><button id="bFlip">Lật bàn</button><button id="bImp">Nhập ván</button><button id="bExp">Chép ván</button><button id="bUndo">Xóa nước cuối</button>
-<span class="seg" role="group" aria-label="Chữ trên quân"><button id="lh" aria-pressed="true">Chữ Hán</button><button id="lv" aria-pressed="false">Chữ Việt</button></span>
-<span class="seg" role="group" aria-label="Kiểu ghi nước"><button id="nv" aria-pressed="true">Pháo 2 bình 5</button><button id="nw" aria-pressed="false">C2=5</button></span>
-</div></div></header>
+<header class="tb"><div class="tb-in">
+<a class="brand" href="index.html#bai-1"><span class="mk" aria-hidden="true">帥</span>Cờ tướng</a>
+<div class="pick"><button class="pick-b" id="pickB" aria-haspopup="true" aria-expanded="false" aria-controls="pickM"><span class="g" id="pickG">Phân tích</span><span class="n" id="pickN">Phân tích ván cờ</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="pick-m" id="pickM" hidden><p class="pg">Nhập môn</p><a href="index.html#bai-1" data-k="bai-1"><b>1</b>Quân cờ và cách đi</a><a href="index.html#bai-2" data-k="bai-2"><b>2</b>Thói quen trước mỗi nước</a><p class="pg">Khai cuộc</p><a href="index.html#bai-3" data-k="bai-3"><b>3</b>Quá cung pháo<small>cầm Đỏ</small></a><a href="index.html#bai-4" data-k="bai-4"><b>4</b>Uyên ương pháo<small>cầm Đen</small></a><a href="index.html#bai-5" data-k="bai-5"><b>5</b>Khi Đỏ không đi pháo đầu<small>cầm Đen</small></a><p class="pg">Luyện tập</p><a href="index.html#bai-6" data-k="bai-6"><b>6</b>Bàn tập</a><a href="index.html#bai-7" data-k="bai-7"><b>7</b>Tàn cuộc</a><a href="index.html#bai-8" data-k="bai-8"><b>8</b>Ván của bạn</a><p class="pg">Phân tích</p><a href="phan-tich.html" data-k="pt" aria-current="page"><b>♟</b>Phân tích ván cờ<small>Pikafish</small></a></div></div>
+<nav class="tabs" aria-label="Mục chính"><a href="index.html#bai-1" data-t="hoc">Bài học</a><a href="index.html#bai-6" data-t="luyen">Luyện tập</a><a href="phan-tich.html" data-t="pt" aria-current="page">Phân tích ván</a></nav>
+</div></header>
+<div class="hero"><div class="hero-in">
+<div class="hero-tx"><h1>Phân tích ván cờ</h1>
+<p class="lead">Dán một ván hoặc tự đi trên bàn: máy Pikafish chạy ngay trên máy bạn chấm từng nước và chỉ nước tốt hơn.</p>
+<div class="hero-act" role="toolbar" aria-label="Công cụ"><button class="hbtn" id="bImp">Nhập ván</button><button class="hbtn o" id="bNew">Ván mới</button><button class="hbtn o" id="bExp">Chép ván</button><button class="hbtn o" id="bFlip">Lật bàn</button><button class="hbtn o" id="bUndo">Xóa nước cuối</button>
+<span class="seg" role="group" aria-label="Chữ trên quân"><button id="lh" aria-pressed="true">Chữ Hán</button><button id="lv" aria-pressed="false">Chữ Việt</button></span><span class="seg" role="group" aria-label="Kiểu ghi nước"><button id="nv" aria-pressed="true">Pháo 2 bình 5</button><button id="nw" aria-pressed="false">C2=5</button></span></div></div>
+<dl class="stats" id="heroS"></dl>
+</div></div>
 
 <main>
 <section id="mid" aria-label="Bàn cờ">
@@ -111,7 +165,8 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px) 30px;color:var(--m
 </section>
 
 <section id="right" aria-label="Máy phân tích">
-<div class="panel"><h2>Máy phân tích <span class="sp" id="src"></span><label class="tog"><input type="checkbox" id="arw" checked> Mũi tên</label></h2>
+<div class="panel"><h2>Máy phân tích <span class="seg2" role="group" aria-label="Nguồn điểm"><button id="sPF" aria-pressed="false">Pikafish</button><button id="sDB" aria-pressed="true">ChessDB</button></span><label class="tog"><input type="checkbox" id="arw" checked> Mũi tên</label></h2>
+<p class="esub" id="src"></p>
 <div id="eng"></div></div>
 <div class="panel"><h2>Các nước trong ChessDB <span class="sp">thắng · hòa · thua</span></h2>
 <div id="cds"></div>
@@ -121,6 +176,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px) 30px;color:var(--m
 <section id="left" aria-label="Nước đi và phân tích cả ván">
 <div class="panel"><h2>Nước đi <span class="sp" id="mcount"></span></h2><div class="mvs" id="mvs"></div></div>
 <div class="panel"><h2>Phân tích cả ván</h2>
+<label class="gd" id="gdW" hidden>Độ sâu Pikafish <select id="gaD"><option value="12">Nhanh · 12</option><option value="16" selected>Vừa · 16</option><option value="20">Kỹ · 20</option></select></label>
 <button class="btn main" id="bGA" style="width:100%">Chấm từng nước của ván</button>
 <div class="bar" id="gaBar" hidden><i id="gaBi"></i></div>
 <p class="note" id="gaSt">Máy chấm điểm sau mỗi nước, rồi so nước đã đi với nước tốt nhất: <b>Tốt nhất</b>, <b>Tốt</b> (mất tối đa 0.5 tốt), <b>Chưa chính xác</b> (đến 1.5), <b>Sai</b> (đến 3), <b>Sai nặng</b> (hơn 3).</p>
@@ -128,7 +184,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px) 30px;color:var(--m
 <div id="gaSum"></div></div>
 </section>
 </main>
-<footer>Máy phân tích: <a href="https://www.chessdb.cn/query_en/" style="color:inherit">ChessDB</a>, cơ sở dữ liệu cờ tướng trực tuyến được máy chấm sẵn rất sâu. Trang gửi thế cờ đang xem (chỉ vị trí quân) tới ChessDB để lấy điểm. Thế lạ mà ChessDB chưa có thì trang gửi yêu cầu phân tích và tự hỏi lại sau. Ván đang xem được lưu trên trình duyệt này và trong đường link, nên chép link là gửi được cả ván.</footer>
+<footer><p><b>Máy phân tích.</b> <a href="https://github.com/official-pikafish/Pikafish" style="color:inherit">Pikafish</a> (mã nguồn mở, giấy phép GPLv3) được dịch sang WebAssembly và chạy ngay trong trình duyệt của bạn: lần đầu tải khoảng 48 MB (file mạng nơ-ron), các lần sau dùng lại bản đã lưu, không gửi ván đi đâu. Mã nguồn và cách dịch lại: thư mục <code>pikafish/wasm</code> của repo này. <a href="https://www.chessdb.cn/query_en/" style="color:inherit">ChessDB</a> là cơ sở dữ liệu cờ tướng trực tuyến được máy chấm sẵn rất sâu; trang gửi thế cờ đang xem (chỉ vị trí quân) tới ChessDB để lấy các nước và tỉ lệ thắng, hòa, thua. Ván đang xem được lưu trên trình duyệt này và trong đường link, nên chép link là gửi được cả ván.</p></footer>
 
 <dialog id="dImp"><h2>Nhập ván</h2>
 <p class="note" style="margin:0 0 8px">Dán các nước đi, mỗi nước cách nhau bằng dấu cách hoặc xuống dòng. Hiểu được: <b>Pháo 2 bình 5 Mã 8 tiến 7</b>, kiểu tắt <b>P2-5 M8.7 X1/1</b>, kiểu quốc tế <b>C2=5 h8+7</b>, hoặc tọa độ <b>h2e2 h9g7</b>. Số thứ tự nước có hay không đều được. Muốn bắt đầu từ một thế khác, dán chuỗi FEN ở dòng đầu.</p>
@@ -293,45 +349,52 @@ function scWord(v){return v>=MATE?'Đỏ thắng':v<=-MATE?'Đen thắng':v>=300
 const scCls=v=>v>=50?'r':v<=-50?'b':'e';
 const redPct=v=>Math.abs(v)>=MATE?(v>0?100:0):100/(1+Math.exp(-v/250));
 const QUAL={best:'Tốt nhất',good:'Tốt',inacc:'Chưa chính xác',mist:'Sai',blun:'Sai nặng',unk:'Chưa có dữ liệu'};
+let SRC=store.get('pt-src','cdb'); // 'pf' = Pikafish in this browser, 'cdb' = ChessDB
+const EV=new Map(); // fen -> Pikafish result {d, lines:[{u,s,pv,d}], nps}; scores from the side to move
+function bestOf(fen){ // best move and score from the side to move, from the chosen source (Pikafish falls back to ChessDB)
+ if(SRC==='pf'){const e=EV.get(fen);if(e&&e.lines.length)return{u:e.lines[0].u,s:e.lines[0].s,src:'pf'}}
+ const b=best(C.get(fen));return b?{u:b.u,s:b.s,src:'cdb'}:null}
+function scoreOf(fen,u,src){if(src==='pf'){const e=EV.get(fen),l=e&&e.lines.find(x=>x.u===u);return l?l.s:null}
+ const e=C.get(fen),h=e&&e.st==='ok'&&e.list.find(x=>x.u===u);return h?h.s:null}
 function moveEval(i){ // move i goes from P[i] to P[i+1]; scores from the mover's side
- const e0=C.get(fenAt(i)),b0=best(e0);if(!b0)return null;
- const u=G.moves[i].u;let s=null;const hit=e0.list.find(x=>x.u===u);
- if(hit)s=hit.s;else{const e1=C.get(fenAt(i+1));if(e1&&e1.st==='end')s=29999;else{const b1=best(e1);if(b1)s=-b1.s}}
+ const b0=bestOf(fenAt(i));if(!b0)return null;
+ const u=G.moves[i].u;let s=scoreOf(fenAt(i),u,b0.src);
+ if(s===null){if(terminal(P[i+1],RT[i+1]))s=29999;else{const b1=bestOf(fenAt(i+1));if(b1)s=-b1.s}}
  if(s===null)return{best:b0,s:null,q:'unk'};
  const loss=Math.max(0,b0.s-s);
  const q=u===b0.u||loss===0?'best':loss<=50?'good':loss<=150?'inacc':loss<=300?'mist':'blun';
  return{best:b0,s,loss,q};
 }
 function evalRed(i){ // evaluation of position i from Red's side, if known
- const e=C.get(fenAt(i));if(e&&e.st==='end')return RT[i]?-29999:29999;const b=best(e);if(b)return RT[i]?b.s:-b.s;
+ if(terminal(P[i],RT[i]))return RT[i]?-29999:29999;const b=bestOf(fenAt(i));if(b)return RT[i]?b.s:-b.s;
  if(i>0){const me=moveEval(i-1);if(me&&me.s!==null)return RT[i-1]?me.s:-me.s}return null;
 }
 
 /* ---------- drawing ---------- */
 function piece(x,y,ch,s){
  const red=isR(ch),ink=red?'#b3261e':'#1e1d1b';
- s.push(`<ellipse cx="${x+1.5}" cy="${y+3.5}" rx="18" ry="17" fill="rgba(20,45,90,.25)"/><circle cx="${x}" cy="${y}" r="18" fill="#e9f1fc" stroke="#6f8db8" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="14.6" fill="#ffffff" stroke="${ink}" stroke-width="1.5"/>`);
+ s.push(`<ellipse cx="${x+1.5}" cy="${y+3.5}" rx="18" ry="17" fill="rgba(15,55,32,.25)"/><circle cx="${x}" cy="${y}" r="18" fill="#eef7f1" stroke="#74a088" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="14.6" fill="#ffffff" stroke="${ink}" stroke-width="1.5"/>`);
  if(LBL==='han')s.push(`<text x="${x}" y="${y+7.5}" text-anchor="middle" style="font:900 21px 'Noto Serif SC','Songti SC','PingFang SC',serif;fill:${ink}">${HAN[ch]}</text>`);
  else{const w=VN[ch.toUpperCase()],long=w.length>=4,fs=long?13.5:15;s.push(`<text x="${x}" y="${y+fs/2.8}" text-anchor="middle"${long?' textLength="28" lengthAdjust="spacingAndGlyphs"':''} style="font:700 ${fs}px 'Be Vietnam Pro',sans-serif;fill:${ink}">${w}</text>`)}
 }
-const ARC=['#1d5fc4','#4f86d9','#8db0e6'];
+const ARC=['#0f6b3f','#2f8f5f','#6db58d'];
 function draw(svg,pos,o={}){
- const F=!!o.flip,X=c=>M+(F?8-c:c)*Q,Y=r=>T+(F?9-r:r)*Q,LN='#3a5f93',s=[];
+ const F=!!o.flip,X=c=>M+(F?8-c:c)*Q,Y=r=>T+(F?9-r:r)*Q,LN='#3f6e55',s=[];
  const ln=(a,b,c,d,w)=>s.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${LN}" stroke-width="${w||1}"/>`);
  s.push('<defs>'+ARC.map((c,i)=>`<marker id="ah${i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')+'</defs>');
- s.push(`<rect x="${M-22}" y="${T-22}" width="${8*Q+44}" height="${9*Q+44}" rx="10" fill="#dce9fa"/><rect x="${M-5}" y="${T-5}" width="${8*Q+10}" height="${9*Q+10}" fill="none" stroke="${LN}" stroke-width="2"/>`);
+ s.push(`<rect x="${M-22}" y="${T-22}" width="${8*Q+44}" height="${9*Q+44}" rx="10" fill="#e2f1e6"/><rect x="${M-5}" y="${T-5}" width="${8*Q+10}" height="${9*Q+10}" fill="none" stroke="${LN}" stroke-width="2"/>`);
  for(let r=0;r<10;r++)ln(M,T+r*Q,M+8*Q,T+r*Q);
  for(let c=0;c<9;c++){if(c==0||c==8)ln(M+c*Q,T,M+c*Q,T+9*Q);else{ln(M+c*Q,T,M+c*Q,T+4*Q);ln(M+c*Q,T+5*Q,M+c*Q,T+9*Q)}}
  for(const r of[0,7]){ln(M+3*Q,T+r*Q,M+5*Q,T+(r+2)*Q);ln(M+5*Q,T+r*Q,M+3*Q,T+(r+2)*Q)}
  const mk=(r,c)=>{const x=M+c*Q,y=T+r*Q,d=4,l=8;for(const sx of[-1,1]){if((c==0&&sx<0)||(c==8&&sx>0))continue;for(const sy of[-1,1])s.push(`<path d="M${x+sx*(d+l)} ${y+sy*d}H${x+sx*d}V${y+sy*(d+l)}" fill="none" stroke="${LN}" stroke-width="1"/>`)}};
  for(const r of[2,7])for(const c of[1,7])mk(r,c);for(const r of[3,6])for(const c of[0,2,4,6,8])mk(r,c);
- s.push(`<text x="${M+2*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:900 22px 'Noto Serif SC',serif;fill:#2c5590">楚 河</text><text x="${M+6*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:900 22px 'Noto Serif SC',serif;fill:#2c5590">漢 界</text>`);
+ s.push(`<text x="${M+2*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:900 22px 'Noto Serif SC',serif;fill:#2f6a4b">楚 河</text><text x="${M+6*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:900 22px 'Noto Serif SC',serif;fill:#2f6a4b">漢 界</text>`);
  for(let c=0;c<9;c++)s.push(`<text x="${M+c*Q}" y="${T-26}" text-anchor="middle" style="font:700 13px 'Be Vietnam Pro',sans-serif;fill:${F?'var(--red)':'currentColor'}">${c+1}</text><text x="${M+c*Q}" y="${T+9*Q+38}" text-anchor="middle" style="font:700 14px 'Be Vietnam Pro',sans-serif;fill:${F?'currentColor':'var(--red)'}">${9-c}</text>`);
- if(o.last){const[a,b,c,d]=o.last;s.push(`<rect x="${X(b)-19}" y="${Y(a)-19}" width="38" height="38" rx="8" fill="#1d5fc4" opacity=".16"/><rect x="${X(d)-21}" y="${Y(c)-21}" width="42" height="42" rx="9" fill="#1d5fc4" opacity=".22"/>`)}
+ if(o.last){const[a,b,c,d]=o.last;s.push(`<rect x="${X(b)-19}" y="${Y(a)-19}" width="38" height="38" rx="8" fill="#1f7a4c" opacity=".16"/><rect x="${X(d)-21}" y="${Y(c)-21}" width="42" height="42" rx="9" fill="#1f7a4c" opacity=".22"/>`)}
  pos.forEach((row,r)=>row.forEach((ch,c)=>{if(ch!=='.')piece(X(c),Y(r),ch,s)}));
  if(o.check)s.push(`<circle cx="${X(o.check[1])}" cy="${Y(o.check[0])}" r="21.5" fill="none" stroke="#c62828" stroke-width="3.5"/>`);
  if(o.sel)s.push(`<circle cx="${X(o.sel[1])}" cy="${Y(o.sel[0])}" r="21.5" fill="none" stroke="#e0a21b" stroke-width="3.5"/>`);
- for(const m of o.dots||[]){const[r,c]=[m[2],m[3]];if(pos[r][c]==='.')s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="6.5" fill="#1d5fc4" opacity=".8"/>`);else s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="21.5" fill="none" stroke="#1d5fc4" stroke-width="3" stroke-dasharray="5 3"/>`)}
+ for(const m of o.dots||[]){const[r,c]=[m[2],m[3]];if(pos[r][c]==='.')s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="6.5" fill="#1f7a4c" opacity=".85"/>`);else s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="21.5" fill="none" stroke="#1f7a4c" stroke-width="3" stroke-dasharray="5 3"/>`)}
  (o.arrows||[]).slice().reverse().forEach((m,ri,arr)=>{const i=arr.length-1-ri,[a,b,c,d]=m,x1=X(b),y1=Y(a),dx=X(d)-x1,dy=Y(c)-y1,l=Math.hypot(dx,dy),k=(l-17)/l;
   s.push(`<line x1="${x1}" y1="${y1}" x2="${x1+dx*k}" y2="${y1+dy*k}" stroke="${ARC[i]}" stroke-width="${[6,4.5,3.5][i]}" stroke-linecap="round" opacity="${[.92,.8,.75][i]}" marker-end="url(#ah${i})"/>`)});
  svg.innerHTML=s.join('');
@@ -346,7 +409,9 @@ function pvNames(b,red,list,max=14){const out=[];for(const u of list.slice(0,max
 const plyNo=i=>{const k=i+(G.startRed?0:1);return{n:Math.floor(k/2)+1,red:k%2===0}};
 function pvHtml(i,names){ // names start at ply i (position index)
  let h='';names.forEach((nm,j)=>{const{n,red}=plyNo(i+j);if(red||j===0)h+=`${n}.${red?'':' …'} `;h+=(j===0?`<b>${esc(nm)}</b>`:esc(nm))+' '});return h}
-function engineArrows(){const e=C.get(fenAt(G.cur));if(!ARROWS||!e||e.st!=='ok')return[];const t=topLines(e);return t.filter((x,i)=>i===0||t[0].s-x.s<=40).map(x=>fromUci(x.u))}
+function engineArrows(){if(!ARROWS)return[];const fen=fenAt(G.cur),v=SRC==='pf'&&EV.get(fen);let t;
+ if(v&&v.lines.length)t=v.lines;else{const e=C.get(fen);if(!e||e.st!=='ok')return[];t=topLines(e)}
+ return t.filter((x,i)=>i===0||t[0].s-x.s<=40).map(x=>fromUci(x.u))}
 function drawBoard(){
  const b=P[G.cur],red=RT[G.cur],k=inCheck(b,red)?kingAt(b,red):null;
  draw($('bd'),b,{flip:G.flip,last:G.cur>0?G.moves[G.cur-1].m:null,sel:SEL,dots:DOTS,check:k,arrows:engineArrows()});
@@ -367,17 +432,20 @@ function renderMoves(){
  const off=G.startRed?0:1;
  for(let k=0;k<n+off;k+=2){const a=k-off,b=k+1-off;h+=`<span class="n">${k/2+1}.</span>`+(a<0?'<span class="n" style="text-align:left">…</span>':cell(a))+cell(b)}
  $('mvs').innerHTML=h||'<p class="note" style="grid-column:1/-1;margin:0">Chưa có nước nào. Bấm quân trên bàn để đi, hoặc bấm "Nhập ván" để dán một ván.</p>';
- const on=$('mvs').querySelector('.on');if(on)on.scrollIntoView({block:'nearest'});
+ const c=$('mvs'),on=c.querySelector('.on');if(on){if(on.offsetTop<c.scrollTop)c.scrollTop=on.offsetTop-4;else if(on.offsetTop+on.offsetHeight>c.scrollTop+c.clientHeight)c.scrollTop=on.offsetTop+on.offsetHeight-c.clientHeight+4}
 }
 function renderEval(v){$('ebi').style.height=(v==null?50:redPct(v))+'%'}
 function renderEngine(){
  const i=G.cur,fen=fenAt(i),e=C.get(fen),red=RT[i],b=P[i];let h='',cd='';
  const toRed=s=>red?s:-s;
- if(!e){h=`<p class="ld">Đang hỏi ChessDB…</p>`;$('src').textContent=''}
- else if(e.st==='end'){h=`<p><b>${red?'Đỏ':'Đen'} ${e.check?'bị chiếu bí':'hết nước đi'}.</b> ${red?'Đen':'Đỏ'} thắng.</p>`;renderEval(red?-30000:30000)}
- else if(e.st==='err'){h=`<p>Không kết nối được ChessDB. Kiểm tra mạng rồi thử lại.</p><button class="btn" data-retry>Thử lại</button>`}
- else if(e.st==='invalid'){h=`<p>ChessDB báo thế cờ này không hợp lệ (ví dụ hai tướng đối mặt).</p>`}
- else if(e.st==='unknown'){h=`<p><b>ChessDB chưa có thế này.</b> Trang đã gửi yêu cầu phân tích và sẽ tự hỏi lại sau ít giây; thế lạ có khi phải chờ vài phút.</p><button class="btn" data-retry>Hỏi lại ngay</button>`;$('src').textContent='';renderEval(evalRed(i))}
+ $('sPF').setAttribute('aria-pressed',SRC==='pf');$('sDB').setAttribute('aria-pressed',SRC==='cdb');$('gdW').hidden=!(SRC==='pf'&&PF.st==='ready');
+ if(SRC==='pf'&&PF.st==='ready'&&!terminal(b,red)){renderPf(i,fen,b,red,toRed);cd=cdbList(e,b,red,toRed);$('cds').innerHTML=cd||'<p class="note" style="margin:0">Chưa có.</p>';return}
+ h=SRC==='pf'?pfCard():'';
+ if(!e){h+=`<p class="ld">Đang hỏi ChessDB…</p>`;$('src').textContent=''}
+ else if(e.st==='end'){h+=`<p><b>${red?'Đỏ':'Đen'} ${e.check?'bị chiếu bí':'hết nước đi'}.</b> ${red?'Đen':'Đỏ'} thắng.</p>`;renderEval(red?-30000:30000)}
+ else if(e.st==='err'){h+=`<p>Không kết nối được ChessDB. Kiểm tra mạng rồi thử lại.</p><button class="btn" data-retry>Thử lại</button>`}
+ else if(e.st==='invalid'){h+=`<p>ChessDB báo thế cờ này không hợp lệ (ví dụ hai tướng đối mặt).</p>`}
+ else if(e.st==='unknown'){h+=`<p><b>ChessDB chưa có thế này.</b> Trang đã gửi yêu cầu phân tích và sẽ tự hỏi lại sau ít giây; thế lạ có khi phải chờ vài phút.</p><button class="btn" data-retry>Hỏi lại ngay</button>`;$('src').textContent='';renderEval(evalRed(i))}
  else{
   const top=e.list[0],v=toRed(top.s);renderEval(v);
   $('src').textContent='ChessDB'+(e.pv&&e.pv.pv.length?` · biết trước ${e.pv.pv.length} nước`:'');
@@ -387,11 +455,34 @@ function renderEngine(){
    const names=pvNames(b,red,pvl||[x.u]),vv=toRed(x.s);
    h+=`<button class="ln" data-play="${x.u}"><span class="h"><span class="sc ${scCls(vv)}">${scShort(vv)}</span><span class="pill p-${k===0?'best':'unk'}" style="${k===0?'':'border:0'}">${k===0?'Nước tốt nhất':'Hướng '+(k+1)}</span></span><span class="pv">${pvHtml(i,names)}${pvl?'':'<span class="ld">…</span>'}</span></button>`});
   if(!e.list.length)h+='<p>ChessDB không có nước nào cho thế này.</p>';
-  cd=e.list.slice(0,14).map(x=>{const vv=toRed(x.s),rw=red?x.w:x.l,bw=red?x.l:x.w;
-   return `<button class="cd" data-play="${x.u}"><span><span class="nm">${esc(mvName(b,fromUci(x.u)))}</span><span class="nt">${esc(x.note)}</span></span><span class="sc ${scCls(vv)}">${scShort(vv)}</span>`+
-   `<span class="wdl" aria-hidden="true"><i class="a" style="width:${rw}%"></i><i class="d" style="width:${x.d}%"></i><i class="c" style="width:${bw}%"></i></span><span class="wl"><span>Đỏ thắng ${rw.toFixed(1)}%</span><span>Hòa ${x.d.toFixed(1)}%</span><span>Đen thắng ${bw.toFixed(1)}%</span></span></button>`}).join('');
+  cd=cdbList(e,b,red,toRed);
  }
  $('eng').innerHTML=h;$('cds').innerHTML=cd||'<p class="note" style="margin:0">Chưa có.</p>';
+}
+let CDB_ALL=false;
+function cdbList(e,b,red,toRed){if(!e||e.st!=='ok')return'';const more=e.list.length-6;
+ return e.list.slice(0,CDB_ALL?20:6).map(x=>{const vv=toRed(x.s),rw=red?x.w:x.l,bw=red?x.l:x.w;
+  return `<button class="cd" data-play="${x.u}"><span><span class="nm">${esc(mvName(b,fromUci(x.u)))}</span><span class="nt">${esc(x.note)}</span></span><span class="sc ${scCls(vv)}">${scShort(vv)}</span>`+
+  `<span class="wdl" aria-hidden="true"><i class="a" style="width:${rw}%"></i><i class="d" style="width:${x.d}%"></i><i class="c" style="width:${bw}%"></i></span><span class="wl"><span>Đỏ thắng ${rw.toFixed(1)}%</span><span>Hòa ${x.d.toFixed(1)}%</span><span>Đen thắng ${bw.toFixed(1)}%</span></span></button>`}).join('')+(more>0?`<button class="btn" data-more style="margin-top:6px">${CDB_ALL?'Thu gọn':`Xem thêm ${Math.min(14,more)} nước`}</button>`:'')}
+function pfCard(){ // what the Pikafish source is doing while it is not ready
+ const mb=x=>(x/1048576).toFixed(0);
+ if(PF.st==='loading'||PF.st==='init'){const pct=PF.tot?Math.min(100,100*PF.got/PF.tot):0;
+  return `<div class="pfc"><p><b>${PF.st==='init'?'Đang khởi động Pikafish…':`Đang tải Pikafish: ${mb(PF.got)}/${mb(PF.tot||50308806)} MB`}</b> ${PF.cached?'(đã có sẵn trên máy)':'(chỉ tải lần đầu, lần sau dùng lại)'}</p><div class="bar"><i style="width:${PF.st==='init'?100:pct}%"></i></div></div><p class="note" style="margin:0 0 6px">Trong lúc chờ: điểm từ ChessDB.</p>`}
+ if(PF.st==='coi')return `<div class="pfc"><p><b>Đang bật chế độ chạy máy trong trình duyệt…</b> Trang sẽ tự tải lại một lần.</p></div>`;
+ if(PF.st==='nosupport')return `<div class="pfc"><p><b>Trình duyệt này chưa chạy được Pikafish.</b> Cần trình duyệt mới (Chrome, Edge, Firefox) và trang mở qua https. Đang dùng ChessDB.</p><button class="btn" data-pfretry>Thử lại</button></div>`;
+ if(PF.st==='error')return `<div class="pfc"><p><b>Pikafish gặp lỗi:</b> ${esc(PF.msg)}. Đang dùng ChessDB.</p><button class="btn" data-pfretry>Thử lại</button></div>`;
+ return '';
+}
+function renderPf(i,fen,b,red,toRed){
+ const v=EV.get(fen),run=PF.job&&PF.job.fen===fen&&!PF.job.ga;let h='';
+ $('src').textContent=v?`Pikafish · độ sâu ${v.d} · ${(v.nps/1e6).toFixed(1)} triệu thế/giây · ${PF.thr} luồng${run?' · đang tính':''}`:`Pikafish · ${PF.thr} luồng`;
+ if(!v||!v.lines.length){$('eng').innerHTML=`<p class="ld">${gaRun?'Đang chấm cả ván, thế này sẽ có điểm khi tới lượt…':'Pikafish đang tính…'}</p>`;renderEval(evalRed(i));return}
+ const top=toRed(v.lines[0].s);renderEval(top);
+ h+=`<div class="eh"><span class="big" style="color:${top>=50?'var(--red)':top<=-50?'var(--blk)':'var(--ink)'}">${scTxt(top)}</span><span class="w">${scWord(top)} · tính theo phía Đỏ, đơn vị tốt</span></div>`;
+ v.lines.forEach((x,k)=>{const vv=toRed(x.s);
+  h+=`<button class="ln" data-play="${x.u}"><span class="h"><span class="sc ${scCls(vv)}">${scShort(vv)}</span><span class="pill p-${k===0?'best':'unk'}" style="${k===0?'':'border:0'}">${k===0?'Nước tốt nhất':'Hướng '+(k+1)}</span></span><span class="pv">${pvHtml(i,pvNames(b,red,x.pv))}</span></button>`});
+ if(!run&&!gaRun)h+=`<div class="row" style="justify-content:flex-start"><button class="btn" data-deeper>Tính sâu hơn (độ sâu ${Math.min(40,v.d+4)})</button></div>`;
+ $('eng').innerHTML=h;
 }
 function renderGraph(){
  const n=G.moves.length,W=300,H=120,x0=26,x1=W-6,y0=10,y1=H-14,ym=(y0+y1)/2,X=i=>x0+(n?(x1-x0)*i/n:0),Y=v=>ym-Math.max(-1000,Math.min(1000,v))/1000*(y1-y0)/2;
@@ -400,9 +491,9 @@ function renderGraph(){
  s+=`<text x="${x0-4}" y="${y0+8}" text-anchor="end" font-size="9" fill="currentColor" opacity=".7">+10</text><text x="${x0-4}" y="${ym+3}" text-anchor="end" font-size="9" fill="currentColor" opacity=".7">0</text><text x="${x0-4}" y="${y1}" text-anchor="end" font-size="9" fill="currentColor" opacity=".7">−10</text>`;
  const pts=[];for(let i=0;i<=n;i++){const v=evalRed(i);pts.push(v==null?null:[X(i),Y(v)])}
  let d='',open=false;pts.forEach(p=>{if(p){d+=(open?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);open=true}else open=false});
- if(d)s+=`<path d="${d}" fill="none" stroke="#1d5fc4" stroke-width="2" stroke-linejoin="round"/>`;
+ if(d)s+=`<path d="${d}" fill="none" stroke="#1f7a4c" stroke-width="2" stroke-linejoin="round"/>`;
  for(let i=0;i<n;i++){const me=moveEval(i),p=pts[i+1];if(me&&p&&['mist','blun','inacc'].includes(me.q))s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${me.q==='inacc'?2.6:3.4}" fill="${{inacc:'#e0a21b',mist:'#e8590c',blun:'#c62828'}[me.q]}"/>`}
- s+=`<line x1="${X(G.cur)}" y1="${y0}" x2="${X(G.cur)}" y2="${y1}" stroke="#1d5fc4" stroke-width="1.5" opacity=".6"/>`;
+ s+=`<line x1="${X(G.cur)}" y1="${y0}" x2="${X(G.cur)}" y2="${y1}" stroke="#1f7a4c" stroke-width="1.5" opacity=".6"/>`;
  s+=`<text x="${x0}" y="${H-2}" font-size="9" fill="currentColor" opacity=".7">Đầu ván</text><text x="${x1}" y="${H-2}" text-anchor="end" font-size="9" fill="currentColor" opacity=".7">${n?'Nước '+n:''}</text>`;
  $('gr').innerHTML=s;
 }
@@ -419,11 +510,16 @@ function renderSummary(){
   return `<button data-go="${i}"><span>${no}. ${red?'Đỏ':'Đen'} ${esc(NOT==='wx'?x.wx:x.vn)}</span><span class="pill p-${me.q}">mất ${(l/100).toFixed(1)}</span></button>`}).join('')+'</div>';
  $('gaSum').innerHTML=h;
 }
-function render(){drawBoard();renderStatus();renderMoves();renderEngine();renderGraph();renderSummary()}
+function renderHero(){const n=G.moves.length,loss={r:[0,0],b:[0,0]};
+ for(let i=0;i<n;i++){const me=moveEval(i);if(!me||me.q==='unk')continue;const sd=plyNo(i).red?'r':'b';loss[sd][0]+=Math.min(me.loss,1000);loss[sd][1]++}
+ const avg=sd=>loss[sd][1]?(loss[sd][0]/loss[sd][1]/100).toFixed(2):'–';
+ $('heroS').innerHTML=[[`${G.cur}/${n}`,'Nước'],[avg('r'),'Đỏ mất TB'],[avg('b'),'Đen mất TB']].map(([v,l])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}
+function render(){drawBoard();renderStatus();renderMoves();renderEngine();renderGraph();renderSummary();renderHero()}
 
 /* ---------- engine requests for the current position ---------- */
 let tok=0,timer=null;
 function wantEngine(){
+ pfLive();
  const my=++tok,i=G.cur,fen=fenAt(i);clearTimeout(timer);
  const e=C.get(fen);if(!(e&&e.st==='ok'&&e.pv!==undefined))renderEngine();
  timer=setTimeout(async()=>{
@@ -441,6 +537,61 @@ function wantEngine(){
  },180);
 }
 function go(i){G.cur=Math.max(0,Math.min(G.moves.length,i));SEL=null;DOTS=[];save();render();wantEngine()}
+
+/* ---------- Pikafish in this browser (engine/pikafish.js, a Web Worker) ---------- */
+const PF={w:null,st:'off',thr:0,got:0,tot:0,cached:false,msg:'',mpv:0,out:0,job:null};
+const LIVE=22,DEEP=new Map();
+const pfSend=c=>PF.w.postMessage(c);
+function pfStart(){
+ if(PF.w)return;
+ if(!(self.crossOriginIsolated&&typeof SharedArrayBuffer!=='undefined'&&typeof WebAssembly==='object')){
+  const tried=sessionStorage.getItem('pt-coi')==='1';
+  if('serviceWorker' in navigator&&!tried&&location.protocol!=='file:'){PF.st='coi';renderEngine();enableIsolation()}else{PF.st='nosupport';renderEngine()}
+  return}
+ sessionStorage.removeItem('pt-coi');PF.st='loading';
+ try{PF.w=new Worker('engine/pikafish.js')}catch(err){PF.st='error';PF.msg=String(err);renderEngine();return}
+ PF.w.onmessage=e=>{const d=e.data;
+  if(d.type==='line')pfLine(d.line);
+  else if(d.type==='progress'){PF.got=d.loaded;PF.tot=d.total;PF.cached=!!d.cached;if(d.loaded>=d.total)PF.st='init';soon()}
+  else if(d.type==='ready'){PF.st='ready';PF.thr=d.threads;pfSend('setoption name Threads value '+d.threads);pfSend('setoption name Hash value 64');render();wantEngine()}
+  else if(d.type==='error'){PF.st='error';PF.msg=d.msg;pfKill();render()}};
+ PF.w.onerror=e=>{PF.st='error';PF.msg=e.message||'không chạy được';pfKill();render()};
+ renderEngine();
+}
+function pfKill(){if(PF.w){PF.w.terminate();PF.w=null}if(PF.job){const j=PF.job;PF.job=null;j.cancel=true;j.done(j)}PF.out=0;PF.mpv=0}
+async function enableIsolation(){
+ try{sessionStorage.setItem('pt-coi','1');await navigator.serviceWorker.register('coi-sw.js');await navigator.serviceWorker.ready;location.reload()}
+ catch(err){PF.st='nosupport';renderEngine()}
+}
+function pfStore(j){const lines=j.lines.filter(Boolean);if(!lines.length)return;const e=EV.get(j.fen);
+ if(!e||j.d>e.d||(j.d===e.d&&lines.length>=e.lines.length))EV.set(j.fen,{d:j.d,lines,nps:j.nps})}
+function pfLine(l){
+ if(l.startsWith('bestmove')){PF.out=Math.max(0,PF.out-1);if(!PF.out&&PF.job){const j=PF.job;PF.job=null;j.done(j)}return}
+ const j=PF.job;if(PF.out!==1||!j||!l.startsWith('info ')||l.includes(' currmove ')||/ (lower|upper)bound /.test(l))return;
+ const m=/ depth (\d+) .*?multipv (\d+) score (cp|mate) (-?\d+) .*?nps (\d+).*? pv (.+)$/.exec(l);if(!m)return;
+ const d=+m[1],k=+m[2]-1,raw=+m[4],s=m[3]==='cp'?raw:raw>0?30000-(2*raw-1):-30000-2*raw,pv=m[6].trim().split(/\s+/);
+ if(k===0){j.d=d;j.nps=+m[5]}j.lines[k]={u:pv[0],s,pv,d};j.lines.length=Math.min(j.lines.length,j.mpv);
+ pfStore(j);if(j.onInfo)j.onInfo(j);
+}
+function pfSearch(fen,{mpv=3,depth=LIVE,ga=false}={},onInfo){
+ return new Promise(res=>{
+  if(PF.job){const old=PF.job;PF.job=null;old.cancel=true;old.done(old);pfSend('stop')}
+  const j={fen,mpv,depth,ga,lines:[],d:0,nps:0,onInfo,done:x=>{if(x.fin)return;x.fin=1;pfStore(x);res(x)}};
+  PF.job=j;PF.out++;
+  if(PF.mpv!==mpv){pfSend('setoption name MultiPV value '+mpv);PF.mpv=mpv}
+  pfSend('position fen '+fen+' - - 0 1');pfSend('go depth '+depth);
+ })}
+function pfStop(){if(PF.job&&PF.w)pfSend('stop')}
+let rq=0;function soon(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;drawBoard();renderEngine();renderStatus();renderHero()})}
+function pfLive(){
+ if(SRC!=='pf'||PF.st!=='ready'||gaRun)return;
+ const i=G.cur,fen=fenAt(i),b=P[i],red=RT[i];
+ if(terminal(b,red)){pfStop();return}
+ const want=DEEP.get(fen)||LIVE,e=EV.get(fen);
+ if(e&&e.d>=want&&e.lines.length>=Math.min(3,allLegal(b,red).length)){if(PF.job&&PF.job.fen!==fen)pfStop();return}
+ if(PF.job&&PF.job.fen===fen&&PF.job.depth===want)return;
+ pfSearch(fen,{mpv:3,depth:want},()=>{if(fenAt(G.cur)===fen)soon()}).then(j=>{if(!j.cancel&&fenAt(G.cur)===fen){render()}});
+}
 function play(m){
  const b=P[G.cur],u=toUci(m);
  if(G.cur<G.moves.length){if(G.moves[G.cur].u===u){go(G.cur+1);return}G.moves=G.moves.slice(0,G.cur)}
@@ -450,7 +601,8 @@ function play(m){
 /* ---------- whole-game analysis ---------- */
 let gaRun=0;
 async function analyseGame(){
- if(gaRun){gaRun=0;return}
+ if(gaRun){gaRun=0;pfStop();return}
+ if(SRC==='pf'&&PF.st==='ready')return analyseGamePf();
  const my=gaRun=Date.now(),n=G.moves.length;if(!n){$('gaSt').textContent='Chưa có nước nào để chấm.';gaRun=0;return}
  $('bGA').textContent='Dừng';$('gaBar').hidden=false;let unk=0,err=0;
  for(let i=0;i<=n&&gaRun===my;i++){
@@ -461,6 +613,20 @@ async function analyseGame(){
  const done=gaRun===my;gaRun=0;$('bGA').textContent='Chấm từng nước của ván';$('gaBar').hidden=true;
  $('gaSt').innerHTML=(done?'Đã chấm xong.':'Đã dừng.')+(unk?` ${unk} thế ChessDB chưa có: đã gửi yêu cầu, bấm chấm lại sau vài phút.`:'')+(err?` ${err} thế không kết nối được.`:'');
  render();
+}
+
+async function analyseGamePf(){
+ const my=gaRun=Date.now(),n=G.moves.length,D=+$('gaD').value;if(!n){$('gaSt').textContent='Chưa có nước nào để chấm.';gaRun=0;return}
+ $('bGA').textContent='Dừng';$('gaBar').hidden=false;const t0=Date.now();
+ for(let i=0;i<=n&&gaRun===my;i++){
+  $('gaSt').textContent=`Pikafish đang chấm thế ${i}/${n} (độ sâu ${D})…`;$('gaBi').style.width=(100*i/n)+'%';
+  const fen=fenAt(i),e=EV.get(fen);if(terminal(P[i],RT[i])||(e&&e.d>=D))continue;
+  await pfSearch(fen,{mpv:1,depth:D,ga:true});
+  if(i%2===0||i===n){renderMoves();renderGraph();renderSummary();renderStatus();renderHero();if(i===G.cur)renderEngine()}
+ }
+ const done=gaRun===my;gaRun=0;$('bGA').textContent='Chấm từng nước của ván';$('gaBar').hidden=true;
+ $('gaSt').textContent=done?`Đã chấm xong ${n} nước bằng Pikafish (độ sâu ${D}) trong ${Math.round((Date.now()-t0)/1000)} giây.`:'Đã dừng.';
+ render();wantEngine();
 }
 
 /* ---------- import / export ---------- */
@@ -534,8 +700,11 @@ $('nF').onclick=()=>go(0);$('nP').onclick=()=>go(G.cur-1);$('nN').onclick=()=>go
 $('mvs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i)});
 $('gaSum').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(b)go(+b.dataset.go)});
 const playUci=u=>{const m=fromUci(u),b=P[G.cur];if(b[m[0]][m[1]]!=='.'&&legalFrom(b,m[0],m[1]).some(x=>x[2]===m[2]&&x[3]===m[3]))play(m)};
-$('eng').addEventListener('click',e=>{const r=e.target.closest('[data-retry]');if(r){const f=fenAt(G.cur);C.delete(f);wantEngine();return}const b=e.target.closest('[data-play]');if(b)playUci(b.dataset.play)});
-$('cds').addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(b)playUci(b.dataset.play)});
+$('eng').addEventListener('click',e=>{
+ if(e.target.closest('[data-deeper]')){const f=fenAt(G.cur),v=EV.get(f);DEEP.set(f,Math.min(40,(v?v.d:LIVE)+4));pfLive();renderEngine();return}
+ if(e.target.closest('[data-pfretry]')){sessionStorage.removeItem('pt-coi');PF.st='off';pfStart();return}
+ const r=e.target.closest('[data-retry]');if(r){const f=fenAt(G.cur);C.delete(f);wantEngine();return}const b=e.target.closest('[data-play]');if(b)playUci(b.dataset.play)});
+$('cds').addEventListener('click',e=>{if(e.target.closest('[data-more]')){CDB_ALL=!CDB_ALL;renderEngine();return}const b=e.target.closest('[data-play]');if(b)playUci(b.dataset.play)});
 $('gr').addEventListener('click',e=>{const p=$('gr').createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform($('gr').getScreenCTM().inverse());const n=G.moves.length;if(n)go(Math.round((q.x-26)/(268)*n))});
 $('bNew').onclick=()=>{if(G.moves.length&&!confirm('Bắt đầu ván mới? Ván đang xem sẽ bị xóa (link cũ vẫn mở lại được).'))return;loadFrom(STARTFEN,[]);go(0)};
 $('bFlip').onclick=()=>{G.flip=!G.flip;store.set('pt-flip',G.flip?'1':'');render()};
@@ -546,6 +715,8 @@ $('bExp').onclick=()=>{$('tExp').value=exportText();$('eExp').textContent='';$('
 $('cExp').onclick=()=>$('dExp').close();
 $('oExp').onclick=async()=>{try{await navigator.clipboard.writeText($('tExp').value);$('eExp').textContent='Đã chép.'}catch(e){$('tExp').select();$('eExp').textContent='Trình duyệt không cho chép tự động: chữ đã được chọn sẵn, bấm Ctrl+C (hoặc giữ tay để chép trên điện thoại).'}};
 $('bGA').onclick=analyseGame;
+function setSrc(v){SRC=v;store.set('pt-src',v);if(v==='pf')pfStart();else pfStop();render();wantEngine()}
+$('sPF').onclick=()=>setSrc('pf');$('sDB').onclick=()=>setSrc('cdb');
 $('arw').onchange=e=>{ARROWS=e.target.checked;store.set('pt-arw',ARROWS?'1':'0');drawBoard()};
 function setLbl(v){LBL=v;store.set('kct-lbl',v);$('lh').setAttribute('aria-pressed',v==='han');$('lv').setAttribute('aria-pressed',v==='vn');drawBoard()}
 function setNot(v){NOT=v;store.set('pt-not',v);$('nv').setAttribute('aria-pressed',v==='vn');$('nw').setAttribute('aria-pressed',v==='wx');render()}
@@ -556,9 +727,20 @@ window.addEventListener('hashchange',()=>{const h=new URLSearchParams(location.h
 
 G.flip=store.get('pt-flip','')==='1';ARROWS=store.get('pt-arw','1')==='1';$('arw').checked=ARROWS;
 $('lh').setAttribute('aria-pressed',LBL==='han');$('lv').setAttribute('aria-pressed',LBL==='vn');$('nv').setAttribute('aria-pressed',NOT==='vn');$('nw').setAttribute('aria-pressed',NOT==='wx');
-init();save();render();wantEngine();
-window.__pt={G,C,parseGame,nameVN,nameWX,toFen,P:()=>P};
+init();save();render();wantEngine();if(SRC==='pf')pfStart();
+window.__pt={G,C,EV,PF,parseGame,nameVN,nameWX,toFen,P:()=>P};
 }
+</script>
+<script>
+/* ---------- site menu (same on both pages) ---------- */
+(()=>{const b=document.getElementById('pickB'),m=document.getElementById('pickM');
+ const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o)};
+ b.addEventListener('click',e=>{e.stopPropagation();set(m.hidden);if(!m.hidden)(m.querySelector('[aria-current=page]')||m.querySelector('a')).focus()});
+ m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ document.addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.pick'))set(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+ try{for(const[k,t]of[['hoc','kct-last-hoc'],['luyen','kct-last-luyen']]){const v=localStorage.getItem(t),a=document.querySelector(`.tabs a[data-t=${k}]`);if(v&&a)a.href=a.getAttribute('href').replace(/#.*$/,'#'+v)}}catch(e){}
+})();
 </script>
 </body>
 </html>

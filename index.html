@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khóa cờ tướng</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E4%BF%A5%E5%82%8C%E7%9B%B8%E4%BB%95%E5%B8%A5%E7%82%AE%E5%85%B5%E8%BB%8A%E9%A6%AC%E8%B1%A1%E5%A3%AB%E5%B0%87%E7%A0%B2%E5%8D%92%E6%A5%9A%E6%B2%B3%E6%BC%A2%E7%95%8C&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E4%BF%A5%E5%82%8C%E7%9B%B8%E4%BB%95%E5%B8%A5%E7%82%AE%E5%85%B5%E8%BB%8A%E9%A6%AC%E8%B1%A1%E5%A3%AB%E5%B0%87%E7%A0%B2%E5%8D%92%E6%A5%9A%E6%B2%B3%E6%BC%A2%E7%95%8C&display=swap">
 <style>
 /* VOICE everyday learning, warm and patient, like a teacher beside the board
-   IDEA a lesson book that comes with a real board: each lesson is a page, the board is always the hero
-   PICTURE clean pale-blue board, white pieces with carved red or black characters
-   COLOUR white paper, blue #1d5fc4 for the interface, red #c62828 / black ink for the pieces; green for good moves, amber for hints
+   IDEA a lesson book that comes with a real board: one lesson per page, picked from a menu, the board is always the hero
+   PICTURE dark green top bar, a green title band with the lesson's numbers, white page, pale green board
+   COLOUR white, green #1f7a4c for the interface, red #c62828 / black ink for the pieces; amber for hints
    TYPE Be Vietnam Pro for text, Noto Serif SC heavy for the carved characters
    LAYOUT board left and lesson panel right on wide screens; on phone title, board, controls, text */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1424);--ink:light-dark(#0e1f36,#e5eefb);--mut:light-dark(#4f6280,#a6b6cd);--line:light-dark(#d9e4f3,#24344d);--soft:light-dark(#f0f6fe,#111d31);--pri:light-dark(#1d5fc4,#79acff);--hdr:light-dark(#1d5fc4,#13294d);--red:light-dark(#c62828,#ff8b7b);--acc:light-dark(#9a5b00,#f0b46a);--ok:light-dark(#11663f,#8fe0b4);--okbg:light-dark(#dff3e8,#123524);--bad:light-dark(#a3221a,#ff9d90);--badbg:light-dark(#fde4e1,#3d1512)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1611);--ink:light-dark(#11261a,#e3f0e7);--mut:light-dark(#4d6657,#a2bbab);--line:light-dark(#d6e6db,#233629);--soft:light-dark(#eff7f2,#122119);--pri:light-dark(#1f7a4c,#6fd19a);--top:light-dark(#163a27,#0a1d12);--hero:light-dark(#1f7a4c,#15432b);--red:light-dark(#c62828,#ff8b7b);--blk:light-dark(#1b2a22,#dfe9e2);--acc:light-dark(#9a5b00,#f0b46a);--ok:light-dark(#11663f,#8fe0b4);--okbg:light-dark(#dff3e8,#123524);--bad:light-dark(#a3221a,#ff9d90);--badbg:light-dark(#fde4e1,#3d1512);--warnbg:light-dark(#fdf0d9,#3a2a0e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
@@ -24,16 +24,13 @@ h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 8px;font-weight:7
 h3{font-size:18px;margin:16px 0 6px;font-weight:600}
 p{margin:0 0 12px}
 .lead{color:var(--mut);max-width:64ch}
-.top{background:var(--hdr);color:#fff;border-bottom:1px solid var(--line)}.top .lead{color:rgba(255,255,255,.88)}.top .nav a{border-color:transparent}.top .seg{border-color:rgba(255,255,255,.45)}.top .seg button{background:rgba(255,255,255,.1);color:#fff}.top .seg button[aria-pressed=true]{background:#fff;color:#1d5fc4;font-weight:600}.top .nav a.go{background:transparent;color:#fff;border:1.5px solid #fff;font-weight:600}.top .nav a.go:hover{background:rgba(255,255,255,.14)}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
-.nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--bg);padding:8px 14px;border-radius:999px;font-size:15px;display:inline-block}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:auto}
 .seg button{font:inherit;font-size:14px;border:0;background:var(--bg);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--pri);color:#fff}
 .two{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:16px}
 .board{width:100%;max-width:460px;display:block;touch-action:manipulation;user-select:none}
-.sticky{position:sticky;top:10px}
-.alt{background:var(--soft);border-block:1px solid var(--line)}
+.sticky{position:sticky;top:72px}
 .kicker{color:var(--pri);font-weight:600;font-size:15px;margin:0 0 4px}
 .list{display:grid;gap:8px}
 .item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
@@ -70,27 +67,85 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 .rvm .mv{display:flex;justify-content:space-between;gap:6px;align-items:center}
 .pv{margin:10px 0 0;font-size:15px}
 @media(max-width:780px){.two{grid-template-columns:minmax(0,1fr)}.board{margin:0 auto}.sticky{position:static}.seg{margin-left:0}}
+.tb{position:sticky;top:0;z-index:20;background:var(--top);color:#fff}
+.tb-in{max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:10px 14px;padding:9px max(3vw,14px);flex-wrap:wrap}
+.brand{color:#fff;text-decoration:none;font-weight:700;font-size:18px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand .mk{width:30px;height:30px;border-radius:50%;background:#fff;color:#b3261e;display:grid;place-items:center;font:900 17px 'Noto Serif SC','Songti SC',serif;box-shadow:inset 0 0 0 2px #b3261e,0 0 0 2px #fff}
+.pick{position:relative}
+.pick-b{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:999px;padding:7px 14px;min-height:40px;cursor:pointer;font:inherit;font-size:15px;max-width:min(64vw,460px)}
+.pick-b:hover{background:rgba(255,255,255,.17)}
+.pick-b .g{color:#9fdcb9;font-weight:600;white-space:nowrap}
+.pick-b .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-b svg{flex:none;transition:transform .15s}
+.pick-b[aria-expanded=true] svg{transform:rotate(180deg)}
+.pick-m{position:absolute;top:calc(100% + 8px);left:0;width:min(330px,92vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 36px rgba(8,40,22,.22);padding:6px 8px 8px;z-index:30;max-height:78vh;overflow:auto}
+.pick-m .pg{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:10px 10px 4px}
+.pick-m a{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;color:inherit;text-decoration:none;font-size:15px;line-height:1.3}
+.pick-m a b{width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px;color:var(--pri);flex:none}
+.pick-m a small{color:var(--mut);margin-left:auto;font-size:12.5px;white-space:nowrap}
+.pick-m a:hover{background:var(--soft)}
+.pick-m a[aria-current=page]{background:var(--soft);font-weight:700}
+.pick-m a[aria-current=page] b{background:var(--pri);color:#fff}
+.tabs{margin-left:auto;display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px;gap:2px}
+.tabs a{color:#fff;text-decoration:none;padding:6px 16px;border-radius:999px;font-weight:600;font-size:15px;white-space:nowrap}
+.tabs a:hover{background:rgba(255,255,255,.12)}
+.tabs a[aria-current=page]{background:#a9e5c3;color:#123d27}
+.hero{background:var(--hero);color:#fff}
+.hero-in{margin:0 auto;display:flex;gap:18px 40px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.hero-tx{flex:1 1 480px;max-width:780px}.stats{flex:none}
+.hero .kicker{color:#bdeccf;font-weight:600;font-size:15px;margin:0 0 4px}
+.hero h1{color:#fff;margin:0 0 8px}
+.hero .lead{color:rgba(255,255,255,.9);max-width:66ch;margin:0}
+.hero .lead a,.hero .lead b{color:#fff}
+.hero-act{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.hbtn{background:#fff;color:#14502f;border:1.5px solid #fff;border-radius:10px;padding:8px 16px;font:inherit;font-weight:700;text-decoration:none;font-size:15.5px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+.hbtn.o{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);font-weight:600}
+.hbtn.o:hover{background:rgba(255,255,255,.12)}
+.hero .seg{display:inline-flex;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;overflow:hidden;margin:0}
+.hero .seg button{background:transparent;color:#fff;border:0;border-radius:0;font:inherit;font-size:14.5px;padding:7px 12px;min-height:41px;cursor:pointer}
+.hero .seg button[aria-pressed=true]{background:#fff;color:#14502f;font-weight:600}
+.stats{display:flex;gap:clamp(18px,3vw,34px);margin:0;flex-wrap:wrap}
+.stats>div{display:flex;flex-direction:column}
+.stats dt{order:2;font-size:14px;color:rgba(255,255,255,.85)}
+.stats dd{order:1;margin:0;font-size:clamp(24px,3vw,30px);font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.hero :focus-visible,.tb :focus-visible{outline-color:#fff}
+@media(max-width:720px){.tb{position:static}.tabs{margin-left:0;width:100%}.tabs a{flex:1;text-align:center;padding:6px 4px;font-size:14px}.pick{flex:1}.pick-b{max-width:none;width:100%}.pick-m{width:min(330px,calc(100vw - 28px))}}
+@media(max-width:430px){.pick-b .g{display:none}.brand{font-size:0;gap:0}}
+.hero-in{max-width:1180px;padding:clamp(24px,3.6vw,42px) max(5vw,16px)}
+.lesson[hidden]{display:none}.lesson .head{display:none}
+.lesson .wrap>.plan:first-child,.lesson .wrap>.two:first-child{margin-top:0}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:32px;border-top:1px solid var(--line);padding-top:18px;flex-wrap:wrap}
+.pn a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:min(240px,100%);font-weight:600}
+.pn a small{color:var(--mut);font-weight:400;font-size:13.5px}
+.pn a.nx{text-align:right;margin-left:auto}
+.pn a:hover{border-color:var(--pri);background:var(--soft)}
+.about{color:var(--mut);font-size:14px}
 </style>
 </head>
 <body>
-<header class="band top"><div class="wrap">
-<h1>Khóa cờ tướng: Quá cung pháo và Uyên ương pháo</h1>
-<p class="lead">Học từ con cờ đầu tiên đến hai thế khai cuộc của bạn: Quá cung pháo khi cầm Đỏ, Uyên ương pháo khi cầm Đen, và cách cầm Đen chống các khai cuộc khác. Mọi nước trong bài đã được máy Pikafish chấm ở độ sâu 24. Bàn tập: máy đi nước của đối thủ, bạn tự đi nước của mình. Bài 8 xem lại chính các ván của bạn.</p>
-<div class="bar"><nav class="nav bar" style="margin:0"><a href="#bai-1">1. Quân cờ</a><a href="#bai-2">2. Thói quen</a><a href="#bai-3">3. Quá cung pháo</a><a href="#bai-4">4. Uyên ương pháo</a><a href="#bai-5">5. Khi Đỏ không đi pháo đầu</a><a href="#bai-6">6. Bàn tập</a><a href="#bai-7">7. Tàn cuộc</a><a href="#bai-8">8. Ván của bạn</a><a class="go" href="phan-tich.html">Phân tích ván ›</a></nav>
-<div class="seg" role="group" aria-label="Chữ trên quân cờ"><button id="lh" aria-pressed="true">Chữ Hán</button><button id="lv" aria-pressed="false">Chữ Việt</button></div></div>
+<header class="tb"><div class="tb-in">
+<a class="brand" href="#bai-1"><span class="mk" aria-hidden="true">帥</span>Cờ tướng</a>
+<div class="pick"><button class="pick-b" id="pickB" aria-haspopup="true" aria-expanded="false" aria-controls="pickM"><span class="g" id="pickG">Nhập môn</span><span class="n" id="pickN">Quân cờ và cách đi</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="pick-m" id="pickM" hidden><p class="pg">Nhập môn</p><a href="#bai-1" data-k="bai-1" aria-current="page"><b>1</b>Quân cờ và cách đi</a><a href="#bai-2" data-k="bai-2"><b>2</b>Thói quen trước mỗi nước</a><p class="pg">Khai cuộc</p><a href="#bai-3" data-k="bai-3"><b>3</b>Quá cung pháo<small>cầm Đỏ</small></a><a href="#bai-4" data-k="bai-4"><b>4</b>Uyên ương pháo<small>cầm Đen</small></a><a href="#bai-5" data-k="bai-5"><b>5</b>Khi Đỏ không đi pháo đầu<small>cầm Đen</small></a><p class="pg">Luyện tập</p><a href="#bai-6" data-k="bai-6"><b>6</b>Bàn tập</a><a href="#bai-7" data-k="bai-7"><b>7</b>Tàn cuộc</a><a href="#bai-8" data-k="bai-8"><b>8</b>Ván của bạn</a><p class="pg">Phân tích</p><a href="phan-tich.html" data-k="pt"><b>♟</b>Phân tích ván cờ<small>Pikafish</small></a></div></div>
+<nav class="tabs" aria-label="Mục chính"><a href="#bai-1" data-t="hoc" aria-current="page">Bài học</a><a href="#bai-6" data-t="luyen">Luyện tập</a><a href="phan-tich.html" data-t="pt">Phân tích ván</a></nav>
 </div></header>
+<div class="hero"><div class="hero-in">
+<div class="hero-tx"><div id="heroH"></div>
+<div class="hero-act"><a class="hbtn" id="heroB" href="#bai-2">Bài tiếp ›</a><div class="seg" id="heroL" role="group" aria-label="Chữ trên quân cờ"><button id="lh" aria-pressed="true">Chữ Hán</button><button id="lv" aria-pressed="false">Chữ Việt</button></div></div></div>
+<dl class="stats" id="heroS"></dl>
+</div></div>
 
-<section class="band" id="bai-1"><div class="wrap">
-<p class="kicker">Bài 1</p><h2>Quân cờ và cách đi</h2>
-<p class="lead">Bấm từng quân để xem nó đi được những ô nào. Chấm xanh là ô đi được, vòng xanh là quân ăn được.</p>
+<section class="band lesson" id="L-bai-1"><div class="wrap">
+<div class="head"><p class="kicker">Bài 1</p><h2>Quân cờ và cách đi</h2><p class="lead">Bấm từng quân để xem nó đi được những ô nào. Chấm xanh là ô đi được, vòng xanh là quân ăn được.</p></div>
+
 <div class="two">
 <div class="sticky"><svg class="board" id="b1" viewBox="0 0 380 434" role="img" aria-label="Bàn cờ minh họa cách đi"></svg></div>
 <div><div class="list" id="pcs"></div></div>
 </div></div></section>
 
-<section class="band alt" id="bai-2"><div class="wrap">
-<p class="kicker">Bài 2</p><h2>Thói quen trước mỗi nước</h2>
-<p class="lead">Thuộc khai cuộc mà để quân không ai giữ thì vẫn mất quân. Trước khi đi, tự hỏi đủ 3 câu:</p>
+<section class="band lesson" id="L-bai-2"><div class="wrap">
+<div class="head"><p class="kicker">Bài 2</p><h2>Thói quen trước mỗi nước</h2><p class="lead">Thuộc khai cuộc mà để quân không ai giữ thì vẫn mất quân. Trước khi đi, tự hỏi đủ 3 câu:</p></div>
+
 <ol class="qs">
 <li><div><b>Đối thủ vừa đi nước đó để làm gì?</b><br><span class="note">Nó dọa ăn quân nào, dọa chiếu tướng không, hay mở đường cho xe, pháo?</span></div></li>
 <li><div><b>Quân nào của mình đang không có quân giữ?</b><br><span class="note">Với Quá cung pháo, câu cần hỏi đầu tiên: tốt giữa đã có mã giữ chưa?</span></div></li>
@@ -98,9 +153,9 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 </ol>
 </div></section>
 
-<section class="band" id="bai-3"><div class="wrap">
-<p class="kicker">Bài 3 · bạn cầm Đỏ</p><h2>Quá cung pháo</h2>
-<p class="lead">Nước đầu Pháo 2 bình 6: pháo đi qua cung tướng sang cột 6. Đỏ không vội tấn công, ra quân chắc chắn rồi chờ Đen lộ hướng mới chọn cách đánh. Máy Pikafish chấm khai cuộc này gần cân bằng (kém pháo đầu khoảng 0.2 tốt), đổi lại ít biến sắc phải thuộc.</p>
+<section class="band lesson" id="L-bai-3"><div class="wrap">
+<div class="head"><p class="kicker">Bài 3 · bạn cầm Đỏ</p><h2>Quá cung pháo</h2><p class="lead">Nước đầu Pháo 2 bình 6: pháo đi qua cung tướng sang cột 6. Đỏ không vội tấn công, ra quân chắc chắn rồi chờ Đen lộ hướng mới chọn cách đánh. Máy Pikafish chấm khai cuộc này gần cân bằng (kém pháo đầu khoảng 0.2 tốt), đổi lại ít biến sắc phải thuộc.</p></div>
+
 <div class="plan">
 <div><b>Thứ tự ra quân</b>Mã 2 tiến 3 → Xe 1 bình 2 → Mã 8 tiến 7 → tiến tốt 3 hoặc tốt 7 → Sĩ 6 tiến 5 → Xe 9 bình 8. Hai nước đầu không bao giờ đổi chỗ.</div>
 <div><b>Nhận ra Đen đang đi gì</b><ul><li>Đen pháo đầu: theo bộ khung, giữ tốt giữa bằng mã phải.</li><li>Đen lên mã, tiến tốt, không pháo đầu: ra đủ quân rồi kéo Pháo 6 bình 5, có pháo đầu muộn.</li><li>Đen ra xe ngang sang cột 4: lên mã trái giữ pháo trước.</li></ul></div>
@@ -115,9 +170,9 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 <div><div id="qcL"></div><p id="qcN" style="margin-top:14px"></p><div class="moves" id="qcM"></div></div>
 </div></div></section>
 
-<section class="band alt" id="bai-4"><div class="wrap">
-<p class="kicker">Bài 4 · bạn cầm Đen</p><h2>Uyên ương pháo</h2>
-<p class="lead">Gặp pháo đầu, Đen lên mã giữ tốt giữa, tiến tốt 3, đưa xe 9 lên hàng pháo, rồi lùi pháo 2 và bình sang cột 8: hai pháo chung một cột (uyên ương) đánh con xe đỏ vừa ra. Nói thật theo máy Pikafish: với hệ này Đỏ hơn nhẹ, khoảng 0.2 đến 0.9 tốt tùy biến; đổi lại bạn có một thế quen tay, ít điểm yếu. Bàn cờ đã xoay để quân Đen của bạn ở dưới.</p>
+<section class="band lesson" id="L-bai-4"><div class="wrap">
+<div class="head"><p class="kicker">Bài 4 · bạn cầm Đen</p><h2>Uyên ương pháo</h2><p class="lead">Gặp pháo đầu, Đen lên mã giữ tốt giữa, tiến tốt 3, đưa xe 9 lên hàng pháo, rồi lùi pháo 2 và bình sang cột 8: hai pháo chung một cột (uyên ương) đánh con xe đỏ vừa ra. Nói thật theo máy Pikafish: với hệ này Đỏ hơn nhẹ, khoảng 0.2 đến 0.9 tốt tùy biến; đổi lại bạn có một thế quen tay, ít điểm yếu. Bàn cờ đã xoay để quân Đen của bạn ở dưới.</p></div>
+
 <div class="plan">
 <div><b>Thứ tự ra quân</b>Mã 2 tiến 3 → Tốt 3 tiến 1 → Xe 9 tiến 2 → Pháo 2 thoái 1 → Mã 8 tiến 7 → Tượng 3 tiến 5 → Pháo 2 bình 8 (khi xe đỏ đã lên cột 2) → ra xe 1.</div>
 <div><b>Nhận ra Đỏ đang đi gì</b><ul><li>Xe đỏ lên cột 2 (tiến 4, 5 hay 6): Pháo 2 bình 8, pháo sau nhảy qua pháo trước dọa xe; xe đó thường không có quân giữ.</li><li>Pháo 8 bình 7 nhắm tốt 3: cứ theo hệ; Đỏ tiến tốt 7 thì ăn tốt trước, rồi đưa pháo sau sang cột 3 đuổi xe.</li><li>Đỏ chưa ra xe (tiến tốt 3): không cần xếp hai pháo, ra quân bình thường là gần cân bằng.</li></ul></div>
@@ -132,9 +187,9 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 <div><div id="uuL"></div><p id="uuN" style="margin-top:14px"></p><div class="moves" id="uuM"></div></div>
 </div></div></section>
 
-<section class="band" id="bai-5"><div class="wrap">
-<p class="kicker">Bài 5 · bạn cầm Đen</p><h2>Khi Đỏ không đi pháo đầu</h2>
-<div id="khI"><p class="lead">Không phải ai cũng mở pháo đầu. Năm khai cuộc dưới đây là những thế hay gặp nhất khi Đỏ không đi pháo đầu (hai ván T và U ở Bài 8, Đỏ cũng lên tượng giữa chứ không pháo đầu). Cách đáp chung rất đơn giản; máy Pikafish chấm cả năm biến từ cân bằng đến Đỏ hơn khoảng 0.5 tốt.</p>
+<section class="band lesson" id="L-bai-5"><div class="wrap">
+<div class="head"><p class="kicker">Bài 5 · bạn cầm Đen</p><h2>Khi Đỏ không đi pháo đầu</h2><p class="lead">Không phải ai cũng mở pháo đầu. Năm khai cuộc dưới đây là những thế hay gặp nhất khi Đỏ không đi pháo đầu (hai ván T và U ở Bài 8, Đỏ cũng lên tượng giữa chứ không pháo đầu). Cách đáp chung rất đơn giản; máy Pikafish chấm cả năm biến từ cân bằng đến Đỏ hơn khoảng 0.5 tốt.</p></div>
+<div id="khI">
 <div class="plan">
 <div><b>Nguyên tắc chung</b><ul><li>Tốt giữa đỏ chưa có mã giữ: đánh pháo đầu.</li><li>Lên đủ hai mã, tiến tốt 3 hoặc tốt 7 mở chân mã.</li><li>Xe 9 sang cột 8 sớm; hai xe gặp nhau thì đổi xe cho thế đơn giản.</li></ul></div>
 <div><b>Theo từng khai cuộc</b><ul><li>Phi tượng, tiến tốt, sĩ giác pháo: pháo đầu ngay.</li><li>Khởi mã: lên mã đối trước, rồi mới pháo đầu.</li><li>Quá cung pháo: không cần pháo đầu; lên mã, ra xe, lên tượng, đổi xe ở cột 8.</li></ul></div>
@@ -149,9 +204,9 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 <div><div id="khL"></div><p id="khN" style="margin-top:14px"></p><div class="moves" id="khM"></div></div>
 </div></div></section>
 
-<section class="band alt" id="bai-6"><div class="wrap">
-<p class="kicker">Bài 6</p><h2>Bàn tập: tự đi nước của mình</h2>
-<p class="lead">Chọn một bài. Máy đi nước của đối thủ, bạn bấm vào quân của mình rồi bấm ô muốn đi. Đi sai thì thử lại, hoặc bấm "Gợi ý".</p>
+<section class="band lesson" id="L-bai-6"><div class="wrap">
+<div class="head"><p class="kicker">Bài 6</p><h2>Bàn tập: tự đi nước của mình</h2><p class="lead">Chọn một bài. Máy đi nước của đối thủ, bạn bấm vào quân của mình rồi bấm ô muốn đi. Đi sai thì thử lại, hoặc bấm "Gợi ý".</p></div>
+
 <div class="two">
 <div class="sticky"><svg class="board" id="tb" viewBox="0 0 380 434" role="img" aria-label="Bàn tập"></svg>
 <div class="ctl"><button id="th">Gợi ý</button><button id="tr">Làm lại</button><button id="tn" class="main">Bài tiếp ›</button></div></div>
@@ -161,9 +216,9 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 <div class="moves" id="tm"></div></div>
 </div></div></section>
 
-<section class="band" id="bai-7"><div class="wrap">
-<p class="kicker">Bài 7</p><h2>Tàn cuộc: đưa về thế nào để thắng hoặc giữ hòa</h2>
-<p class="lead">Mỗi thế có kết quả đã được nghiên cứu sẵn. Chọn một thế, chọn bạn cầm bên mạnh hay bên yếu, rồi tự đánh. Bật "Máy đánh bên kia" để có người đấu cùng.</p>
+<section class="band lesson" id="L-bai-7"><div class="wrap">
+<div class="head"><p class="kicker">Bài 7</p><h2>Tàn cuộc: đưa về thế nào để thắng hoặc giữ hòa</h2><p class="lead">Mỗi thế có kết quả đã được nghiên cứu sẵn. Chọn một thế, chọn bạn cầm bên mạnh hay bên yếu, rồi tự đánh. Bật "Máy đánh bên kia" để có người đấu cùng.</p></div>
+
 <div class="two">
 <div class="sticky"><svg class="board" id="eb" viewBox="0 0 380 434" role="img" aria-label="Bàn tàn cuộc"></svg>
 <div class="ctl"><div class="seg" role="group" aria-label="Bạn cầm" style="margin:0"><button id="esS">Bên mạnh</button><button id="esW">Bên yếu</button></div>
@@ -173,9 +228,9 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 <p class="note" style="margin-top:12px">Máy nghĩ khoảng 1 giây mỗi nước ngay trên máy của bạn, tính trước được vài nước và biết ép tướng, giữ sĩ tượng. Đủ để tập, nhưng không mạnh bằng máy phân tích của Xiangqi.com.</p><p class="note">Luật áp dụng giống ván trên Xiangqi.com: cấm chiếu mãi (nước chiếu làm thế cờ lặp lại lần thứ 3 thì không được đi, kể cả máy), và 30 nước liền không bên nào ăn quân thì hòa.</p></div>
 </div></div></section>
 
-<section class="band alt" id="bai-8"><div class="wrap">
-<p class="kicker">Bài 8</p><h2>Xem lại ván của bạn: tìm nước tốt hơn</h2>
-<p class="lead">47 thế lấy từ 8 ván bạn đã đánh, chấm bằng máy Pikafish (độ sâu 24). Mũi tên đỏ là nước bạn đã đi. Thử tự tìm nước tốt hơn, rồi bấm "Xem nước máy" để so. Muốn chấm một ván mới vừa đánh: mở <a href="phan-tich.html">trang Phân tích ván</a>, dán các nước vào là máy chấm từng nước.</p><p class="note" style="margin-top:4px">Điểm tính theo phía bạn, đơn vị là tốt: +1.0 nghĩa là bạn hơn khoảng 1 tốt, −1.0 là kém 1 tốt. Nhãn theo số điểm mất so với nước máy chọn: <b>Tốt</b> (mất tối đa 0.5), <b>Chưa chính xác</b> (đến 1.5), <b>Sai</b> (đến 3), <b>Sai nặng</b> (hơn 3).</p>
+<section class="band lesson" id="L-bai-8"><div class="wrap">
+<div class="head"><p class="kicker">Bài 8</p><h2>Xem lại ván của bạn: tìm nước tốt hơn</h2><p class="lead">47 thế lấy từ 8 ván bạn đã đánh, chấm bằng máy Pikafish (độ sâu 24). Mũi tên đỏ là nước bạn đã đi. Thử tự tìm nước tốt hơn, rồi bấm "Xem nước máy" để so.</p></div>
+<p class="note" style="margin-top:4px">Điểm tính theo phía bạn, đơn vị là tốt: +1.0 nghĩa là bạn hơn khoảng 1 tốt, −1.0 là kém 1 tốt. Nhãn theo số điểm mất so với nước máy chọn: <b>Tốt</b> (mất tối đa 0.5), <b>Chưa chính xác</b> (đến 1.5), <b>Sai</b> (đến 3), <b>Sai nặng</b> (hơn 3).</p>
 <div class="two">
 <div class="sticky"><svg class="board" id="rb" viewBox="0 0 380 434" role="img" aria-label="Bàn xem lại ván"></svg>
 <div class="ctl"><button id="rp">‹ Thế trước</button><button id="rh">Xem nước máy</button><button id="rn" class="main">Thế sau ›</button></div>
@@ -183,7 +238,7 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 <div><div id="rL"></div><div class="rvm" id="rM"></div></div>
 </div></div></section>
 
-<footer class="band" style="padding-block:24px"><div class="wrap note">Các biến dựng bằng máy Pikafish ở độ sâu 24: nước của bạn là nước của hệ khai cuộc nếu máy chấm nó kém nước tốt nhất không quá 0.2 tốt, nếu không thì lấy nước máy chọn; nước của đối thủ là nước máy chọn. Mọi nước đều đã kiểm tra đúng luật. Bàn tập lưu bài đã hoàn thành trên trình duyệt này.</div></footer>
+<footer class="band" style="padding-block:24px"><div class="wrap about"><p><b>Về khóa học.</b> Học từ con cờ đầu tiên đến hai thế khai cuộc của bạn: Quá cung pháo khi cầm Đỏ, Uyên ương pháo khi cầm Đen, và cách cầm Đen chống các khai cuộc khác. Bàn tập: máy đi nước của đối thủ, bạn tự đi nước của mình. Bài 8 xem lại chính các ván của bạn; muốn chấm một ván mới thì mở <a href="phan-tich.html">Phân tích ván</a>.</p><p style="margin:0">Các biến dựng bằng máy Pikafish ở độ sâu 24: nước của bạn là nước của hệ khai cuộc nếu máy chấm nó kém nước tốt nhất không quá 0.2 tốt, nếu không thì lấy nước máy chọn; nước của đối thủ là nước máy chọn. Mọi nước đều đã kiểm tra đúng luật. Bàn tập lưu bài đã hoàn thành trên trình duyệt này.</p></div></footer>
 
 <script>
 {
@@ -234,21 +289,21 @@ const apply=(b,m)=>{const g=grid(b);g[m[2]][m[3]]=g[m[0]][m[1]];g[m[0]][m[1]]='.
 
 function piece(x,y,ch,s){
  const red=isR(ch),ink=red?'#b3261e':'#1e1d1b';
- s.push(`<ellipse cx="${x+1.5}" cy="${y+3.5}" rx="18" ry="17" fill="rgba(20,45,90,.25)"/><circle cx="${x}" cy="${y}" r="18" fill="#e9f1fc" stroke="#6f8db8" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="14.6" fill="#ffffff" stroke="${ink}" stroke-width="1.5"/>`);
+ s.push(`<ellipse cx="${x+1.5}" cy="${y+3.5}" rx="18" ry="17" fill="rgba(15,55,32,.25)"/><circle cx="${x}" cy="${y}" r="18" fill="#eef7f1" stroke="#74a088" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="14.6" fill="#ffffff" stroke="${ink}" stroke-width="1.5"/>`);
  if(LBL==='han')s.push(`<text x="${x}" y="${y+7.5}" text-anchor="middle" style="font:900 21px 'Noto Serif SC','Songti SC','PingFang SC',serif;fill:${ink}">${HAN[ch]}</text>`);
  else{const w=VN[ch.toUpperCase()],long=w.length>=4,fs=long?13.5:15;s.push(`<text x="${x}" y="${y+fs/2.8}" text-anchor="middle"${long?' textLength="28" lengthAdjust="spacingAndGlyphs"':''} style="font:700 ${fs}px 'Be Vietnam Pro',sans-serif;fill:${ink}">${w}</text>`)}
 }
 function draw(svg,pos,o={}){
- const F=!!o.flip,X=c=>M+(F?8-c:c)*Q,Y=r=>T+(F?9-r:r)*Q,LN='#3a5f93',s=[];
+ const F=!!o.flip,X=c=>M+(F?8-c:c)*Q,Y=r=>T+(F?9-r:r)*Q,LN='#3f6e55',s=[];
  const ln=(a,b,c,d,w)=>s.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${LN}" stroke-width="${w||1}"/>`);
  s.push(`<defs><marker id="${svg.id}a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d7a55"/></marker><marker id="${svg.id}w" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c0392b"/></marker></defs>`);
- s.push(`<rect x="${M-22}" y="${T-22}" width="${8*Q+44}" height="${9*Q+44}" rx="10" fill="#dce9fa"/><rect x="${M-5}" y="${T-5}" width="${8*Q+10}" height="${9*Q+10}" fill="none" stroke="${LN}" stroke-width="2"/>`);
+ s.push(`<rect x="${M-22}" y="${T-22}" width="${8*Q+44}" height="${9*Q+44}" rx="10" fill="#e2f1e6"/><rect x="${M-5}" y="${T-5}" width="${8*Q+10}" height="${9*Q+10}" fill="none" stroke="${LN}" stroke-width="2"/>`);
  for(let r=0;r<10;r++)ln(M,T+r*Q,M+8*Q,T+r*Q);
  for(let c=0;c<9;c++){if(c==0||c==8)ln(M+c*Q,T,M+c*Q,T+9*Q);else{ln(M+c*Q,T,M+c*Q,T+4*Q);ln(M+c*Q,T+5*Q,M+c*Q,T+9*Q)}}
  for(const r of[0,7]){ln(M+3*Q,T+r*Q,M+5*Q,T+(r+2)*Q);ln(M+5*Q,T+r*Q,M+3*Q,T+(r+2)*Q)}
  const mk=(r,c)=>{const x=M+c*Q,y=T+r*Q,d=4,l=8;for(const sx of[-1,1]){if((c==0&&sx<0)||(c==8&&sx>0))continue;for(const sy of[-1,1])s.push(`<path d="M${x+sx*(d+l)} ${y+sy*d}H${x+sx*d}V${y+sy*(d+l)}" fill="none" stroke="${LN}" stroke-width="1"/>`)}};
  for(const r of[2,7])for(const c of[1,7])mk(r,c);for(const r of[3,6])for(const c of[0,2,4,6,8])mk(r,c);
- s.push(`<text x="${M+2*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:900 22px 'Noto Serif SC',serif;fill:#2c5590">楚 河</text><text x="${M+6*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:900 22px 'Noto Serif SC',serif;fill:#2c5590">漢 界</text>`);
+ s.push(`<text x="${M+2*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:900 22px 'Noto Serif SC',serif;fill:#2f6a4b">楚 河</text><text x="${M+6*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:900 22px 'Noto Serif SC',serif;fill:#2f6a4b">漢 界</text>`);
  for(let c=0;c<9;c++)s.push(`<text x="${M+c*Q}" y="${T-26}" text-anchor="middle" style="font:700 13px 'Be Vietnam Pro',sans-serif;fill:${F?'var(--red)':'currentColor'}">${c+1}</text><text x="${M+c*Q}" y="${T+9*Q+38}" text-anchor="middle" style="font:700 14px 'Be Vietnam Pro',sans-serif;fill:${F?'currentColor':'var(--red)'}">${9-c}</text>`);
  if(o.last){const[a,b]=o.last;s.push(`<circle cx="${X(b)}" cy="${Y(a)}" r="7" fill="none" stroke="#1d7a55" stroke-width="2.5"/>`)}
  pos.forEach((row,r)=>row.forEach((ch,c)=>{if(ch!=='.')piece(X(c),Y(r),ch,s)}));
@@ -324,7 +379,7 @@ function auto(){if(TS.i>=TS.x.mv.length)return finish();if(myTurn()){tdraw();ret
  TS.busy=true;setTimeout(()=>{const m=TS.x.mv[TS.i];TS.pos=apply(TS.pos,m);TS.i++;TS.busy=false;
   const nt=TS.x.notes[TS.i],ok=TS.ok;TS.ok='';say(`${ok?ok+' ':''}Đối thủ đáp ${m[4]}.${nt?' '+nt:''}${TS.i<TS.x.mv.length?' Đến lượt bạn.':''}`,ok?'ok':'');
   if(TS.i>=TS.x.mv.length)finish();else tdraw()},650)}
-function finish(){tdraw();done[TS.x.id]=1;try{localStorage.setItem('kct-done',JSON.stringify(done))}catch(e){}fillSel();
+function finish(){tdraw();done[TS.x.id]=1;try{localStorage.setItem('kct-done',JSON.stringify(done))}catch(e){}fillSel();renderHero();
  say(`Xong bài! Đi đúng ngay lần đầu ${TS.first}/${TS.mine} nước. ${TS.x.n}`,'ok')}
 function tstart(id){const x=DATA.find(y=>y.id===id)||DATA[0];Object.assign(TS,{x,pos:grid(START),i:0,sel:null,dots:[],hint:0,wrong:false,first:0,mine:Math.ceil((x.mv.length-(x.side==='r'?0:1))/2),bad:null,busy:false});
  $('tsel').value=x.id;say(x.side==='r'?'Bạn cầm Đỏ, đi trước. Bấm vào quân muốn đi.':'Bạn cầm Đen. Đợi Đỏ đi trước…');tdraw();auto()}
@@ -451,7 +506,65 @@ $('rp').onclick=()=>RV.i>0?rvGo(RV.g,RV.i-1):GK.indexOf(RV.g)>0&&rvGo(GK[GK.inde
 $('rn').onclick=()=>RV.i<GAMES[RV.g].pos.length-1?rvGo(RV.g,RV.i+1):rvGo(GK[(GK.indexOf(RV.g)+1)%GK.length],0);
 $('rh').onclick=()=>{RV.show=true;RV.sel=null;RV.dots=[];RV.bad=null;rvDraw()};
 redraws.push(rvDraw);rvGo(GK[0],0);
+
+/* ---------- one lesson per page ---------- */
+const LES=[['bai-1','Nhập môn','Quân cờ và cách đi','hoc'],['bai-2','Nhập môn','Thói quen trước mỗi nước','hoc'],['bai-3','Khai cuộc','Quá cung pháo','hoc'],['bai-4','Khai cuộc','Uyên ương pháo','hoc'],['bai-5','Khai cuộc','Khi Đỏ không đi pháo đầu','hoc'],['bai-6','Luyện tập','Bàn tập','luyen'],['bai-7','Luyện tập','Tàn cuộc','luyen'],['bai-8','Luyện tập','Ván của bạn','luyen']];
+const OPS={'bai-3':'qc','bai-4':'uu','bai-5':'kh'};
+let CUR='',WANT_OP='';
+for(const[id]of LES){const w=$('L-'+id).querySelector('.wrap'),k=LES.findIndex(x=>x[0]===id),pv=LES[k-1],nx=LES[k+1],nv=document.createElement('nav');
+ nv.className='pn';nv.setAttribute('aria-label','Chuyển bài');
+ nv.innerHTML=(pv?`<a href="#${pv[0]}"><small>‹ Bài ${k}</small>${pv[2]}</a>`:'')+(nx?`<a class="nx" href="#${nx[0]}"><small>Bài ${k+2} ›</small>${nx[2]}</a>`:`<a class="nx" href="phan-tich.html"><small>Tiếp ›</small>Phân tích ván cờ</a>`);
+ w.appendChild(nv)}
+function heroStats(id){
+ const op=OPS[id],dn=L=>L.filter(x=>done[x.id]).length;
+ if(op){const L=DATA.filter(x=>x.op===op);return[[L.length,'Biến'],[`${dn(L)}/${L.length}`,'Đã tập xong']]}
+ if(id==='bai-1')return[[7,'Loại quân'],[32,'Quân trên bàn']];
+ if(id==='bai-6')return[[DATA.length,'Bài tập'],[`${dn(DATA)}/${DATA.length}`,'Đã xong']];
+ if(id==='bai-7')return[[EG.length,'Thế tàn cuộc']];
+ if(id==='bai-8'){const all=GK.flatMap(g=>GAMES[g].pos),v=all.map(p=>verdict(p)[0]),ok=v.filter(x=>x==='tot').length;return[[GK.length,'Ván'],[all.length,'Thế'],[ok,'Bạn đi tốt'],[v.filter(x=>x!=='tot'&&x!=='can').length,'Cần sửa']]}
+ return[];
 }
+function renderHero(){
+ const id=CUR,k=LES.findIndex(x=>x[0]===id),[,g,nm]=LES[k],hd=$('L-'+id).querySelector('.head');
+ $('heroH').innerHTML=hd.innerHTML.replace('<p class="kicker">',`<p class="kicker">${g} · `).replace('<h2>','<h1>').replace('</h2>','</h1>');
+ const b=$('heroB'),nx=LES[k+1];
+ if(OPS[id]){b.textContent='Tập trên bàn tập ›';b.href='#bai-6';b.dataset.op=OPS[id]}
+ else if(id==='bai-8'){b.textContent='Phân tích một ván mới ›';b.href='phan-tich.html';delete b.dataset.op}
+ else{b.textContent=`Bài ${k+2}: ${nx[2]} ›`;b.href='#'+nx[0];delete b.dataset.op}
+ $('heroL').hidden=id==='bai-2';
+ $('heroS').innerHTML=heroStats(id).map(([v,l])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('');
+ $('pickG').textContent=g;$('pickN').textContent=nm;
+ const cur=(a,on)=>on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ document.querySelectorAll('#pickM a').forEach(a=>cur(a,a.dataset.k===id));
+ document.querySelectorAll('.tabs a').forEach(a=>cur(a,a.dataset.t===LES[k][3]));
+ document.title=`${nm} · Khóa cờ tướng`;
+}
+function route(first){
+ let id=location.hash.slice(1);
+ if(!LES.some(x=>x[0]===id)){let last='';try{last=localStorage.getItem('kct-last')||''}catch(e){}id=LES.some(x=>x[0]===last)?last:'bai-1';try{history.replaceState(null,'','#'+id)}catch(e){}}
+ const same=id===CUR;CUR=id;
+ for(const[x]of LES)$('L-'+x).hidden=x!==id;
+ renderHero();
+ const k=LES.find(x=>x[0]===id);try{localStorage.setItem('kct-last',id);localStorage.setItem('kct-last-'+k[3],id)}catch(e){}
+ const t=document.querySelector(`.tabs a[data-t=${k[3]}]`);if(t)t.href='#'+id;
+ if(id==='bai-6'&&WANT_OP){const op=WANT_OP;WANT_OP='';const x=DATA.find(y=>y.op===op&&!done[y.id])||DATA.find(y=>y.op===op);if(x)tstart(x.id)}
+ if(!same)window.scrollTo(0,0);
+}
+$('heroB').addEventListener('click',e=>{const op=e.currentTarget.dataset.op;if(op)WANT_OP=op});
+addEventListener('hashchange',()=>route(false));
+route(true);
+}
+</script>
+<script>
+/* ---------- site menu (same on both pages) ---------- */
+(()=>{const b=document.getElementById('pickB'),m=document.getElementById('pickM');
+ const set=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o)};
+ b.addEventListener('click',e=>{e.stopPropagation();set(m.hidden);if(!m.hidden)(m.querySelector('[aria-current=page]')||m.querySelector('a')).focus()});
+ m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
+ document.addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.pick'))set(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
+ try{for(const[k,t]of[['hoc','kct-last-hoc'],['luyen','kct-last-luyen']]){const v=localStorage.getItem(t),a=document.querySelector(`.tabs a[data-t=${k}]`);if(v&&a)a.href=a.getAttribute('href').replace(/#.*$/,'#'+v)}}catch(e){}
+})();
 </script>
 </body>
 </html>
