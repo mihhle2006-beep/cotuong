@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khóa cờ tướng</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@900&text=%E4%BF%A5%E5%82%8C%E7%9B%B8%E4%BB%95%E5%B8%A5%E7%82%AE%E5%85%B5%E8%BB%8A%E9%A6%AC%E8%B1%A1%E5%A3%AB%E5%B0%87%E7%A0%B2%E5%8D%92%E6%A5%9A%E6%B2%B3%E6%BC%A2%E7%95%8C&display=swap">
+<style>
+/* VOICE everyday learning, warm and patient, like a teacher beside a wooden board
+   IDEA a lesson book that comes with a real board: each lesson is a page, the board is always the hero
+   PICTURE large wooden board with turned-wood pieces (cream faces, carved red or black characters)
+   COLOUR white paper, wood #e7bf7a, lacquer red #b3261e, ink black; green for good moves, amber for hints
+   TYPE Be Vietnam Pro for text, Noto Serif SC heavy for the carved characters
+   LAYOUT board left and lesson panel right on wide screens; on phone title, board, controls, text */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110d);--ink:light-dark(#1d1914,#f3ede3);--mut:light-dark(#5e554a,#b9ae9e);--line:light-dark(#e8dfd0,#3a3128);--soft:light-dark(#f8f1e4,#221b14);--red:light-dark(#b3261e,#ff8b7b);--acc:light-dark(#8a4b0f,#f0b46a);--ok:light-dark(#11663f,#8fe0b4);--okbg:light-dark(#dff3e8,#123524);--bad:light-dark(#a3221a,#ff9d90);--badbg:light-dark(#fde4e1,#3d1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,5.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.1;margin:0 0 8px;font-weight:700}
+h3{font-size:18px;margin:16px 0 6px;font-weight:600}
+p{margin:0 0 12px}
+.lead{color:var(--mut);max-width:64ch}
+.top{background:var(--soft);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
+.nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--bg);padding:8px 14px;border-radius:999px;font-size:15px;display:inline-block}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-left:auto}
+.seg button{font:inherit;font-size:14px;border:0;background:var(--bg);color:var(--ink);padding:8px 14px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:16px}
+.board{width:100%;max-width:460px;display:block;touch-action:manipulation;user-select:none}
+.sticky{position:sticky;top:10px}
+.alt{background:var(--soft);border-block:1px solid var(--line)}
+.kicker{color:var(--red);font-weight:600;font-size:15px;margin:0 0 4px}
+.list{display:grid;gap:8px}
+.item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:44px}
+.item b{display:block;font-weight:600}
+.item small{display:block;color:var(--mut);font-size:14px;line-height:1.45}
+.item[aria-pressed=true]{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red);background:var(--soft)}
+.item svg{flex:none}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grp{font-size:14px;color:var(--mut);font-weight:600;margin:14px 0 6px}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.tot,.thang{background:var(--okbg);color:var(--ok)}.hoa{background:light-dark(#e6eef8,#14243a);color:light-dark(#1f4f86,#9cc3f0)}.manh{background:light-dark(#fdf0d9,#3a2a0e);color:var(--acc)}.loi{background:var(--badbg);color:var(--bad)}.can{background:var(--soft);color:var(--mut);border:1px solid var(--line)}.xau{background:var(--badbg);color:var(--bad)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ctl button{font:inherit;font-size:15px;min-height:44px;min-width:64px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.ctl button.main{background:var(--red);border-color:var(--red);color:#fff}
+.say{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:15.5px;min-height:3.4em}
+.say.ok{background:var(--okbg);border-color:transparent;color:var(--ok)}.say.no{background:var(--badbg);border-color:transparent;color:var(--bad)}
+.moves{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:3px 6px;margin:12px 0;font-size:15px}
+.moves .n{color:var(--mut);padding:6px 2px;text-align:right}
+.mv{font:inherit;text-align:left;border:1px solid transparent;background:none;color:inherit;border-radius:8px;padding:6px 8px;cursor:pointer}
+.mv.on{background:var(--soft);border-color:var(--red)}.mv.me{font-weight:600}.mv.fork{outline:2px dashed var(--acc);outline-offset:-2px}
+.qs{counter-reset:q;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:12px}
+.qs li{counter-increment:q;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.qs li::before{content:counter(q);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font-weight:700;font-size:20px}
+select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+.note{font-size:14px;color:var(--mut)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.pulse{animation:pulse 1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+@media(max-width:780px){.two{grid-template-columns:minmax(0,1fr)}.board{margin:0 auto}.sticky{position:static}.seg{margin-left:0}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Khóa cờ tướng: Quá cung pháo và Uyên ương pháo</h1>
+<p class="lead">Học từ con cờ đầu tiên đến hai thế khai cuộc của bạn: Quá cung pháo khi cầm Đỏ, Uyên ương pháo khi cầm Đen. Bài cuối là bàn tập: máy đi nước của đối thủ, bạn tự đi nước của mình.</p>
+<div class="bar"><nav class="nav bar" style="margin:0"><a href="#bai-1">1. Quân cờ</a><a href="#bai-2">2. Thói quen</a><a href="#bai-3">3. Quá cung pháo</a><a href="#bai-4">4. Uyên ương pháo</a><a href="#bai-5">5. Bàn tập</a><a href="#bai-6">6. Tàn cuộc</a></nav>
+<div class="seg" role="group" aria-label="Chữ trên quân cờ"><button id="lh" aria-pressed="true">Chữ Hán</button><button id="lv" aria-pressed="false">Chữ Việt</button></div></div>
+</div></header>
+
+<section class="band" id="bai-1"><div class="wrap">
+<p class="kicker">Bài 1</p><h2>Quân cờ và cách đi</h2>
+<p class="lead">Bấm từng quân để xem nó đi được những ô nào. Chấm xanh là ô đi được, vòng xanh là quân ăn được.</p>
+<div class="two">
+<div class="sticky"><svg class="board" id="b1" viewBox="0 0 380 434" role="img" aria-label="Bàn cờ minh họa cách đi"></svg></div>
+<div><div class="list" id="pcs"></div></div>
+</div></div></section>
+
+<section class="band alt" id="bai-2"><div class="wrap">
+<p class="kicker">Bài 2</p><h2>Thói quen trước mỗi nước</h2>
+<p class="lead">Thuộc khai cuộc mà để quân không ai giữ thì vẫn mất quân. Trước khi đi, tự hỏi đủ 3 câu:</p>
+<ol class="qs">
+<li><div><b>Đối thủ vừa đi nước đó để làm gì?</b><br><span class="note">Nó dọa ăn quân nào, dọa chiếu tướng không, hay mở đường cho xe, pháo?</span></div></li>
+<li><div><b>Quân nào của mình đang không có quân giữ?</b><br><span class="note">Với Quá cung pháo, câu cần hỏi đầu tiên: tốt giữa đã có mã giữ chưa?</span></div></li>
+<li><div><b>Nước mình sắp đi có mở đường cho đối thủ không?</b><br><span class="note">Quân rời chỗ có thể làm lộ một cột cho xe đối thủ, hoặc biến quân mình thành ngòi cho pháo đối thủ.</span></div></li>
+</ol>
+</div></section>
+
+<section class="band" id="bai-3"><div class="wrap">
+<p class="kicker">Bài 3 · bạn cầm Đỏ</p><h2>Quá cung pháo</h2>
+<p class="lead">Mục tiêu: giữ mình chắc trước rồi mới đánh. Pháo đi ngang qua cung tướng sang cột 6, mã và xe ra nhanh, quân nào cũng có quân giữ. Nhớ thứ tự: luôn lên Mã 2 tiến 3 trước, vì pháo ở cột 6 chặn chân mã trái.</p><p class="note" style="margin-top:4px">Nhãn: <b>Bạn dễ chơi</b>, <b>Cân bằng</b>; <b>Đối thủ đánh mạnh nhất</b> là nước của đối thủ, bạn không cấm được mà học cách chống; <b>Lỗi cần tránh</b> là nước của chính bạn, đừng tự đi.</p>
+<div class="two">
+<div class="sticky"><svg class="board" id="qcb" viewBox="0 0 380 434" role="img" aria-label="Bàn cờ Quá cung pháo"></svg>
+<div class="ctl"><button id="qcf">Đầu</button><button id="qcp">‹ Lùi</button><button id="qcn" class="main">Tới ›</button><button id="qcl">Cuối</button></div>
+<p class="say" id="qcs" aria-live="polite"></p></div>
+<div><div id="qcL"></div><p id="qcN" style="margin-top:14px"></p><div class="moves" id="qcM"></div></div>
+</div></div></section>
+
+<section class="band alt" id="bai-4"><div class="wrap">
+<p class="kicker">Bài 4 · bạn cầm Đen</p><h2>Uyên ương pháo</h2>
+<p class="lead">Mục tiêu: gặp pháo đầu ra xe thẳng, Đen gom hai pháo về một cánh để đánh con xe đó rồi phản công. Bộ khung bản tốt 3: Mã 2 tiến 3, Tốt 3 tiến 1, Xe 9 tiến 2, Pháo 2 thoái 1, Pháo 2 bình 8. Bàn cờ đã xoay để quân Đen của bạn ở dưới.</p><p class="note" style="margin-top:4px">Nhãn: <b>Bạn dễ chơi</b>, <b>Cân bằng</b>; <b>Đối thủ đánh mạnh nhất</b> là nước của đối thủ, bạn không cấm được mà học cách chống; <b>Lỗi cần tránh</b> là nước của chính bạn, đừng tự đi.</p>
+<div class="two">
+<div class="sticky"><svg class="board" id="uub" viewBox="0 0 380 434" role="img" aria-label="Bàn cờ Uyên ương pháo"></svg>
+<div class="ctl"><button id="uuf">Đầu</button><button id="uup">‹ Lùi</button><button id="uun" class="main">Tới ›</button><button id="uul">Cuối</button></div>
+<p class="say" id="uus" aria-live="polite"></p></div>
+<div><div id="uuL"></div><p id="uuN" style="margin-top:14px"></p><div class="moves" id="uuM"></div></div>
+</div></div></section>
+
+<section class="band" id="bai-5"><div class="wrap">
+<p class="kicker">Bài 5</p><h2>Bàn tập: tự đi nước của mình</h2>
+<p class="lead">Chọn một bài. Máy đi nước của đối thủ, bạn bấm vào quân của mình rồi bấm ô muốn đi. Đi sai thì thử lại, hoặc bấm "Gợi ý".</p>
+<div class="two">
+<div class="sticky"><svg class="board" id="tb" viewBox="0 0 380 434" role="img" aria-label="Bàn tập"></svg>
+<div class="ctl"><button id="th">Gợi ý</button><button id="tr">Làm lại</button><button id="tn" class="main">Bài tiếp ›</button></div></div>
+<div><label for="tsel" class="grp" style="display:block;margin-top:0">Chọn bài tập</label><select id="tsel"></select>
+<p class="say" id="ts" aria-live="polite"></p>
+<p class="note" id="tp"></p>
+<div class="moves" id="tm"></div></div>
+</div></div></section>
+
+<section class="band alt" id="bai-6"><div class="wrap">
+<p class="kicker">Bài 6</p><h2>Tàn cuộc: đưa về thế nào để thắng hoặc giữ hòa</h2>
+<p class="lead">Mỗi thế có kết quả đã được nghiên cứu sẵn. Chọn một thế, chọn bạn cầm bên mạnh hay bên yếu, rồi tự đánh. Bật "Máy đánh bên kia" để có người đấu cùng.</p>
+<div class="two">
+<div class="sticky"><svg class="board" id="eb" viewBox="0 0 380 434" role="img" aria-label="Bàn tàn cuộc"></svg>
+<div class="ctl"><div class="seg" role="group" aria-label="Bạn cầm" style="margin:0"><button id="esS">Bên mạnh</button><button id="esW">Bên yếu</button></div>
+<button id="eai" aria-pressed="true">Máy đánh bên kia: Bật</button><button id="eun">Đi lại 1 nước</button><button id="ers" class="main">Bày lại</button></div>
+<p class="say" id="es" aria-live="polite"></p></div>
+<div><div id="eL"></div><h3 id="eT"></h3><ul id="eK" style="margin:0;padding-left:20px"></ul>
+<p class="note" style="margin-top:12px">Máy nghĩ khoảng 1 giây mỗi nước ngay trên máy của bạn, tính trước được vài nước và biết ép tướng, giữ sĩ tượng. Đủ để tập, nhưng không mạnh bằng máy phân tích của Xiangqi.com.</p><p class="note">Luật áp dụng giống ván trên Xiangqi.com: cấm chiếu mãi (nước chiếu làm thế cờ lặp lại lần thứ 3 thì không được đi, kể cả máy), và 30 nước liền không bên nào ăn quân thì hòa.</p></div>
+</div></div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap note">Các biến lấy từ sách và bài phân tích khai cuộc. Mọi nước đều đã được kiểm tra đúng luật. Bàn tập lưu bài đã hoàn thành trên trình duyệt này.</div></footer>
+
+<script>
+{
+const DATA=[{"id": "qc_k", "op": "qc", "side": "r", "t": "Bộ khung: gặp Đen đáp pháo đầu", "v": "tot", "n": "Bộ khung chuẩn của Quá cung pháo. Thuộc thứ tự 8 nước này trước.", "mv": [[7, 7, 7, 3, "Pháo 2 bình 6"], [2, 7, 2, 4, "Pháo 8 bình 5"], [9, 7, 7, 6, "Mã 2 tiến 3"], [0, 7, 2, 6, "Mã 8 tiến 7"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 8, 1, 8, "Xe 9 tiến 1"], [9, 1, 7, 2, "Mã 8 tiến 7"], [1, 8, 1, 3, "Xe 9 bình 4"], [9, 7, 5, 7, "Xe 2 tiến 4"], [0, 1, 2, 2, "Mã 2 tiến 3"], [9, 3, 8, 4, "Sĩ 6 tiến 5"], [0, 0, 1, 0, "Xe 1 tiến 1"], [6, 2, 5, 2, "Tốt 7 tiến 1"], [1, 3, 6, 3, "Xe 4 tiến 5"], [7, 3, 7, 5, "Pháo 6 bình 4"], [1, 0, 1, 5, "Xe 1 bình 6"]], "notes": {"1": "Đỏ đưa pháo đi ngang qua cung tướng sang cột 6.", "2": "Đen đáp bằng pháo đầu, nhắm vào tốt giữa của Đỏ.", "3": "Đúng thứ tự: lên Mã 2 tiến 3 ngay để giữ tốt giữa.", "4": "Đen ra mã.", "5": "Đỏ ra xe phải sang cột 2.", "6": "Đen nâng xe lên 1 ô để ra xe ngang.", "7": "Lúc này tốt giữa đã có mã giữ, Đỏ mới ra mã trái.", "8": "Xe đen sang cột 4, cùng cột với pháo đỏ để gây sức ép.", "9": "Xe đỏ lên hàng tuần hà, vừa giữ nhà vừa nhắm sang đất đen.", "10": "Đen ra nốt con mã.", "11": "Đỏ lên sĩ ở phía có pháo, nhà vững chắc.", "12": "Đen nâng xe thứ hai.", "13": "Tiến tốt 7 để mã trái có đường nhảy.", "14": "Xe đen xuống sâu, áp sát pháo đỏ (pháo có sĩ giữ).", "15": "Pháo đổi chỗ sang cột 4, nét riêng của Quá cung pháo.", "16": "Đỏ đã ra đủ quân, thế cờ cân bằng và chắc chắn."}, "f": 3, "g": "Bài học"}, {"id": "qc_x", "op": "qc", "side": "r", "t": "Bẫy cần tránh: lên sai mã", "v": "loi", "n": "Ví dụ ván xấu: chỉ sai một nước ở nước 2 là mất tốt giữa.", "mv": [[7, 7, 7, 3, "Pháo 2 bình 6"], [2, 7, 2, 4, "Pháo 8 bình 5"], [9, 1, 7, 2, "Mã 8 tiến 7"], [2, 4, 6, 4, "Pháo 5 tiến 4"], [9, 7, 7, 6, "Mã 2 tiến 3"], [6, 4, 5, 4, "Pháo 5 thoái 1"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 7, 2, 6, "Mã 8 tiến 7"]], "notes": {"1": "Đỏ đưa pháo đi ngang qua cung tướng sang cột 6.", "2": "Đen đáp bằng pháo đầu, nhắm vào tốt giữa của Đỏ.", "3": "Sai thứ tự! Con mã này bị chính pháo 6 chặn chân nên không giữ được tốt giữa.", "4": "Pháo đen ăn tốt giữa luôn.", "5": "Đỏ lên mã đuổi pháo, nhưng đã muộn.", "6": "Pháo đen lùi 1 ô và vẫn đứng ở cột giữa: sĩ, tượng đỏ không lên giữa được nữa, lên là thành ngòi cho pháo đen chiếu tướng.", "7": "Đỏ ra xe.", "8": "Đen hơn 1 tốt, cột giữa của Đỏ bị trói. Bài học: gặp pháo đầu thì lên Mã 2 tiến 3 trước."}, "f": 3, "g": "Bài học"}, {"id": "qc_A", "op": "qc", "side": "r", "t": "Nếu Đen lên mã, tốt 7 rồi Pháo 8 bình 9 (đòi đổi xe)", "v": "tot", "n": "Đỏ né đổi, đưa xe ép mã. Đen ăn được tốt 3 nhưng Đỏ lên tượng giữ chắc, sau đó ra xe trái tiếp ứng và giữ được thế tiên.", "mv": [[7, 7, 7, 3, "Pháo 2 bình 6"], [0, 7, 2, 6, "Mã 8 tiến 7"], [9, 7, 7, 6, "Mã 2 tiến 3"], [3, 6, 4, 6, "Tốt 7 tiến 1"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 8, 0, 7, "Xe 9 bình 8"], [9, 7, 3, 7, "Xe 2 tiến 6"], [0, 1, 2, 2, "Mã 2 tiến 3"], [6, 2, 5, 2, "Tốt 7 tiến 1"], [2, 7, 2, 8, "Pháo 8 bình 9"], [3, 7, 3, 6, "Xe 2 bình 3"], [2, 8, 1, 8, "Pháo 9 thoái 1"], [9, 1, 7, 2, "Mã 8 tiến 7"], [1, 8, 1, 6, "Pháo 9 bình 7"], [3, 6, 3, 5, "Xe 3 bình 4"], [2, 6, 4, 7, "Mã 7 tiến 8"], [3, 5, 1, 5, "Xe 4 tiến 2"], [1, 6, 6, 6, "Pháo 7 tiến 5"], [9, 6, 7, 4, "Tượng 3 tiến 5"]], "notes": {"1": "Pháo đi ngang qua cung tướng sang cột 6."}, "f": 10, "g": "Đối thủ đi gì, mình đáp gì"}, {"id": "qc_B", "op": "qc", "side": "r", "t": "Nếu Đen đi như trên nhưng chọn Pháo 2 bình 1", "v": "can", "n": "Đen ra xe sâu sang cánh Đỏ; Đỏ đưa pháo ra biên rồi lùi mã ăn lại xe. Thế cờ êm, cân bằng.", "mv": [[7, 7, 7, 3, "Pháo 2 bình 6"], [0, 7, 2, 6, "Mã 8 tiến 7"], [9, 7, 7, 6, "Mã 2 tiến 3"], [3, 6, 4, 6, "Tốt 7 tiến 1"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 8, 0, 7, "Xe 9 bình 8"], [9, 7, 3, 7, "Xe 2 tiến 6"], [0, 1, 2, 2, "Mã 2 tiến 3"], [6, 2, 5, 2, "Tốt 7 tiến 1"], [2, 1, 2, 0, "Pháo 2 bình 1"], [9, 1, 7, 2, "Mã 8 tiến 7"], [0, 0, 0, 1, "Xe 1 bình 2"], [9, 0, 9, 1, "Xe 9 bình 8"], [0, 1, 6, 1, "Xe 2 tiến 6"], [7, 1, 7, 0, "Pháo 8 bình 9"], [6, 1, 9, 1, "Xe 2 tiến 3"], [7, 2, 9, 1, "Mã 7 thoái 8"]], "notes": {"1": "Pháo đi ngang qua cung tướng sang cột 6."}, "f": 10, "g": "Đối thủ đi gì, mình đáp gì"}, {"id": "qc_C", "op": "qc", "side": "r", "t": "Nếu Đen đáp bằng pháo đầu (Pháo 8 bình 5)", "v": "can", "n": "Giống bộ khung: Đen lấy công làm thủ. Đỏ lên sĩ giữ nhà, pháo đổi chỗ sang cột 4. Hai bên cầm cự.", "mv": [[7, 7, 7, 3, "Pháo 2 bình 6"], [2, 7, 2, 4, "Pháo 8 bình 5"], [9, 7, 7, 6, "Mã 2 tiến 3"], [0, 7, 2, 6, "Mã 8 tiến 7"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 8, 1, 8, "Xe 9 tiến 1"], [9, 1, 7, 2, "Mã 8 tiến 7"], [1, 8, 1, 3, "Xe 9 bình 4"], [9, 7, 5, 7, "Xe 2 tiến 4"], [0, 1, 2, 2, "Mã 2 tiến 3"], [9, 3, 8, 4, "Sĩ 6 tiến 5"], [0, 0, 1, 0, "Xe 1 tiến 1"], [6, 2, 5, 2, "Tốt 7 tiến 1"], [1, 3, 6, 3, "Xe 4 tiến 5"], [7, 3, 7, 5, "Pháo 6 bình 4"], [1, 0, 1, 5, "Xe 1 bình 6"]], "notes": {"1": "Pháo đi ngang qua cung tướng sang cột 6."}, "f": 2, "g": "Đối thủ đi gì, mình đáp gì"}, {"id": "qc_D", "op": "qc", "side": "r", "t": "Nếu Đen đi Pháo 8 tiến 4 (phong xe)", "v": "can", "n": "Đỏ bắt buộc tiến tốt 3; Đen bình pháo ép mã thì Đỏ lên tượng giữ chắc. Nhánh ngắn.", "mv": [[7, 7, 7, 3, "Pháo 2 bình 6"], [0, 7, 2, 6, "Mã 8 tiến 7"], [9, 7, 7, 6, "Mã 2 tiến 3"], [0, 8, 0, 7, "Xe 9 bình 8"], [9, 8, 9, 7, "Xe 1 bình 2"], [2, 7, 6, 7, "Pháo 8 tiến 4"], [6, 6, 5, 6, "Tốt 3 tiến 1"], [6, 7, 6, 6, "Pháo 8 bình 7"], [9, 6, 7, 4, "Tượng 3 tiến 5"]], "notes": {"1": "Pháo đi ngang qua cung tướng sang cột 6."}, "f": 6, "g": "Đối thủ đi gì, mình đáp gì"}, {"id": "qc_E", "op": "qc", "side": "r", "t": "Nếu Đen đi Xe 9 tiến 1 và Tượng 3 tiến 5", "v": "can", "n": "Đen ra xe ngang sang cột 4. Đỏ lên sĩ, ra mã, tiến tốt 7, sau đó về biến chính. Nhánh ngắn.", "mv": [[7, 7, 7, 3, "Pháo 2 bình 6"], [0, 8, 1, 8, "Xe 9 tiến 1"], [9, 7, 7, 6, "Mã 2 tiến 3"], [0, 2, 2, 4, "Tượng 3 tiến 5"], [9, 8, 9, 7, "Xe 1 bình 2"], [1, 8, 1, 3, "Xe 9 bình 4"], [9, 3, 8, 4, "Sĩ 6 tiến 5"], [0, 7, 2, 8, "Mã 8 tiến 9"], [9, 1, 7, 2, "Mã 8 tiến 7"], [3, 8, 4, 8, "Tốt 9 tiến 1"], [6, 2, 5, 2, "Tốt 7 tiến 1"]], "notes": {"1": "Pháo đi ngang qua cung tướng sang cột 6."}, "f": 2, "g": "Đối thủ đi gì, mình đáp gì"}, {"id": "uu_k", "op": "uu", "side": "b", "t": "Bộ khung: đôi pháo uyên ương", "v": "tot", "n": "Bộ khung chuẩn bản tốt 3. Thuộc 5 nước của Đen trước.", "mv": [[7, 7, 7, 4, "Pháo 2 bình 5"], [0, 1, 2, 2, "Mã 2 tiến 3"], [9, 7, 7, 6, "Mã 2 tiến 3"], [3, 2, 4, 2, "Tốt 3 tiến 1"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 8, 2, 8, "Xe 9 tiến 2"], [9, 1, 7, 2, "Mã 8 tiến 7"], [2, 1, 1, 1, "Pháo 2 thoái 1"], [7, 1, 5, 1, "Pháo 8 tiến 2"], [1, 1, 1, 7, "Pháo 2 bình 8"]], "notes": {"1": "Đỏ đánh pháo đầu, nhắm tốt giữa.", "2": "Lên mã giữ tốt giữa: nước mở đầu của Uyên ương pháo.", "3": "Đỏ lên mã phải.", "4": "Bản tốt 3 (Hồ Vinh Hoa): chặn trước đòn pháo tuần hà rồi Pháo 8 bình 7 đánh mã.", "5": "Đỏ ra xe thẳng sang cột 2: chính con xe này là mục tiêu của đôi pháo.", "6": "Nâng xe lên 2 ô để giữ pháo 8.", "7": "Đỏ ra mã trái.", "8": "Lùi pháo 1 ô, chuẩn bị bình sang cột 8.", "9": "Đỏ đẩy pháo lên hàng tuần hà.", "10": "Pháo bình sang cột 8, đứng sau pháo kia như đôi uyên ương: pháo sau bắn qua ngòi là pháo trước, dọa ăn xe đỏ. Đỏ phải chạy xe."}, "f": 1, "g": "Bài học"}, {"id": "u3_C", "op": "uu", "side": "b", "t": "Nếu Đỏ đi Pháo 8 tiến 2 (đẩy pháo lên tuần hà)", "v": "can", "n": "Ở bản tốt 3, Đỏ không đánh mã được nên phải đưa pháo sang cột 4. Nước then chốt của Đen là Tốt 7 tiến 1 ở nước 5; đừng vội ra xe 1. Kết quả cân bằng.", "mv": [[7, 7, 7, 4, "Pháo 2 bình 5"], [0, 1, 2, 2, "Mã 2 tiến 3"], [9, 7, 7, 6, "Mã 2 tiến 3"], [3, 2, 4, 2, "Tốt 3 tiến 1"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 8, 2, 8, "Xe 9 tiến 2"], [7, 1, 5, 1, "Pháo 8 tiến 2"], [3, 8, 4, 8, "Tốt 9 tiến 1"], [5, 1, 5, 5, "Pháo 8 bình 4"], [3, 6, 4, 6, "Tốt 7 tiến 1"], [9, 1, 7, 2, "Mã 8 tiến 7"], [0, 7, 2, 6, "Mã 8 tiến 7"], [9, 0, 9, 1, "Xe 9 bình 8"], [2, 2, 4, 3, "Mã 3 tiến 4"], [9, 7, 5, 7, "Xe 2 tiến 4"], [2, 1, 2, 0, "Pháo 2 bình 1"], [6, 6, 5, 6, "Tốt 3 tiến 1"], [4, 6, 5, 6, "Tốt 7 tiến 1"], [5, 7, 5, 6, "Xe 2 bình 3"], [0, 6, 2, 4, "Tượng 7 tiến 5"], [5, 5, 7, 5, "Pháo 4 thoái 2"], [2, 0, 2, 3, "Pháo 1 bình 4"], [9, 1, 3, 1, "Xe 8 tiến 6"], [0, 5, 1, 4, "Sĩ 6 tiến 5"], [3, 1, 3, 3, "Xe 8 bình 6"], [4, 3, 6, 2, "Mã 4 tiến 3"], [7, 6, 5, 5, "Mã 3 tiến 4"], [2, 7, 0, 7, "Pháo 8 thoái 2"]], "notes": {"4": "Bản tốt 3: chặn trước đòn pháo tuần hà rồi Pháo 8 bình 7 đánh mã.", "6": "Xe lên 2 ô giữ pháo 8."}, "f": 7, "g": "Đối thủ đi gì, mình đáp gì"}, {"id": "u3_C2", "op": "uu", "side": "b", "t": "Nếu Đỏ đẩy pháo lên rồi thúc tốt giữa", "v": "tot", "n": "Thúc tốt giữa không hợp: Đen chỉ cần Pháo 2 thoái 1 là chiếm thế tiên. Nhánh ngắn.", "mv": [[7, 7, 7, 4, "Pháo 2 bình 5"], [0, 1, 2, 2, "Mã 2 tiến 3"], [9, 7, 7, 6, "Mã 2 tiến 3"], [3, 2, 4, 2, "Tốt 3 tiến 1"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 8, 2, 8, "Xe 9 tiến 2"], [7, 1, 5, 1, "Pháo 8 tiến 2"], [3, 8, 4, 8, "Tốt 9 tiến 1"], [6, 4, 5, 4, "Tốt 5 tiến 1"], [2, 1, 1, 1, "Pháo 2 thoái 1"]], "notes": {"4": "Bản tốt 3: chặn trước đòn pháo tuần hà rồi Pháo 8 bình 7 đánh mã.", "6": "Xe lên 2 ô giữ pháo 8."}, "f": 9, "g": "Đối thủ đi gì, mình đáp gì"}, {"id": "u3_A", "op": "uu", "side": "b", "t": "Nếu Đỏ đi Mã 8 tiến 9 (mã biên)", "v": "tot", "n": "Đen bày được trọn thế uyên ương, đội hình gọn gàng. Đen hài lòng.", "mv": [[7, 7, 7, 4, "Pháo 2 bình 5"], [0, 1, 2, 2, "Mã 2 tiến 3"], [9, 7, 7, 6, "Mã 2 tiến 3"], [3, 2, 4, 2, "Tốt 3 tiến 1"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 8, 2, 8, "Xe 9 tiến 2"], [9, 1, 7, 0, "Mã 8 tiến 9"], [2, 1, 1, 1, "Pháo 2 thoái 1"], [9, 7, 5, 7, "Xe 2 tiến 4"], [0, 6, 2, 4, "Tượng 7 tiến 5"], [9, 0, 8, 0, "Xe 9 tiến 1"], [3, 6, 4, 6, "Tốt 7 tiến 1"], [8, 0, 8, 5, "Xe 9 bình 4"], [1, 1, 1, 7, "Pháo 2 bình 8"], [5, 7, 5, 3, "Xe 2 bình 6"], [1, 7, 1, 5, "Pháo sau bình 6"], [6, 0, 5, 0, "Tốt 9 tiến 1"], [2, 7, 2, 5, "Pháo 8 bình 6"], [8, 5, 8, 7, "Xe 4 bình 2"], [0, 7, 2, 6, "Mã 8 tiến 7"]], "notes": {"4": "Bản tốt 3: chặn trước đòn pháo tuần hà rồi Pháo 8 bình 7 đánh mã.", "6": "Xe lên 2 ô giữ pháo 8."}, "f": 7, "g": "Đối thủ đi gì, mình đáp gì"}, {"id": "u3_B", "op": "uu", "side": "b", "t": "Nếu Đỏ đi Tốt 3 tiến 1", "v": "tot", "n": "Đen lùi pháo, bình sang đánh xe liên tục, rồi dùng pháo đổi quân. Đen giành thế chủ động.", "mv": [[7, 7, 7, 4, "Pháo 2 bình 5"], [0, 1, 2, 2, "Mã 2 tiến 3"], [9, 7, 7, 6, "Mã 2 tiến 3"], [3, 2, 4, 2, "Tốt 3 tiến 1"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 8, 2, 8, "Xe 9 tiến 2"], [6, 6, 5, 6, "Tốt 3 tiến 1"], [2, 1, 1, 1, "Pháo 2 thoái 1"], [9, 7, 3, 7, "Xe 2 tiến 6"], [0, 6, 2, 4, "Tượng 7 tiến 5"], [7, 6, 5, 5, "Mã 3 tiến 4"], [1, 1, 1, 7, "Pháo 2 bình 8"], [3, 7, 3, 6, "Xe 2 bình 3"], [2, 7, 2, 6, "Pháo trước bình 7"], [3, 6, 3, 7, "Xe 3 bình 2"], [2, 6, 2, 7, "Pháo 7 bình 8"], [3, 7, 3, 5, "Xe 2 bình 4"], [1, 7, 1, 6, "Pháo sau bình 7"], [7, 4, 7, 6, "Pháo 5 bình 3"], [1, 6, 7, 6, "Pháo 7 tiến 6"], [5, 5, 7, 6, "Mã 4 thoái 3"], [0, 0, 0, 1, "Xe 1 bình 2"]], "notes": {"4": "Bản tốt 3: chặn trước đòn pháo tuần hà rồi Pháo 8 bình 7 đánh mã.", "6": "Xe lên 2 ô giữ pháo 8."}, "f": 7, "g": "Đối thủ đi gì, mình đáp gì"}, {"id": "u3_D1", "op": "uu", "side": "b", "t": "Nếu Đỏ đi Pháo 8 bình 6, rồi Xe 9 bình 8", "v": "tot", "n": "Đen ra xe ngang, lùi pháo 8, đổi xe ở cột 8 rồi sắp xếp lại. Thế Đen hài lòng.", "mv": [[7, 7, 7, 4, "Pháo 2 bình 5"], [0, 1, 2, 2, "Mã 2 tiến 3"], [9, 7, 7, 6, "Mã 2 tiến 3"], [3, 2, 4, 2, "Tốt 3 tiến 1"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 8, 2, 8, "Xe 9 tiến 2"], [7, 1, 7, 3, "Pháo 8 bình 6"], [0, 0, 1, 0, "Xe 1 tiến 1"], [9, 1, 7, 2, "Mã 8 tiến 7"], [2, 7, 1, 7, "Pháo 8 thoái 1"], [9, 0, 9, 1, "Xe 9 bình 8"], [2, 8, 2, 7, "Xe 9 bình 8"], [9, 7, 2, 7, "Xe 2 tiến 7"], [2, 1, 2, 7, "Pháo 2 bình 8"], [9, 1, 5, 1, "Xe 8 tiến 4"], [0, 6, 2, 4, "Tượng 7 tiến 5"], [6, 6, 5, 6, "Tốt 3 tiến 1"], [1, 0, 1, 3, "Xe 1 bình 4"], [9, 3, 8, 4, "Sĩ 6 tiến 5"], [1, 7, 1, 6, "Pháo sau bình 7"]], "notes": {"4": "Bản tốt 3: chặn trước đòn pháo tuần hà rồi Pháo 8 bình 7 đánh mã.", "6": "Xe lên 2 ô giữ pháo 8."}, "f": 11, "g": "Đối thủ đi gì, mình đáp gì"}, {"id": "u3_D2", "op": "uu", "side": "b", "t": "Nếu Đỏ đi Pháo 8 bình 6, rồi Xe 2 tiến 4", "v": "can", "n": "Xe đen chạy ngang sang cột 4 rồi xuống sâu, pháo 2 lên kìm xe trái của Đỏ. Hai bên giằng co.", "mv": [[7, 7, 7, 4, "Pháo 2 bình 5"], [0, 1, 2, 2, "Mã 2 tiến 3"], [9, 7, 7, 6, "Mã 2 tiến 3"], [3, 2, 4, 2, "Tốt 3 tiến 1"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 8, 2, 8, "Xe 9 tiến 2"], [7, 1, 7, 3, "Pháo 8 bình 6"], [0, 0, 1, 0, "Xe 1 tiến 1"], [9, 1, 7, 2, "Mã 8 tiến 7"], [2, 7, 1, 7, "Pháo 8 thoái 1"], [9, 7, 5, 7, "Xe 2 tiến 4"], [1, 0, 1, 3, "Xe 1 bình 4"], [9, 3, 8, 4, "Sĩ 6 tiến 5"], [2, 8, 2, 7, "Xe 9 bình 8"], [5, 7, 5, 5, "Xe 2 bình 4"], [1, 3, 6, 3, "Xe 4 tiến 5"], [9, 0, 9, 1, "Xe 9 bình 8"], [2, 1, 4, 1, "Pháo 2 tiến 2"], [5, 5, 1, 5, "Xe 4 tiến 4"], [3, 6, 4, 6, "Tốt 7 tiến 1"]], "notes": {"4": "Bản tốt 3: chặn trước đòn pháo tuần hà rồi Pháo 8 bình 7 đánh mã.", "6": "Xe lên 2 ô giữ pháo 8."}, "f": 11, "g": "Đối thủ đi gì, mình đáp gì"}, {"id": "u3_D3", "op": "uu", "side": "b", "t": "Nếu Đỏ đi Pháo 8 bình 6, rồi Pháo 6 tiến 2", "v": "manh", "n": "Đây là đòn mạnh nhất của Đỏ với bản tốt 3: Đỏ nâng pháo rồi thúc tốt giữa liên tục, nếu Đỏ đi đúng hết thì Đỏ ưu thế rõ. Bạn không cấm Đỏ đi được, nhưng chống thế này: (1) thuộc đúng các nước Đen trong nhánh để giữ thế lâu nhất; (2) chờ Đỏ đi lệch: nước 9 Đỏ đi Pháo 6 tiến 4 thì Đen đáp Pháo 8 tiến 3 phản công (nhánh ngay dưới); nước 13 Đỏ đi Tốt 5 tiến 1 thay vì Tốt 5 bình 6 thì Đen đáp Mã 8 tiến 6 rồi Pháo 2 bình 5, Đỏ mất quân; (3) gặp người chắc chắn biết đòn này thì cầm Đen nên chọn thế khác ngay từ đầu.", "mv": [[7, 7, 7, 4, "Pháo 2 bình 5"], [0, 1, 2, 2, "Mã 2 tiến 3"], [9, 7, 7, 6, "Mã 2 tiến 3"], [3, 2, 4, 2, "Tốt 3 tiến 1"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 8, 2, 8, "Xe 9 tiến 2"], [7, 1, 7, 3, "Pháo 8 bình 6"], [0, 0, 1, 0, "Xe 1 tiến 1"], [9, 1, 7, 2, "Mã 8 tiến 7"], [2, 7, 1, 7, "Pháo 8 thoái 1"], [7, 3, 5, 3, "Pháo 6 tiến 2"], [2, 8, 2, 5, "Xe 9 bình 6"], [9, 0, 8, 0, "Xe 9 tiến 1"], [0, 6, 2, 4, "Tượng 7 tiến 5"], [8, 0, 8, 3, "Xe 9 bình 6"], [2, 5, 4, 5, "Xe 6 tiến 2"], [9, 7, 3, 7, "Xe 2 tiến 6"], [4, 5, 4, 3, "Xe 6 bình 4"], [6, 4, 5, 4, "Tốt 5 tiến 1"], [1, 7, 1, 3, "Pháo 8 bình 4"], [7, 6, 6, 4, "Mã 3 tiến 5"], [1, 3, 5, 3, "Pháo 4 tiến 4"], [5, 4, 4, 4, "Tốt 5 tiến 1"], [4, 3, 1, 3, "Xe 4 thoái 3"], [4, 4, 4, 3, "Tốt 5 bình 6"], [0, 7, 1, 5, "Mã 8 tiến 6"], [8, 3, 5, 3, "Xe 6 tiến 3"]], "notes": {"4": "Bản tốt 3: chặn trước đòn pháo tuần hà rồi Pháo 8 bình 7 đánh mã.", "6": "Xe lên 2 ô giữ pháo 8."}, "f": 11, "g": "Đối thủ đi gì, mình đáp gì"}, {"id": "u3_D3b", "op": "uu", "side": "b", "t": "Nếu Đỏ đi lệch: Pháo 6 tiến 4 ở nước 9", "v": "can", "n": "Đỏ ham đẩy pháo lên sâu thay vì Xe 2 tiến 6. Đen đáp Pháo 8 tiến 3 là có phản công ngay.", "mv": [[7, 7, 7, 4, "Pháo 2 bình 5"], [0, 1, 2, 2, "Mã 2 tiến 3"], [9, 7, 7, 6, "Mã 2 tiến 3"], [3, 2, 4, 2, "Tốt 3 tiến 1"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 8, 2, 8, "Xe 9 tiến 2"], [7, 1, 7, 3, "Pháo 8 bình 6"], [0, 0, 1, 0, "Xe 1 tiến 1"], [9, 1, 7, 2, "Mã 8 tiến 7"], [2, 7, 1, 7, "Pháo 8 thoái 1"], [7, 3, 5, 3, "Pháo 6 tiến 2"], [2, 8, 2, 5, "Xe 9 bình 6"], [9, 0, 8, 0, "Xe 9 tiến 1"], [0, 6, 2, 4, "Tượng 7 tiến 5"], [8, 0, 8, 3, "Xe 9 bình 6"], [2, 5, 4, 5, "Xe 6 tiến 2"], [5, 3, 1, 3, "Pháo 6 tiến 4"], [1, 7, 4, 7, "Pháo 8 tiến 3"]], "notes": {"4": "Bản tốt 3: chặn trước đòn pháo tuần hà rồi Pháo 8 bình 7 đánh mã.", "6": "Xe lên 2 ô giữ pháo 8."}, "f": 17, "g": "Đối thủ đi gì, mình đáp gì"}, {"id": "uy_D", "op": "uu", "side": "b", "t": "Bản cũ (tốt 7): vì sao hay bị ép", "v": "loi", "n": "Ở bản tốt 7, Đỏ đẩy pháo lên, đánh mã rồi thúc tốt giữa; cuối cùng xe và mã Đen bị kìm. Đổi sang Tốt 3 tiến 1 là tránh được.", "mv": [[7, 7, 7, 4, "Pháo 2 bình 5"], [0, 1, 2, 2, "Mã 2 tiến 3"], [9, 7, 7, 6, "Mã 2 tiến 3"], [3, 6, 4, 6, "Tốt 7 tiến 1"], [9, 8, 9, 7, "Xe 1 bình 2"], [0, 8, 2, 8, "Xe 9 tiến 2"], [7, 1, 5, 1, "Pháo 8 tiến 2"], [3, 8, 4, 8, "Tốt 9 tiến 1"], [6, 4, 5, 4, "Tốt 5 tiến 1"], [2, 1, 1, 1, "Pháo 2 thoái 1"], [5, 1, 5, 2, "Pháo 8 bình 7"], [0, 7, 2, 6, "Mã 8 tiến 7"], [5, 4, 4, 4, "Tốt 5 tiến 1"], [1, 1, 1, 7, "Pháo 2 bình 8"], [4, 4, 3, 4, "Tốt 5 tiến 1"], [0, 3, 1, 4, "Sĩ 4 tiến 5"], [3, 4, 3, 3, "Tốt 5 bình 6"], [0, 2, 2, 4, "Tượng 3 tiến 5"], [9, 7, 2, 7, "Xe 2 tiến 7"], [2, 8, 2, 7, "Xe 9 bình 8"], [5, 2, 2, 2, "Pháo 7 tiến 3"], [0, 0, 0, 1, "Xe 1 bình 2"], [9, 1, 7, 2, "Mã 8 tiến 7"], [3, 2, 4, 2, "Tốt 3 tiến 1"], [9, 0, 8, 0, "Xe 9 tiến 1"], [0, 1, 3, 1, "Xe 2 tiến 3"], [8, 0, 8, 3, "Xe 9 bình 6"]], "notes": {}, "f": 4, "g": "Đối thủ đi gì, mình đáp gì"}];
+const START=["rheakaehr",".........",".c.....c.","p.p.p.p.p",".........",".........","P.P.P.P.P",".C.....C.",".........","RHEAKAEHR"];
+const HAN={R:'俥',H:'傌',E:'相',A:'仕',K:'帥',C:'炮',P:'兵',r:'車',h:'馬',e:'象',a:'士',k:'將',c:'砲',p:'卒'};
+const VN={R:'Xe',H:'Mã',E:'Tượng',A:'Sĩ',K:'Tướng',C:'Pháo',P:'Tốt'};
+const TONE={tot:'Bạn dễ chơi',can:'Cân bằng',manh:'Đối thủ đánh mạnh nhất',loi:'Lỗi cần tránh'};
+const Q=40,M=30,T=36,$=id=>document.getElementById(id);
+const isR=p=>p>='A'&&p<='Z',inb=(r,c)=>r>=0&&r<10&&c>=0&&c<9;
+const grid=a=>a.map(r=>[...r]);
+let LBL='han';try{LBL=localStorage.getItem('kct-lbl')||'han'}catch(e){}
+const redraws=[];
+
+const ORTH=[[1,0],[-1,0],[0,1],[0,-1]],HM=[[2,1,1,0],[2,-1,1,0],[-2,1,-1,0],[-2,-1,-1,0],[1,2,0,1],[-1,2,0,1],[1,-2,0,-1],[-1,-2,0,-1]];
+function from(b,r,c){
+ const p=b[r][c],red=isR(p),t=p.toUpperCase(),out=[];
+ const mine=q=>q!=='.'&&isR(q)===red,add=(rr,cc)=>{if(inb(rr,cc)&&!mine(b[rr][cc]))out.push([r,c,rr,cc])};
+ if(t=='R'||t=='C')for(const[dr,dc]of ORTH){let rr=r+dr,cc=c+dc;
+  if(t=='R'){while(inb(rr,cc)){add(rr,cc);if(b[rr][cc]!=='.')break;rr+=dr;cc+=dc}}
+  else{while(inb(rr,cc)&&b[rr][cc]==='.'){out.push([r,c,rr,cc]);rr+=dr;cc+=dc}rr+=dr;cc+=dc;
+   while(inb(rr,cc)){if(b[rr][cc]!=='.'){if(!mine(b[rr][cc]))out.push([r,c,rr,cc]);break}rr+=dr;cc+=dc}}}
+ if(t=='H')for(const[dr,dc,lr,lc]of HM)if(inb(r+dr,c+dc)&&b[r+lr][c+lc]==='.')add(r+dr,c+dc);
+ if(t=='E')for(const dr of[2,-2])for(const dc of[2,-2]){const rr=r+dr,cc=c+dc;if(inb(rr,cc)&&(red?rr>=5:rr<=4)&&b[r+dr/2][c+dc/2]==='.')add(rr,cc)}
+ const pal=(rr,cc)=>cc>=3&&cc<=5&&(red?rr>=7:rr<=2);
+ if(t=='A')for(const dr of[1,-1])for(const dc of[1,-1])if(pal(r+dr,c+dc))add(r+dr,c+dc);
+ if(t=='K')for(const[dr,dc]of ORTH)if(pal(r+dr,c+dc))add(r+dr,c+dc);
+ if(t=='P'){const f=red?-1:1;add(r+f,c);if(red?r<=4:r>=5){add(r,c+1);add(r,c-1)}}
+ return out;
+}
+function attacked(b,r,c,byRed){
+ const R=byRed?'R':'r',K=byRed?'K':'k',C=byRed?'C':'c',H=byRed?'H':'h',P=byRed?'P':'p';
+ for(const[dr,dc]of ORTH){let rr=r+dr,cc=c+dc,scr=false;
+  while(inb(rr,cc)){const p=b[rr][cc];if(p!=='.'){if(!scr){if(p===R||(p===K&&dc===0))return true;scr=true}else{if(p===C)return true;break}}rr+=dr;cc+=dc}}
+ for(const[dr,dc,lr,lc]of HM){const hr=r+dr,hc=c+dc;if(inb(hr,hc)&&b[hr][hc]===H&&b[hr-lr][hc-lc]==='.')return true}
+ if(byRed){if(inb(r+1,c)&&b[r+1][c]===P)return true;if(r<=4)for(const d of[1,-1])if(inb(r,c+d)&&b[r][c+d]===P)return true}
+ else{if(inb(r-1,c)&&b[r-1][c]===P)return true;if(r>=5)for(const d of[1,-1])if(inb(r,c+d)&&b[r][c+d]===P)return true}
+ return false;
+}
+function legalFrom(b,r,c){
+ const red=isR(b[r][c]);return from(b,r,c).filter(m=>{const g=grid(b);g[m[2]][m[3]]=g[r][c];g[r][c]='.';
+  let kr,kc;for(let i=0;i<10;i++)for(let j=0;j<9;j++)if(g[i][j]===(red?'K':'k')){kr=i;kc=j}
+  return kr===undefined||!attacked(g,kr,kc,!red)});
+}
+const apply=(b,m)=>{const g=grid(b);g[m[2]][m[3]]=g[m[0]][m[1]];g[m[0]][m[1]]='.';return g};
+
+function piece(x,y,ch,s){
+ const red=isR(ch),ink=red?'#b3261e':'#1e1d1b';
+ s.push(`<ellipse cx="${x+1.5}" cy="${y+3.5}" rx="18" ry="17" fill="rgba(70,35,5,.28)"/><circle cx="${x}" cy="${y}" r="18" fill="#f4e3c1" stroke="#7c4d1c" stroke-width="1.6"/><circle cx="${x}" cy="${y}" r="14.6" fill="#fbf1dc" stroke="${ink}" stroke-width="1.5"/>`);
+ if(LBL==='han')s.push(`<text x="${x}" y="${y+7.5}" text-anchor="middle" style="font:900 21px 'Noto Serif SC','Songti SC','PingFang SC',serif;fill:${ink}">${HAN[ch]}</text>`);
+ else{const w=VN[ch.toUpperCase()],long=w.length>=4,fs=long?13.5:15;s.push(`<text x="${x}" y="${y+fs/2.8}" text-anchor="middle"${long?' textLength="28" lengthAdjust="spacingAndGlyphs"':''} style="font:700 ${fs}px 'Be Vietnam Pro',sans-serif;fill:${ink}">${w}</text>`)}
+}
+function draw(svg,pos,o={}){
+ const F=!!o.flip,X=c=>M+(F?8-c:c)*Q,Y=r=>T+(F?9-r:r)*Q,LN='#6b3f12',s=[];
+ const ln=(a,b,c,d,w)=>s.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${LN}" stroke-width="${w||1}"/>`);
+ s.push(`<defs><marker id="${svg.id}a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d7a55"/></marker></defs>`);
+ s.push(`<rect x="${M-22}" y="${T-22}" width="${8*Q+44}" height="${9*Q+44}" rx="10" fill="#e7bf7a"/><rect x="${M-5}" y="${T-5}" width="${8*Q+10}" height="${9*Q+10}" fill="none" stroke="${LN}" stroke-width="2"/>`);
+ for(let r=0;r<10;r++)ln(M,T+r*Q,M+8*Q,T+r*Q);
+ for(let c=0;c<9;c++){if(c==0||c==8)ln(M+c*Q,T,M+c*Q,T+9*Q);else{ln(M+c*Q,T,M+c*Q,T+4*Q);ln(M+c*Q,T+5*Q,M+c*Q,T+9*Q)}}
+ for(const r of[0,7]){ln(M+3*Q,T+r*Q,M+5*Q,T+(r+2)*Q);ln(M+5*Q,T+r*Q,M+3*Q,T+(r+2)*Q)}
+ const mk=(r,c)=>{const x=M+c*Q,y=T+r*Q,d=4,l=8;for(const sx of[-1,1]){if((c==0&&sx<0)||(c==8&&sx>0))continue;for(const sy of[-1,1])s.push(`<path d="M${x+sx*(d+l)} ${y+sy*d}H${x+sx*d}V${y+sy*(d+l)}" fill="none" stroke="${LN}" stroke-width="1"/>`)}};
+ for(const r of[2,7])for(const c of[1,7])mk(r,c);for(const r of[3,6])for(const c of[0,2,4,6,8])mk(r,c);
+ s.push(`<text x="${M+2*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:900 22px 'Noto Serif SC',serif;fill:#7a4a17">楚 河</text><text x="${M+6*Q}" y="${T+4.5*Q+8}" text-anchor="middle" style="font:900 22px 'Noto Serif SC',serif;fill:#7a4a17">漢 界</text>`);
+ for(let c=0;c<9;c++)s.push(`<text x="${M+c*Q}" y="${T-26}" text-anchor="middle" style="font:700 13px 'Be Vietnam Pro',sans-serif;fill:${F?'var(--red)':'currentColor'}">${c+1}</text><text x="${M+c*Q}" y="${T+9*Q+38}" text-anchor="middle" style="font:700 14px 'Be Vietnam Pro',sans-serif;fill:${F?'currentColor':'var(--red)'}">${9-c}</text>`);
+ if(o.last){const[a,b]=o.last;s.push(`<circle cx="${X(b)}" cy="${Y(a)}" r="7" fill="none" stroke="#1d7a55" stroke-width="2.5"/>`)}
+ pos.forEach((row,r)=>row.forEach((ch,c)=>{if(ch!=='.')piece(X(c),Y(r),ch,s)}));
+ if(o.last){const[,,c,d]=o.last;s.push(`<circle cx="${X(d)}" cy="${Y(c)}" r="21.5" fill="none" stroke="#1d7a55" stroke-width="3"/>`)}
+ if(o.sel)s.push(`<circle cx="${X(o.sel[1])}" cy="${Y(o.sel[0])}" r="21.5" fill="none" stroke="#e0a21b" stroke-width="3.5"/>`);
+ for(const[r,c]of o.hint||[])s.push(`<circle class="pulse" cx="${X(c)}" cy="${Y(r)}" r="22" fill="none" stroke="#e0a21b" stroke-width="4"/>`);
+ for(const m of o.dots||[]){const[r,c]=[m[2],m[3]];if(pos[r][c]==='.')s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="6.5" fill="#1d7a55" opacity=".85"/>`);else s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="21.5" fill="none" stroke="#1d7a55" stroke-width="3" stroke-dasharray="5 3"/>`)}
+ for(const[a,b,c,d]of o.arrows||[]){const x1=X(b),y1=Y(a),dx=X(d)-x1,dy=Y(c)-y1,l=Math.hypot(dx,dy),k=(l-17)/l;s.push(`<line x1="${x1}" y1="${y1}" x2="${x1+dx*k}" y2="${y1+dy*k}" stroke="#1d7a55" stroke-width="5" stroke-linecap="round" opacity=".9" marker-end="url(#${svg.id}a)"/>`)}
+ if(o.bad)s.push(`<circle cx="${X(o.bad[1])}" cy="${Y(o.bad[0])}" r="22" fill="none" stroke="#c0392b" stroke-width="4"/>`);
+ svg.innerHTML=s.join('');
+}
+function tap(svg,flip,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
+ const sc=Math.round((q.x-M)/Q),sr=Math.round((q.y-T)/Q);if(!inb(sr,sc))return null;return flip?[9-sr,8-sc]:[sr,sc]}
+function setLbl(v){LBL=v;try{localStorage.setItem('kct-lbl',v)}catch(e){}$('lh').setAttribute('aria-pressed',v==='han');$('lv').setAttribute('aria-pressed',v==='vn');redraws.forEach(f=>f())}
+$('lh').onclick=()=>setLbl('han');$('lv').onclick=()=>setLbl('vn');$('lh').setAttribute('aria-pressed',LBL==='han');$('lv').setAttribute('aria-pressed',LBL==='vn');
+
+const blank=()=>Array.from({length:10},()=>Array(9).fill('.'));
+const mkpos=list=>{const g=blank();for(const[r,c,ch]of list)g[r][c]=ch;return g};
+const PCS=[
+ {k:'K',n:'Tướng',r:'Đi 1 ô ngang hoặc dọc, không ra khỏi cung. Hai tướng không được nhìn thẳng mặt nhau trên một cột trống.',p:[[8,4,'K']],s:[[8,4]]},
+ {k:'A',n:'Sĩ',r:'Đi chéo 1 ô, chỉ trong cung.',p:[[8,4,'A']],s:[[8,4]]},
+ {k:'E',n:'Tượng',r:'Đi chéo đúng 2 ô, không qua sông. Có quân ở ô giữa (mắt tượng) thì bị cản: ở đây con mã chặn mất một hướng.',p:[[7,4,'E'],[8,5,'H']],s:[[7,4]]},
+ {k:'R',n:'Xe',r:'Đi thẳng ngang hoặc dọc, bao xa cũng được. Gặp quân đối phương thì ăn được, gặp quân mình thì dừng.',p:[[5,4,'R'],[5,7,'P'],[2,4,'h'],[5,1,'p']],s:[[5,4]]},
+ {k:'H',n:'Mã',r:'Đi chữ L: 1 ô thẳng rồi 1 ô chéo. Có quân đứng sát ngay hướng đi thì bị cản chân: tốt đen phía trên chặn mất 2 ô.',p:[[6,4,'H'],[5,4,'p']],s:[[6,4]]},
+ {k:'C',n:'Pháo',r:'Đi như xe. Muốn ăn phải nhảy qua đúng 1 quân (gọi là ngòi): ở đây tốt giữa làm ngòi để pháo ăn mã đen.',p:[[7,4,'C'],[6,4,'P'],[2,4,'h']],s:[[7,4]]},
+ {k:'P',n:'Tốt',r:'Đi thẳng 1 ô. Qua sông rồi thì được đi ngang. Không bao giờ lùi.',p:[[6,2,'P'],[3,6,'P']],s:[[6,2],[3,6]]}];
+let pi=5;
+const ico=ch=>{const s=[];piece(22,22,ch,s);return `<svg width="44" height="44" viewBox="0 0 44 46" aria-hidden="true">${s.join('')}</svg>`};
+function showPc(){const d=PCS[pi],pos=mkpos(d.p);draw($('b1'),pos,{dots:d.s.flatMap(([r,c])=>from(pos,r,c)),sel:d.s[0]});
+ $('pcs').innerHTML=PCS.map((x,i)=>`<button class="item" data-i="${i}" aria-pressed="${i===pi}">${ico(x.k)}<span><b>${x.n} <span class="note">${HAN[x.k]} / ${HAN[x.k.toLowerCase()]}</span></b><small>${x.r}</small></span></button>`).join('')}
+$('pcs').addEventListener('click',e=>{const b=e.target.closest('.item');if(b){pi=+b.dataset.i;showPc()}});
+redraws.push(showPc);showPc();
+
+function explorer(pre,op){
+ const lines=DATA.filter(x=>x.op===op);let li=0,st=0;
+ const flip=lines[0].side==='b';
+ const start=x=>x.g==='Bài học'&&x.id!=='qc_x'?0:x.f;
+ function show(){
+  const x=lines[li],mv=x.mv;let pos=grid(START);for(let i=0;i<st;i++)pos=apply(pos,mv[i]);
+  draw($(pre+'b'),pos,{flip,...(st?{last:mv[st-1],arrows:[mv[st-1]]}:{})});
+  let h='',g='';lines.forEach((y,i)=>{if(y.g!==g){g=y.g;h+=`<div class="grp">${g}</div>`}
+   h+=`<button class="item" data-i="${i}" aria-pressed="${i===li}"><span><b>${y.t}<span class="pill ${y.v}">${TONE[y.v]}</span></b><small>${Math.ceil(y.mv.length/2)} nước</small></span></button>`});
+  $(pre+'L').innerHTML=`<div class="list">${h}</div>`;$(pre+'N').textContent=x.n;
+  const me=i=>(i%2===0)===(x.side==='r');let m='<span class="n"></span><span class="note">Đỏ</span><span class="note">Đen</span>';
+  for(let i=0;i<mv.length;i+=2){const c=j=>`<button class="mv${me(j)?' me':''}${st===j+1?' on':''}${x.f>1&&j+1===x.f?' fork':''}" data-s="${j+1}">${mv[j][4]}</button>`;m+=`<span class="n">${i/2+1}.</span>${c(i)}${mv[i+1]?c(i+1):'<span></span>'}`}
+  $(pre+'M').innerHTML=m;
+  const nt=st?(x.notes[st]||(st===x.f&&x.g!=='Bài học'?'Nước rẽ nhánh: từ đây nhánh này khác các nhánh khác.':'')):'';
+  $(pre+'s').textContent=st?`${Math.ceil(st/2)}. ${st%2?'Đỏ':'Đen'}${me(st-1)?' (bạn)':''}: ${mv[st-1][4]}. ${nt}`:'Thế xuất phát. Bấm "Tới" để đi từng nước.';
+ }
+ const go=s=>{st=Math.max(0,Math.min(lines[li].mv.length,s));show()};
+ $(pre+'L').addEventListener('click',e=>{const b=e.target.closest('.item');if(b){li=+b.dataset.i;st=start(lines[li]);show()}});
+ $(pre+'M').addEventListener('click',e=>{const b=e.target.closest('.mv');if(b)go(+b.dataset.s)});
+ $(pre+'f').onclick=()=>go(0);$(pre+'p').onclick=()=>go(st-1);$(pre+'n').onclick=()=>go(st+1);$(pre+'l').onclick=()=>go(999);
+ redraws.push(show);show();
+}
+explorer('qc','qc');explorer('uu','uu');
+
+let done={};try{done=JSON.parse(localStorage.getItem('kct-done')||'{}')}catch(e){}
+const TS={ok:'',x:null,pos:null,i:0,sel:null,dots:[],hint:0,wrong:false,first:0,mine:0,bad:null,busy:false};
+function fillSel(){const v=$('tsel').value;let h='';for(const[op,lab]of[['qc','Quá cung pháo · bạn cầm Đỏ'],['uu','Uyên ương pháo · bạn cầm Đen']]){h+=`<optgroup label="${lab}">`;DATA.filter(x=>x.op===op).forEach(x=>{h+=`<option value="${x.id}">${done[x.id]?'✓ ':''}${x.t}</option>`});h+='</optgroup>'}$('tsel').innerHTML=h;if(v)$('tsel').value=v}
+const myTurn=()=>TS.i<TS.x.mv.length&&(TS.i%2===0)===(TS.x.side==='r');
+function tdraw(){const x=TS.x,o={flip:x.side==='b',sel:TS.sel,dots:TS.dots,bad:TS.bad};
+ if(TS.i)o.last=x.mv[TS.i-1];
+ if(TS.hint&&myTurn()){const m=x.mv[TS.i];o.hint=[[m[0],m[1]]];if(TS.hint>1)o.arrows=[m]}
+ draw($('tb'),TS.pos,o);
+ let m='<span class="n"></span><span class="note">Đỏ</span><span class="note">Đen</span>';
+ for(let i=0;i<TS.i;i+=2)m+=`<span class="n">${i/2+1}.</span><span class="mv">${x.mv[i][4]}</span>${i+1<TS.i?`<span class="mv">${x.mv[i+1][4]}</span>`:'<span></span>'}`;
+ $('tm').innerHTML=m;$('tp').textContent=`Nước ${TS.i}/${x.mv.length} · đi đúng ngay lần đầu: ${TS.first}/${TS.mine}`;
+}
+function say(t,cls){const s=$('ts');s.textContent=t;s.className='say'+(cls?' '+cls:'')}
+function auto(){if(TS.i>=TS.x.mv.length)return finish();if(myTurn()){tdraw();return}
+ TS.busy=true;setTimeout(()=>{const m=TS.x.mv[TS.i];TS.pos=apply(TS.pos,m);TS.i++;TS.busy=false;
+  const nt=TS.x.notes[TS.i],ok=TS.ok;TS.ok='';say(`${ok?ok+' ':''}Đối thủ đáp ${m[4]}.${nt?' '+nt:''}${TS.i<TS.x.mv.length?' Đến lượt bạn.':''}`,ok?'ok':'');
+  if(TS.i>=TS.x.mv.length)finish();else tdraw()},650)}
+function finish(){tdraw();done[TS.x.id]=1;try{localStorage.setItem('kct-done',JSON.stringify(done))}catch(e){}fillSel();
+ say(`Xong bài! Đi đúng ngay lần đầu ${TS.first}/${TS.mine} nước. ${TS.x.n}`,'ok')}
+function tstart(id){const x=DATA.find(y=>y.id===id)||DATA[0];Object.assign(TS,{x,pos:grid(START),i:0,sel:null,dots:[],hint:0,wrong:false,first:0,mine:Math.ceil((x.mv.length-(x.side==='r'?0:1))/2),bad:null,busy:false});
+ $('tsel').value=x.id;say(x.side==='r'?'Bạn cầm Đỏ, đi trước. Bấm vào quân muốn đi.':'Bạn cầm Đen. Đợi Đỏ đi trước…');tdraw();auto()}
+$('tb').addEventListener('click',e=>{if(!TS.x||TS.busy||!myTurn())return;const sq=tap($('tb'),TS.x.side==='b',e);if(!sq)return;const[r,c]=sq,p=TS.pos[r][c];TS.bad=null;
+ const hit=TS.dots.find(m=>m[2]===r&&m[3]===c);
+ if(TS.sel&&hit){const want=TS.x.mv[TS.i];
+  if(hit.slice(0,4).join()===want.slice(0,4).join()){if(!TS.wrong)TS.first++;TS.pos=apply(TS.pos,want);TS.i++;TS.sel=null;TS.dots=[];TS.hint=0;TS.wrong=false;
+   const nt=TS.x.notes[TS.i];TS.ok=`Đúng: ${want[4]}.${nt?' '+nt:''}`;say(TS.ok,'ok');tdraw();auto()}
+  else{TS.wrong=true;TS.bad=[r,c];TS.sel=null;TS.dots=[];say('Chưa đúng bài. Nghĩ lại xem nước này để làm gì, rồi thử lại hoặc bấm "Gợi ý".','no');tdraw()}
+  return}
+ if(p!=='.'&&isR(p)===(TS.x.side==='r')){TS.sel=[r,c];TS.dots=legalFrom(TS.pos,r,c)}else{TS.sel=null;TS.dots=[]}
+ tdraw()});
+$('th').onclick=()=>{if(!TS.x||!myTurn())return;TS.hint=Math.min(2,TS.hint+1);TS.wrong=true;say(TS.hint===1?'Gợi ý: quân cần đi đang nhấp nháy.':`Gợi ý: ${TS.x.mv[TS.i][4]}.`);tdraw()};
+$('tr').onclick=()=>tstart(TS.x.id);
+$('tn').onclick=()=>{const i=DATA.indexOf(TS.x);tstart(DATA[(i+1)%DATA.length].id)};
+$('tsel').onchange=()=>tstart($('tsel').value);
+fillSel();redraws.push(()=>TS.x&&tdraw());tstart('qc_k');
+
+const EG=[{"id": "p6", "g": "Khi bạn hơn (hay gặp với Quá cung pháo)", "t": "Xe + mã + tốt đấu xe sĩ tượng toàn", "v": "thang", "side": "strong", "k": ["Kết quả: bên mạnh chắc thắng.", "Bí quyết: chỉ cần đừng để đối phương đổi xe, còn cách thắng thì có nhiều.", "Bên yếu chỉ còn hy vọng đổi được xe."], "p": ["..eakae..", ".........", "........r", ".........", "....P....", ".....H...", ".R.......", ".........", ".........", "...K....."]}, {"id": "p7", "g": "Khi bạn hơn (hay gặp với Quá cung pháo)", "t": "Xe + pháo + tốt (có sĩ) đấu xe sĩ tượng toàn", "v": "thang", "side": "strong", "k": ["Kết quả: bên còn một xe không giữ nổi, bên mạnh chắc thắng.", "Giữ sĩ, tượng nhà mình để làm ngòi và chắn cho pháo.", "Dùng pháo và tốt phá sĩ tượng, không đổi xe."], "p": ["..eakae..", ".........", ".......r.", ".........", "......P..", ".........", ".R.......", "....C....", "....A....", "...K....."]}, {"id": "p3", "g": "Khi bạn hơn (hay gặp với Quá cung pháo)", "t": "Mã + pháo đấu sĩ tượng toàn", "v": "thang", "side": "strong", "k": ["Kết quả: bên có mã pháo chắc thắng.", "Mã áp sát cung để khống chế, pháo tìm ngòi để chiếu, tướng mình chiếm cột để kìm tướng đối phương."], "p": ["..eakae..", ".........", ".........", ".........", "......H..", ".........", "..C......", ".........", ".........", "...K....."]}, {"id": "p5", "g": "Khi bạn hơn (hay gặp với Quá cung pháo)", "t": "Mã pháo sĩ tượng toàn đấu mã sĩ tượng toàn", "v": "thang", "side": "strong", "k": ["Kết quả: bên có mã pháo thắng.", "Bí quyết: tránh đổi quân, tìm cách ăn sĩ tượng của đối phương trước."], "p": ["..eakae..", ".........", "......h..", ".........", ".........", "...H.....", ".........", "......C..", "....A....", "..EAK.E.."]}, {"id": "p1", "g": "Khi bạn kém (hay gặp với Uyên ương pháo)", "t": "Xe đơn đấu sĩ tượng toàn", "v": "hoa", "side": "weak", "k": ["Kết quả: hòa (đã được chứng minh bằng máy). Bên có xe chỉ thắng khi bên kia đứng sai.", "Bên yếu: tướng ở nhà, sĩ tượng đứng liên hoàn che chở nhau, đừng để xe ăn lẻ từng con.", "Vì vậy khi đang thắng, đừng đổi quân về thế này."], "p": ["..eak....", "....a....", "....e....", ".........", ".........", "..R......", ".........", ".........", ".........", "...K....."]}, {"id": "p2", "g": "Khi bạn kém (hay gặp với Uyên ương pháo)", "t": "Xe + tốt đấu pháo sĩ tượng toàn", "v": "hoa", "side": "weak", "k": ["Kết quả: thường hòa, đôi khi bên mạnh thắng khéo.", "Bí quyết giữ hòa: sĩ tượng đứng đúng vị trí; pháo đứng hàng thấp như \"con sĩ thứ ba\" giữ cửa tướng, tách riêng khỏi hai tượng."], "p": ["..eak....", "....a....", ".c..e....", "......P..", ".........", ".........", ".........", ".......R.", ".........", "...K....."]}, {"id": "p4", "g": "Khi bạn kém (hay gặp với Uyên ương pháo)", "t": "Mã pháo sĩ tượng toàn đấu pháo sĩ tượng toàn", "v": "hoa", "side": "weak", "k": ["Kết quả: hòa. Đây là câu \"pháo hòa, mã không hòa\": pháo sĩ tượng toàn giữ được, mã sĩ tượng toàn thì thua.", "Bí quyết giữ hòa: pháo đứng trước tướng để che chắn và sẵn sàng đổi quân."], "p": ["...akae..", "....c....", "....e....", ".........", "......H..", ".........", "..C......", ".........", "....A....", "..EK.AE.."]}];
+const ES={keys:[],quiet:0,over:'',e:null,pos:null,hist:[],me:'r',ai:true,sel:null,dots:[],busy:false,last:null};
+const VAL={R:900,H:420,C:400,A:200,E:200,K:0,P:100};
+const kingAt=(b,red)=>{const k=red?'K':'k';for(let r=red?7:0;r<(red?10:3);r++)for(let c=3;c<6;c++)if(b[r][c]===k)return[r,c]};
+const inCheck=(b,red)=>{const k=kingAt(b,red);return attacked(b,k[0],k[1],!red)};
+function genLegal(b,red,capsOnly){const out=[];for(let r=0;r<10;r++)for(let c=0;c<9;c++){const p=b[r][c];if(p==='.'||isR(p)!==red)continue;
+ for(const m of from(b,r,c)){const cap=b[m[2]][m[3]];if(capsOnly&&cap==='.')continue;b[m[2]][m[3]]=p;b[r][c]='.';const k=kingAt(b,red);
+  if(k&&!attacked(b,k[0],k[1],!red))out.push(m);b[r][c]=p;b[m[2]][m[3]]=cap}}return out}
+const sideMoves=(b,red)=>genLegal(b.map(r=>[...r]),red,false);
+function evalB(b,red){const kr=kingAt(b,true),kb=kingAt(b,false);let s=0;
+ const att=R2=>{let n=0;for(let r=0;r<10;r++)for(let c=0;c<9;c++){const p=b[r][c];if(p==='.'||isR(p)!==R2)continue;const t=p.toUpperCase();n+=t==='R'?900:t==='H'?420:t==='C'?400:(t==='P'&&(R2?r<=4:r>=5))?150:0}return n};
+ const AR=att(true),AB=att(false),DR=AR+300<AB,DB=AB+300<AR;
+ for(let r=0;r<10;r++)for(let c=0;c<9;c++){const p=b[r][c];if(p==='.')continue;const R=isR(p),t=p.toUpperCase(),D=R?DR:DB,home=R?9-r:r;let v=VAL[t];
+  if(t==='P'&&(R?r<=4:r>=5))v=200+(R?4-r:r-5)*15;
+  if('RHCP'.includes(t)&&!D){const k=R?kb:kr,d=Math.abs(r-k[0])+Math.abs(c-k[1]);v+=(13-d)*(t==='C'?2:4)}
+  if(t==='A'||t==='E'){if(attacked(b,r,c,R))v+=D?60:25;if(t==='E'&&(c===0||c===8))v-=30;if(t==='A'&&home===2)v-=15}
+  if(t==='K')v-=home*(D?90:35);
+  if(t==='C'&&D){const k=R?kr:kb;if(home<=2&&c===k[1]&&Math.abs(r-k[0])===1)v+=70;else if(home<=1&&c>=3&&c<=5)v+=45;else if(home<=2)v+=20;else v-=10*home}
+  s+=R?v:-v}
+ const ctl=(k,R2,by)=>{let n=0;for(const[dr,dc]of ORTH){const r=k[0]+dr,c=k[1]+dc;if(c>=3&&c<=5&&(R2?r>=7&&r<=9:r>=0&&r<=2)&&attacked(b,r,c,by))n++}return n};
+ s+=(ctl(kb,false,true)-ctl(kr,true,false))*15;
+ return red?s:-s}
+let TT=new Map(),NODES=0,DEAD=0,REP=new Set(),PATH=new Set();
+const keyOf=(b,red)=>b.map(r=>r.join('')).join('')+(red?'r':'b');
+const order=(b,ms,best)=>ms.map(m=>[m,(best&&m.join()===best.join())?1e6:(b[m[2]][m[3]]!=='.'?VAL[b[m[2]][m[3]].toUpperCase()]*10-VAL[b[m[0]][m[1]].toUpperCase()]:0)]).sort((x,y)=>y[1]-x[1]).map(x=>x[0]);
+function qs(b,red,a,be,q){if((++NODES&1023)===0&&Date.now()>DEAD)throw 0;const chk=q<8&&inCheck(b,red);let ms;
+ if(chk){ms=genLegal(b,red,false);if(!ms.length)return -99999+q}else{const st=evalB(b,red);if(st>=be||q>6)return st;if(st>a)a=st;ms=genLegal(b,red,true)}
+ for(const m of order(b,ms)){const p=b[m[0]][m[1]],cap=b[m[2]][m[3]];b[m[2]][m[3]]=p;b[m[0]][m[1]]='.';const v=-qs(b,!red,-be,-a,q+1);b[m[0]][m[1]]=p;b[m[2]][m[3]]=cap;if(v>=be)return v;if(v>a)a=v}return a}
+function search(b,red,d,a,be,ply){if((++NODES&1023)===0&&Date.now()>DEAD)throw 0;
+ const k=keyOf(b,red);if(REP.has(k)||PATH.has(k))return 0;
+ const ms=genLegal(b,red,false);if(!ms.length)return -99999+ply;if(d<=0)return qs(b,red,a,be,0);
+ const e=TT.get(k);if(e&&e.d>=d&&e.f===0)return e.v;
+ if(ply<14&&inCheck(b,red))d++;
+ PATH.add(k);let best=-1e9,bm=null;for(const m of order(b,ms,e&&e.m)){const p=b[m[0]][m[1]],cap=b[m[2]][m[3]];b[m[2]][m[3]]=p;b[m[0]][m[1]]='.';
+  const v=-search(b,!red,d-1,-be,-a,ply+1);b[m[0]][m[1]]=p;b[m[2]][m[3]]=cap;if(v>best){best=v;bm=m}if(v>a)a=v;if(a>=be)break}
+ PATH.delete(k);if(TT.size>300000)TT=new Map();TT.set(k,{d,v:best,m:bm,f:best>=be?1:0});return best}
+function aiMove(b0,red,ms=900,ok=()=>true){const b=b0.map(r=>[...r]),all=genLegal(b,red,false);if(!all.length)return null;let root=all.filter(ok);if(!root.length)root=all;PATH=new Set();TT=new Map();
+ DEAD=Date.now()+ms;NODES=0;let best=root[0],depth=0;
+ try{for(let d=1;d<=12;d++){let bv=-1e9,bm=null,a=-1e9;
+  for(const m of order(b,root,best)){const p=b[m[0]][m[1]],cap=b[m[2]][m[3]];b[m[2]][m[3]]=p;b[m[0]][m[1]]='.';
+   let v;try{v=-search(b,!red,d-1,-1e9,-a,1)}finally{b[m[0]][m[1]]=p;b[m[2]][m[3]]=cap}
+   if(v>bv){bv=v;bm=m}if(v>a)a=v}
+  best=bm;depth=d;if(bv>90000)break}}catch(e){if(e!==0)throw e}
+ aiMove.depth=depth;return best}
+const eturn=()=>ES.hist.length%2===0;
+function banned(m){const red=eturn(),nb=apply(ES.pos,m);if(!inCheck(nb,!red))return false;const k=keyOf(nb,!red);return ES.keys.filter(x=>x===k).length>=2}
+function estat(){const red=eturn(),who=red?'Đỏ':'Đen',ms=sideMoves(ES.pos,red);
+ if(!ms.length){ES.over='mate';return say2(`${who} hết nước đi: ${who} thua.`,red===(ES.me==='r')?'no':'ok')}
+ if(ES.quiet>=60){ES.over='draw';return say2('Hòa: 30 nước liền không bên nào ăn quân.','')}
+ const chk=inCheck(ES.pos,red)?` ${who} đang bị chiếu!`:'',q=` (Chưa ăn quân: ${Math.floor(ES.quiet/2)}/30 nước.)`;
+ say2((red===(ES.me==='r')||!ES.ai?`Đến lượt ${ES.ai?'bạn':who} (${who}).`:`Máy (${who}) đang nghĩ…`)+chk+q,'')}
+function say2(t,c){const s=$('es');s.textContent=t;s.className='say'+(c?' '+c:'')}
+function edraw(){draw($('eb'),ES.pos,{flip:ES.me==='b',sel:ES.sel,dots:ES.dots,last:ES.last});
+ const x=ES.e;let h='',g='';EG.forEach((y,i)=>{if(y.g!==g){g=y.g;h+=`<div class="grp">${g}</div>`}
+  h+=`<button class="item" data-i="${i}" aria-pressed="${y===x}"><span><b>${y.t}<span class="pill ${y.v}">${y.v==='thang'?'Bên mạnh thắng':'Hòa'}</span></b></span></button>`});
+ $('eL').innerHTML=`<div class="list">${h}</div>`;$('eT').textContent=x.t;$('eK').innerHTML=x.k.map(t=>`<li>${t}</li>`).join('');
+ $('esS').setAttribute('aria-pressed',ES.me==='r');$('esW').setAttribute('aria-pressed',ES.me==='b');
+ $('eai').setAttribute('aria-pressed',ES.ai);$('eai').textContent='Máy đánh bên kia: '+(ES.ai?'Bật':'Tắt')}
+function eplay(m){const cap=ES.pos[m[2]][m[3]]!=='.';ES.hist.push({pos:ES.pos,last:ES.last,quiet:ES.quiet});ES.pos=apply(ES.pos,m);ES.last=m;ES.quiet=cap?0:ES.quiet+1;ES.keys.push(keyOf(ES.pos,eturn()));ES.sel=null;ES.dots=[]}
+function emachine(){const red=eturn();edraw();estat();if(ES.over||!ES.ai||red===(ES.me==='r'))return;
+ ES.busy=true;setTimeout(()=>{REP=new Set(ES.keys);const m=aiMove(ES.pos,red,900,x=>!banned(x));if(m)eplay(m);ES.busy=false;edraw();estat()},60)}
+function estart(e,me){ES.e=e;ES.me=me||(e.side==='strong'?'r':'b');ES.pos=e.p.map(r=>[...r]);ES.hist=[];ES.keys=[keyOf(ES.pos,true)];ES.quiet=0;ES.over='';ES.last=null;ES.sel=null;ES.dots=[];edraw();emachine()}
+$('eb').addEventListener('click',ev=>{if(!ES.e||ES.busy||ES.over)return;const red=eturn();if(ES.ai&&red!==(ES.me==='r'))return;
+ const sq=tap($('eb'),ES.me==='b',ev);if(!sq)return;const[r,c]=sq,p=ES.pos[r][c],hit=ES.dots.find(m=>m[2]===r&&m[3]===c);
+ if(ES.sel&&hit){if(banned(hit)){ES.sel=null;ES.dots=[];edraw();say2('Nước này bị cấm: chiếu lặp lại thế cờ lần thứ 3 (luật cấm chiếu mãi). Hãy đi nước khác.','no');return}eplay(hit);edraw();emachine();return}
+ if(p!=='.'&&isR(p)===red){ES.sel=[r,c];ES.dots=legalFrom(ES.pos,r,c)}else{ES.sel=null;ES.dots=[]}edraw()});
+$('eL').addEventListener('click',ev=>{const b=ev.target.closest('.item');if(b)estart(EG[+b.dataset.i])});
+$('esS').onclick=()=>estart(ES.e,ES.e.side==='strong'?'r':'b');
+$('esW').onclick=()=>estart(ES.e,ES.e.side==='strong'?'b':'r');
+$('eai').onclick=()=>{ES.ai=!ES.ai;emachine()};
+$('ers').onclick=()=>estart(ES.e,ES.me);
+$('eun').onclick=()=>{if(ES.busy||!ES.hist.length)return;const n=ES.ai&&ES.hist.length>=2&&eturn()===(ES.me==='r')?2:1;for(let i=0;i<n&&ES.hist.length;i++){const h=ES.hist.pop();ES.pos=h.pos;ES.last=h.last;ES.quiet=h.quiet;ES.keys.pop()}ES.over='';ES.sel=null;ES.dots=[];edraw();estat()};
+redraws.push(()=>ES.e&&edraw());estart(EG[0]);
+}
+</script>
+</body>
+</html>
