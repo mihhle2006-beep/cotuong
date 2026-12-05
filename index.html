@@ -9,12 +9,11 @@
 <style>
 /* VOICE everyday learning, warm and patient, like a teacher beside the board
    IDEA a lesson book that comes with a real board: one lesson per page, picked from a menu, the board is always the hero
-   PICTURE dark green top bar, a green title band with the lesson's numbers, white page, pale green board
+   PICTURE white top bar, a pale green title band with the lesson's numbers, white page, pale green board; light theme only
    COLOUR white, green #1f7a4c for the interface, red #c62828 / black ink for the pieces; amber for hints
    TYPE Be Vietnam Pro for text, Noto Serif SC heavy for the carved characters
    LAYOUT board left and lesson panel right on wide screens; on phone title, board, controls, text */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#1c2b23,#e3efe7);--mut:light-dark(#5c7066,#a2b8ab);--line:light-dark(#e1ebe4,#25352c);--line2:light-dark(#bcd6c5,#3a5345);--soft:light-dark(#f4f9f5,#131f18);--soft2:light-dark(#e8f4ec,#183024);--pri:light-dark(#1f7a4c,#72cf9c);--top:light-dark(#ffffff,#0e1712);--hero:light-dark(#f4faf6,#111d16);--red:light-dark(#c62828,#ff8b7b);--blk:light-dark(#34423b,#dfe9e2);--acc:light-dark(#9a5b00,#f0b46a);--ok:light-dark(#11663f,#8fe0b4);--okbg:light-dark(#e3f4ea,#123524);--bad:light-dark(#a3221a,#ff9d90);--badbg:light-dark(#fde8e5,#3d1512);--warnbg:light-dark(#fdf3e2,#3a2a0e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--ink:#1c2b23;--mut:#5c7066;--line:#e1ebe4;--line2:#bcd6c5;--soft:#f4f9f5;--soft2:#e8f4ec;--pri:#1f7a4c;--top:#ffffff;--hero:#f4faf6;--red:#c62828;--blk:#34423b;--acc:#9a5b00;--ok:#11663f;--okbg:#e3f4ea;--bad:#a3221a;--badbg:#fde8e5;--warnbg:#fdf3e2}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
@@ -41,7 +40,7 @@ p{margin:0 0 12px}
 button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 .grp{font-size:14px;color:var(--mut);font-weight:600;margin:14px 0 6px}
 .pill{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;margin-left:6px;vertical-align:1px;white-space:nowrap}
-.tot,.thang{background:var(--okbg);color:var(--ok)}.nhe{background:light-dark(#fdf0d9,#3a2a0e);color:var(--acc)}.hoa{background:light-dark(#e6eef8,#14243a);color:light-dark(#1f4f86,#9cc3f0)}.manh{background:light-dark(#fdf0d9,#3a2a0e);color:var(--acc)}.loi{background:var(--badbg);color:var(--bad)}.can{background:var(--soft);color:var(--mut);border:1px solid var(--line)}.xau{background:var(--badbg);color:var(--bad)}
+.tot,.thang{background:var(--okbg);color:var(--ok)}.nhe{background:#fdf0d9;color:var(--acc)}.hoa{background:#e6eef8;color:#1f4f86}.manh{background:#fdf0d9;color:var(--acc)}.loi{background:var(--badbg);color:var(--bad)}.can{background:var(--soft);color:var(--mut);border:1px solid var(--line)}.xau{background:var(--badbg);color:var(--bad)}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .ctl button{font:inherit;font-size:15px;min-height:44px;min-width:64px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .ctl button.main{background:var(--pri);border-color:var(--pri);color:#fff}
