@@ -462,11 +462,20 @@ function draw(svg,pos,o={}){
  if(o.check)s.push(`<circle cx="${X(o.check[1])}" cy="${Y(o.check[0])}" r="21" fill="none" stroke="#d6453b" stroke-width="2.6"/>`);
  if(o.sel)s.push(`<circle cx="${X(o.sel[1])}" cy="${Y(o.sel[0])}" r="21" fill="none" stroke="#1f8a55" stroke-width="2.6"/>`);
  for(const m of o.dots||[]){const[r,c]=[m[2],m[3]];if(pos[r][c]==='.')s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="5.5" fill="#1f8a55" opacity=".7"/>`);else s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="21" fill="none" stroke="#1f8a55" stroke-width="2.4" stroke-dasharray="5 3"/>`)}
- const nbs=[];
- for(const a of o.arrows||[]){const[r0,c0,r1,c1]=a.m,x1=X(c0),y1=Y(r0),dx=X(c1)-x1,dy=Y(r1)-y1,l=Math.hypot(dx,dy)||1,k0=3/l,k=(l-11)/l,br=a.k==='br';
-  s.push(`<line x1="${x1+dx*k0}" y1="${y1+dy*k0}" x2="${x1+dx*k}" y2="${y1+dy*k}" stroke="${ARW[a.k]}" stroke-width="${br?2.6:2.8}" stroke-linecap="round" opacity="${br&&!a.on?.55:.75}" marker-end="url(#ah${a.k})"/>`);
-  if(a.n)nbs.push(`<circle cx="${x1+dx*.5}" cy="${y1+dy*.5}" r="7.6" fill="${a.on?'#1f6b42':'#5c8a6e'}" stroke="#fff" stroke-width="1.4"/><text x="${x1+dx*.5}" y="${y1+dy*.5+3.4}" text-anchor="middle" style="font:600 10px 'Be Vietnam Pro',sans-serif;fill:#fff">${a.n}</text>`)}
- s.push(...nbs); // branch numbers on top of every arrow
+ // branch arrows: the number sits where the move lands, so moves along the same line read as separate stops
+ const geo=a=>{const[r0,c0,r1,c1]=a.m,x0=X(c0),y0=Y(r0),x=X(c1),y=Y(r1),l=Math.hypot(x-x0,y-y0)||1;return{x0,y0,x,y,ux:(x-x0)/l,uy:(y-y0)/l,l,cap:pos[r1][c1]!=='.'}};
+ const BR=8,HD=4.3,bds=[],put=(x,y)=>!bds.some(b=>Math.hypot(b.bx-x,b.by-y)<15);
+ for(const a of (o.arrows||[]).filter(a=>a.n)){const g=geo(a);let bx,by,tip;
+  const cand=g.cap?[[-14.5,-14.5],[14.5,-14.5],[-14.5,14.5],[14.5,14.5]]:[[0,0],[-12,-12],[12,-12],[-12,12],[12,12]];
+  const[ox,oy]=cand.find(([dx,dy])=>put(g.x+dx,g.y+dy))||cand[0];bx=g.x+ox;by=g.y+oy;
+  tip=g.cap?g.l-20:ox||oy?g.l-6:g.l-BR-1.2; // head stops at the captured piece's rim, or at the number
+  bds.push({a,g,bx,by,e:tip-HD})}
+ const bl=b=>`<line x1="${b.g.x0+b.g.ux*3}" y1="${b.g.y0+b.g.uy*3}" x2="${b.g.x0+b.g.ux*b.e}" y2="${b.g.y0+b.g.uy*b.e}" stroke="${ARW.br}" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ahbr)"/>`;
+ const lng=[...bds].sort((p,q)=>q.g.l-p.g.l),dim=bds.some(b=>b.a.dim);
+ s.push(`<g opacity="${dim?.28:.55}">${lng.filter(b=>!b.a.on).map(bl).join('')}</g>`,`<g opacity=".9">${lng.filter(b=>b.a.on).map(bl).join('')}</g>`);
+ for(const a of (o.arrows||[]).filter(a=>!a.n)){const[r0,c0,r1,c1]=a.m,x1=X(c0),y1=Y(r0),dx=X(c1)-x1,dy=Y(r1)-y1,l=Math.hypot(dx,dy)||1,k0=3/l,k=(l-11)/l;
+  s.push(`<line x1="${x1+dx*k0}" y1="${y1+dy*k0}" x2="${x1+dx*k}" y2="${y1+dy*k}" stroke="${ARW[a.k]}" stroke-width="2.8" stroke-linecap="round" opacity=".75" marker-end="url(#ah${a.k})"/>`)}
+ for(const b of bds)s.push(`<g opacity="${b.a.dim?.5:1}"><circle cx="${b.bx}" cy="${b.by}" r="${BR}" fill="${b.a.on?'#1f6b42':'#4f8a69'}" stroke="#fff" stroke-width="1.6"/><text x="${b.bx}" y="${b.by+3.6}" text-anchor="middle" style="font:700 10.5px 'Be Vietnam Pro',sans-serif;fill:#fff">${b.a.n}</text></g>`); // numbers on top of every arrow
  if(o.badge){const{r,c,q}=o.badge,x=X(c)+14.5,y=Y(r)-14.5,g=QB[q];if(g){ // quality of the move just played, on the piece that moved
   const star=[...Array(10)].map((_,j)=>{const t=-Math.PI/2+j*Math.PI/5,rr=j%2?2.3:5.2;return (j?'L':'M')+(x+rr*Math.cos(t)).toFixed(2)+' '+(y+rr*Math.sin(t)).toFixed(2)}).join('')+'z';
   s.push(`<circle cx="${x}" cy="${y}" r="8.6" fill="${g}" stroke="#fff" stroke-width="1.6"/>`+(q==='best'?`<path d="${star}" fill="#fff"/>`:q==='good'?`<path d="M${x-3.6} ${y+.2}L${x-1.1} ${y+2.7}L${x+3.7} ${y-2.4}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
@@ -488,7 +497,8 @@ function bestPv(fen){ // principal line of the chosen source: [best move, the ot
  const e=C.get(fen);if(!e||e.st!=='ok'||!e.list.length)return null;const t=topLines(e)[0];return e.pv&&e.pv.pv[0]===t.u?e.pv.pv:[t.u]}
 function engineArrows(){if(!ARROWS)return[];const pv=bestPv(fenAt(G.cur));if(!pv)return[];
  const out=[];if(pv[1])out.push({m:fromUci(pv[1]),k:'opp'});out.push({m:fromUci(pv[0]),k:'me'});return out}
-function branchArrows(){const N=nodeAt(G.cur);if(N.kids.length<2)return[];return N.kids.map((x,i)=>({m:x.m,k:'br',n:i+1,on:i===(N.sel||0)}))}
+let BHOV=null; // branch row under the pointer: its arrow is drawn strong, the others faded
+function branchArrows(){const N=nodeAt(G.cur);if(N.kids.length<2)return[];const h=BHOV&&BHOV.N===N&&BHOV.i<N.kids.length?BHOV.i:null;return N.kids.map((x,i)=>({m:x.m,k:'br',n:i+1,on:i===(h??(N.sel||0)),dim:h!=null&&i!==h}))}
 const swatch=k=>`<svg class="sw" viewBox="0 0 26 12" aria-hidden="true"><line x1="2" y1="6" x2="16" y2="6" stroke="${ARW[k]}" stroke-width="2.6" stroke-linecap="round"/><path d="M15 1.5L24 6L15 10.5z" fill="${ARW[k]}"/></svg>`;
 function duo(b,red,pv){ // the best move for the side to move and the other side's best answer
  if(!pv||!pv.length)return'';const nm=pvNames(b,red,pv,2);if(!nm.length)return'';const me=red?'Đỏ':'Đen',op=red?'Đen':'Đỏ';
@@ -825,6 +835,11 @@ function next(){
 }
 $('fG').onclick=()=>setFollow('game');$('fB').onclick=()=>setFollow('best');setFollow(FOLLOW);
 $('nF').onclick=()=>go(0);$('nP').onclick=()=>go(G.cur-1);$('nN').onclick=next;$('nL').onclick=()=>go(G.moves.length);
+const bHov=i=>{const N=nodeAt(G.cur);if(i==null?!BHOV:BHOV&&BHOV.N===N&&BHOV.i===i)return;BHOV=i==null?null:{N,i};drawBoard()};
+$('brs').addEventListener('pointerover',e=>{const b=e.target.closest('[data-br]');bHov(b?+b.dataset.br:null)});
+$('brs').addEventListener('pointerleave',()=>bHov(null));
+$('brs').addEventListener('focusin',e=>{const b=e.target.closest('[data-br]');bHov(b?+b.dataset.br:null)});
+$('brs').addEventListener('focusout',()=>bHov(null));
 $('brs').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){delBranch(+d.dataset.del);return}const b=e.target.closest('[data-br]');if(b)pickBranch(+b.dataset.br)});
 $('mvs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i)});
 $('gaSum').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(b)go(+b.dataset.go)});
