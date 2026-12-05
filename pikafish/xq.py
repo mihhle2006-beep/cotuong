@@ -147,3 +147,130 @@ class Engine:
 
     def quit(self):
         self.send('quit')
+
+
+# ---- Legal move generation (same rules as the page's JavaScript) ----
+ORTH = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+HM = [(2, 1, 1, 0), (2, -1, 1, 0), (-2, 1, -1, 0), (-2, -1, -1, 0), (1, 2, 0, 1), (-1, 2, 0, 1), (1, -2, 0, -1), (-1, -2, 0, -1)]
+
+
+def inb(r, c):
+    return 0 <= r < 10 and 0 <= c < 9
+
+
+def pseudo(b, r, c):
+    p = b[r][c]
+    red = is_red(p)
+    t = p.upper()
+    out = []
+    mine = lambda q: q != '.' and is_red(q) == red
+
+    def add(rr, cc):
+        if inb(rr, cc) and not mine(b[rr][cc]):
+            out.append([r, c, rr, cc])
+    if t in 'RC':
+        for dr, dc in ORTH:
+            rr, cc = r + dr, c + dc
+            if t == 'R':
+                while inb(rr, cc):
+                    add(rr, cc)
+                    if b[rr][cc] != '.':
+                        break
+                    rr += dr; cc += dc
+            else:
+                while inb(rr, cc) and b[rr][cc] == '.':
+                    out.append([r, c, rr, cc]); rr += dr; cc += dc
+                rr += dr; cc += dc
+                while inb(rr, cc):
+                    if b[rr][cc] != '.':
+                        if not mine(b[rr][cc]):
+                            out.append([r, c, rr, cc])
+                        break
+                    rr += dr; cc += dc
+    if t == 'H':
+        for dr, dc, lr, lc in HM:
+            if inb(r + dr, c + dc) and b[r + lr][c + lc] == '.':
+                add(r + dr, c + dc)
+    if t == 'E':
+        for dr in (2, -2):
+            for dc in (2, -2):
+                rr, cc = r + dr, c + dc
+                if inb(rr, cc) and (rr >= 5 if red else rr <= 4) and b[r + dr // 2][c + dc // 2] == '.':
+                    add(rr, cc)
+    pal = lambda rr, cc: 3 <= cc <= 5 and (rr >= 7 if red else rr <= 2)
+    if t == 'A':
+        for dr in (1, -1):
+            for dc in (1, -1):
+                if pal(r + dr, c + dc):
+                    add(r + dr, c + dc)
+    if t == 'K':
+        for dr, dc in ORTH:
+            if pal(r + dr, c + dc):
+                add(r + dr, c + dc)
+    if t == 'P':
+        f = -1 if red else 1
+        add(r + f, c)
+        if (r <= 4) if red else (r >= 5):
+            add(r, c + 1); add(r, c - 1)
+    return out
+
+
+def attacked(b, r, c, by_red):
+    R, K, C, H, P = ('R', 'K', 'C', 'H', 'P') if by_red else ('r', 'k', 'c', 'h', 'p')
+    for dr, dc in ORTH:
+        rr, cc, scr = r + dr, c + dc, False
+        while inb(rr, cc):
+            p = b[rr][cc]
+            if p != '.':
+                if not scr:
+                    if p == R or (p == K and dc == 0):
+                        return True
+                    scr = True
+                else:
+                    if p == C:
+                        return True
+                    break
+            rr += dr; cc += dc
+    for dr, dc, lr, lc in HM:
+        hr, hc = r + dr, c + dc
+        if inb(hr, hc) and b[hr][hc] == H and b[hr - lr][hc - lc] == '.':
+            return True
+    if by_red:
+        if inb(r + 1, c) and b[r + 1][c] == P:
+            return True
+        if r <= 4 and any(inb(r, c + d) and b[r][c + d] == P for d in (1, -1)):
+            return True
+    else:
+        if inb(r - 1, c) and b[r - 1][c] == P:
+            return True
+        if r >= 5 and any(inb(r, c + d) and b[r][c + d] == P for d in (1, -1)):
+            return True
+    return False
+
+
+def king(b, red):
+    k = 'K' if red else 'k'
+    for r in range(10):
+        for c in range(9):
+            if b[r][c] == k:
+                return r, c
+
+
+def in_check(b, red):
+    k = king(b, red)
+    return attacked(b, k[0], k[1], not red)
+
+
+def legal_moves(b, red):
+    out = []
+    for r in range(10):
+        for c in range(9):
+            if b[r][c] != '.' and is_red(b[r][c]) == red:
+                for m in pseudo(b, r, c):
+                    if not in_check(apply(b, m), red):
+                        out.append(m)
+    return out
+
+
+def is_legal(b, red, m):
+    return any(x[:4] == list(m[:4]) for x in legal_moves(b, red))
