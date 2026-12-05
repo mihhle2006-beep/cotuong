@@ -125,11 +125,19 @@ main{max-width:1500px;margin:0 auto;padding:16px max(3vw,14px) 28px;display:grid
 .d1 .mv{font-weight:600;font-size:15.5px;line-height:1.35}.d1.r .mv{color:var(--red)}
 .d1:hover{border-color:var(--line2);background:var(--soft)}.d1.none{cursor:default}.d1.none:hover{background:var(--bg);border-color:var(--line)}
 .lt{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:0 0 2px;padding-top:10px;border-top:1px solid var(--line)}
-.ln{display:grid;grid-template-columns:20px 52px minmax(0,1fr);gap:8px;align-items:start;width:100%;text-align:left;font:inherit;background:none;border:0;border-radius:8px;padding:6px 4px;margin:0;cursor:pointer;color:var(--mut)}
+.ln{display:grid;grid-template-columns:54px minmax(0,1fr);gap:8px;align-items:start;width:100%;text-align:left;font:inherit;background:none;border:0;border-radius:8px;padding:6px 4px;margin:0;cursor:pointer;color:var(--mut)}
 .ln:hover{background:var(--soft)}
 .ln .sc{text-align:center;margin-top:1px}
 .nb{width:19px;height:19px;border-radius:50%;background:#3f6f52;color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;margin-top:2px}
-.lth{text-transform:none;letter-spacing:0;font-weight:400}
+.brs{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.brs .bh{font-size:13px;font-weight:600;margin:0 0 6px}.brs .bh span{font-weight:400;color:var(--mut)}
+.bri{display:flex;align-items:center;gap:4px;border-radius:9px}.bri.on{background:var(--soft2)}
+.bri button[data-br]{flex:1;display:flex;align-items:center;gap:8px;background:none;border:0;font:inherit;font-size:14.5px;color:var(--ink);padding:5px 6px;cursor:pointer;text-align:left;border-radius:9px}
+.bri button[data-br]:hover{background:var(--soft)}.bri .r{color:var(--red)}.bri.on .nb{background:#1f6b42}
+.bri small{color:var(--mut);font-size:12.5px}.bri small.g{color:var(--pri);background:var(--soft2);padding:0 7px;border-radius:999px}
+.bri .x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:13px;padding:4px 8px;border-radius:8px}.bri .x:hover{background:var(--badbg);color:var(--bad)}
+.bri span.x{width:29px;pointer-events:none}
+.bn{font-size:10px;font-weight:600;color:#fff;background:#5c8a6e;border-radius:999px;padding:0 4px;margin-left:3px;vertical-align:4px}
 .ln .pv{font-size:13.5px;line-height:1.6}
 .pv .pr{color:#b0463e}.pv .pk{color:var(--ink)}.pv b{font-weight:600}.pv .no{color:var(--mut);font-variant-numeric:tabular-nums}
 .more{background:none;border:0;padding:6px 4px 0;color:var(--pri);font:inherit;font-size:14px;cursor:pointer}.more:hover{text-decoration:underline}
@@ -191,6 +199,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px) 30px;color:var(--m
 <div class="nav"><button id="nF" aria-label="Về đầu ván">|‹</button><button id="nP" aria-label="Lùi một nước">‹</button><button id="nN" class="main" aria-label="Tới một nước">›</button><button id="nL" aria-label="Tới cuối ván">›|</button></div>
 <div class="fol" role="group" aria-label="Nút › và phím mũi tên phải đi theo"><span>Nút › và phím → đi theo</span><span class="sg"><button id="fG">Ván đấu</button><button id="fB">Nước tốt nhất</button></span><span class="note" id="folS" role="status"></span></div>
 <p class="st" id="st" aria-live="polite"></p>
+<div class="brs" id="brs" hidden></div>
 </section>
 
 <section id="right" aria-label="Máy phân tích">
@@ -306,31 +315,50 @@ function parseFen(str){
 const STARTFEN=toFen(START.map(r=>[...r]),true);
 
 /* ---------- game state ---------- */
-const G={start:START.map(r=>[...r]),startRed:true,moves:[],cur:0,flip:false};
+// The game is a tree: every position keeps each move tried from it (kids, numbered in the order tried;
+// kid 1 of the first line is the game itself) and which one is being followed (sel). G.moves is the line on view.
+const G={start:START.map(r=>[...r]),startRed:true,moves:[],cur:0,flip:false,root:{kids:[],sel:0}};
 let P=[],RT=[];
 function rebuild(){P=[G.start];RT=[G.startRed];for(const x of G.moves){P.push(apply(P[P.length-1],x.m));RT.push(!RT[RT.length-1])}}
 const fenAt=i=>toFen(P[i],RT[i]);
 function mkMove(b,m){return{m,u:toUci(m),vn:nameVN(b,m),wx:nameWX(b,m)}}
+function mkNode(b,m,par){return{...mkMove(b,m),kids:[],sel:0,par}}
+const nodeAt=i=>i===0?G.root:G.moves[i-1];
+function lineOf(){const out=[];let n=G.root;while(n.kids.length){n=n.kids[Math.min(n.sel||0,n.kids.length-1)];out.push(n)}return out}
+function relink(){G.moves=lineOf();rebuild()}
+const onMain=n=>{for(;n.par;n=n.par)if(n.par.kids[0]!==n)return false;return true};
+const sizeOf=n=>{let k=1;for(;n.kids.length;n=n.kids[n.sel||0])k++;return k}; // moves in a branch, along its followed line
+function treeJson(n){return{u:n.u,s:n.sel||0,k:n.kids.map(treeJson)}}
+function treeLoad(par,j,b,red){ // rebuild saved branches, keeping only legal moves
+ for(const c of j.k||[]){if(!/^[a-i]\d[a-i]\d$/.test(c.u))continue;const m=fromUci(c.u);
+  if(b[m[0]][m[1]]==='.'||isR(b[m[0]][m[1]])!==red||!legalFrom(b,m[0],m[1]).some(x=>x[2]===m[2]&&x[3]===m[3])||par.kids.some(x=>x.u===c.u))continue;
+  const nd=mkNode(b,m,par);par.kids.push(nd);treeLoad(nd,c,apply(b,m),!red)}
+ par.sel=Math.min(j.s||0,Math.max(0,par.kids.length-1));
+}
+function loadTree(fen,t,cur){const f=parseFen(fen)||parseFen(STARTFEN);G.start=f.b;G.startRed=f.red;G.root={kids:[],sel:0};treeLoad(G.root,t,f.b,f.red);relink();G.cur=Math.max(0,Math.min(G.moves.length,cur??G.moves.length))}
 function save(){
  const fen=toFen(G.start,G.startRed),mv=G.moves.map(x=>x.u).join(',');
- store.set('pt-game',JSON.stringify({f:fen,m:mv,c:G.cur}));
+ store.set('pt-game',JSON.stringify({f:fen,m:mv,c:G.cur,t:treeJson(G.root)}));
  const h=(fen!==STARTFEN?'f='+encodeURIComponent(fen).replace(/%2F/g,'/').replace(/%20/g,'_')+'&':'')+'m='+mv;
  try{history.replaceState(null,'','#'+h)}catch(e){}
 }
 function loadFrom(fen,uciList,cur){
- BACK=null;const f=parseFen(fen)||parseFen(STARTFEN);G.start=f.b;G.startRed=f.red;G.moves=[];
- let b=f.b,red=f.red;
+ const f=parseFen(fen)||parseFen(STARTFEN);G.start=f.b;G.startRed=f.red;G.root={kids:[],sel:0};
+ let b=f.b,red=f.red,n=G.root;
  for(const u of uciList){if(!/^[a-i]\d[a-i]\d$/.test(u))break;const m=fromUci(u);if(b[m[0]][m[1]]==='.'||isR(b[m[0]][m[1]])!==red||!legalFrom(b,m[0],m[1]).some(x=>x[2]===m[2]&&x[3]===m[3]))break;
-  G.moves.push(mkMove(b,m));b=apply(b,m);red=!red}
- rebuild();G.cur=Math.max(0,Math.min(G.moves.length,cur??G.moves.length));
+  const nd=mkNode(b,m,n);n.kids.push(nd);n=nd;b=apply(b,m);red=!red}
+ relink();G.cur=Math.max(0,Math.min(G.moves.length,cur??G.moves.length));
 }
 let RUN=false,RUN_NOTE='';
 function init(){
  const h=new URLSearchParams(location.hash.slice(1));
  if(h.has('t')){const r=parseGame(h.get('t'));loadFrom(toFen(r.start.b,r.start.red),r.moves.map(toUci));
   RUN_NOTE=`Đã nhận ván ${r.moves.length} nước.`+(r.err?' '+r.err:'');if(h.get('run')==='1'&&r.moves.length){try{sessionStorage.setItem('pt-run','1')}catch(e){}}return}
- if(h.has('m')||h.has('f')){loadFrom((h.get('f')||STARTFEN).replace(/_/g,' '),(h.get('m')||'').split(',').filter(Boolean));return}
- try{const s=JSON.parse(store.get('pt-game','null'));if(s){loadFrom(s.f,(s.m||'').split(',').filter(Boolean),s.c);return}}catch(e){}
+ let s=null;try{s=JSON.parse(store.get('pt-game','null'))}catch(e){}
+ if(h.has('m')||h.has('f')){const f=(h.get('f')||STARTFEN).replace(/_/g,' '),mv=h.get('m')||'';
+  if(s&&s.t&&s.f===f&&s.m===mv){loadTree(s.f,s.t,s.c);return} // same line as the saved game: keep its branches
+  loadFrom(f,mv.split(',').filter(Boolean));return}
+ if(s){if(s.t)loadTree(s.f,s.t,s.c);else loadFrom(s.f,(s.m||'').split(',').filter(Boolean),s.c);return}
  loadFrom(STARTFEN,[]);
 }
 
@@ -413,7 +441,7 @@ function piece(x,y,ch,s){
  if(LBL==='han')s.push(`<text x="${x}" y="${y+7.5}" text-anchor="middle" style="font:700 21px 'Noto Serif SC','Songti SC','PingFang SC',serif;fill:${ink}">${HAN[ch]}</text>`);
  else{const w=VN[ch.toUpperCase()],long=w.length>=4,fs=long?13.5:15;s.push(`<text x="${x}" y="${y+fs/2.8}" text-anchor="middle"${long?' textLength="28" lengthAdjust="spacingAndGlyphs"':''} style="font:700 ${fs}px 'Be Vietnam Pro',sans-serif;fill:${ink}">${w}</text>`)}
 }
-const ARW={me:'#2b8f55',opp:'#e2566b'},LM='#d99a1e'; // arrows: numbered choices for the side to move (green), the other side's answer to choice 1 (pink); last move (gold)
+const ARW={me:'#2f7fd6',opp:'#e2566b',br:'#2b8f55'},LM='#d99a1e'; // arrows: engine's best move (blue), the other side's answer (pink), numbered branches tried here (green); last move (gold)
 const QB={best:'#1f9d55',good:'#5bb283',inacc:'#e0a21b',mist:'#e8590c',blun:'#c62828'}; // move-quality badge colours
 function draw(svg,pos,o={}){
  const F=!!o.flip,X=c=>M+(F?8-c:c)*Q,Y=r=>T+(F?9-r:r)*Q,LN='#7fa28d',s=[];
@@ -434,10 +462,11 @@ function draw(svg,pos,o={}){
  if(o.check)s.push(`<circle cx="${X(o.check[1])}" cy="${Y(o.check[0])}" r="21" fill="none" stroke="#d6453b" stroke-width="2.6"/>`);
  if(o.sel)s.push(`<circle cx="${X(o.sel[1])}" cy="${Y(o.sel[0])}" r="21" fill="none" stroke="#1f8a55" stroke-width="2.6"/>`);
  for(const m of o.dots||[]){const[r,c]=[m[2],m[3]];if(pos[r][c]==='.')s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="5.5" fill="#1f8a55" opacity=".7"/>`);else s.push(`<circle cx="${X(c)}" cy="${Y(r)}" r="21" fill="none" stroke="#1f8a55" stroke-width="2.4" stroke-dasharray="5 3"/>`)}
- for(const a of o.arrows||[]){const[r0,c0,r1,c1]=a.m,x1=X(c0),y1=Y(r0),dx=X(c1)-x1,dy=Y(r1)-y1,l=Math.hypot(dx,dy)||1,k0=3/l,k=(l-11)/l,op=a.n>1?.6:.75;
-  s.push(`<line x1="${x1+dx*k0}" y1="${y1+dy*k0}" x2="${x1+dx*k}" y2="${y1+dy*k}" stroke="${ARW[a.k]}" stroke-width="${a.n>1?2.5:2.8}" stroke-linecap="round" opacity="${op}" marker-end="url(#ah${a.k})"/>`);
-  if(a.n){const bx=x1+dx*.5,by=y1+dy*.5; // choice number in the middle of the arrow
-   s.push(`<circle cx="${bx}" cy="${by}" r="7.6" fill="#3f6f52" stroke="#fff" stroke-width="1.4" opacity=".95"/><text x="${bx}" y="${by+3.4}" text-anchor="middle" style="font:600 10px 'Be Vietnam Pro',sans-serif;fill:#fff">${a.n}</text>`)}}
+ const nbs=[];
+ for(const a of o.arrows||[]){const[r0,c0,r1,c1]=a.m,x1=X(c0),y1=Y(r0),dx=X(c1)-x1,dy=Y(r1)-y1,l=Math.hypot(dx,dy)||1,k0=3/l,k=(l-11)/l,br=a.k==='br';
+  s.push(`<line x1="${x1+dx*k0}" y1="${y1+dy*k0}" x2="${x1+dx*k}" y2="${y1+dy*k}" stroke="${ARW[a.k]}" stroke-width="${br?2.6:2.8}" stroke-linecap="round" opacity="${br&&!a.on?.55:.75}" marker-end="url(#ah${a.k})"/>`);
+  if(a.n)nbs.push(`<circle cx="${x1+dx*.5}" cy="${y1+dy*.5}" r="7.6" fill="${a.on?'#1f6b42':'#5c8a6e'}" stroke="#fff" stroke-width="1.4"/><text x="${x1+dx*.5}" y="${y1+dy*.5+3.4}" text-anchor="middle" style="font:600 10px 'Be Vietnam Pro',sans-serif;fill:#fff">${a.n}</text>`)}
+ s.push(...nbs); // branch numbers on top of every arrow
  if(o.badge){const{r,c,q}=o.badge,x=X(c)+14.5,y=Y(r)-14.5,g=QB[q];if(g){ // quality of the move just played, on the piece that moved
   const star=[...Array(10)].map((_,j)=>{const t=-Math.PI/2+j*Math.PI/5,rr=j%2?2.3:5.2;return (j?'L':'M')+(x+rr*Math.cos(t)).toFixed(2)+' '+(y+rr*Math.sin(t)).toFixed(2)}).join('')+'z';
   s.push(`<circle cx="${x}" cy="${y}" r="8.6" fill="${g}" stroke="#fff" stroke-width="1.6"/>`+(q==='best'?`<path d="${star}" fill="#fff"/>`:q==='good'?`<path d="M${x-3.6} ${y+.2}L${x-1.1} ${y+2.7}L${x+3.7} ${y-2.4}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
@@ -457,12 +486,9 @@ function pvHtml(i,names){ // names start at ply i (position index); red moves ti
 function bestPv(fen){ // principal line of the chosen source: [best move, the other side's best answer, ...]
  const v=SRC==='pf'&&EV.get(fen);if(v&&v.lines.length)return v.lines[0].pv&&v.lines[0].pv.length?v.lines[0].pv:[v.lines[0].u];
  const e=C.get(fen);if(!e||e.st!=='ok'||!e.list.length)return null;const t=topLines(e)[0];return e.pv&&e.pv.pv[0]===t.u?e.pv.pv:[t.u]}
-function choices(fen){ // the moves of the main lines, best first: up to 3
- const v=SRC==='pf'&&EV.get(fen);if(v&&v.lines.length)return v.lines.slice(0,3).map(x=>x.u);return topLines(C.get(fen)).map(x=>x.u)}
-function engineArrows(){if(!ARROWS)return[];const fen=fenAt(G.cur),pv=bestPv(fen);if(!pv)return[];
- const ch=choices(fen);if(!ch.length||ch[0]!==pv[0])ch.unshift(pv[0]);
- const out=ch.slice(0,3).map((u,i)=>({m:fromUci(u),k:'me',n:i+1})).reverse(); // choice 1 drawn last, on top
- if(pv[1])out.unshift({m:fromUci(pv[1]),k:'opp'});return out}
+function engineArrows(){if(!ARROWS)return[];const pv=bestPv(fenAt(G.cur));if(!pv)return[];
+ const out=[];if(pv[1])out.push({m:fromUci(pv[1]),k:'opp'});out.push({m:fromUci(pv[0]),k:'me'});return out}
+function branchArrows(){const N=nodeAt(G.cur);if(N.kids.length<2)return[];return N.kids.map((x,i)=>({m:x.m,k:'br',n:i+1,on:i===(N.sel||0)}))}
 const swatch=k=>`<svg class="sw" viewBox="0 0 26 12" aria-hidden="true"><line x1="2" y1="6" x2="16" y2="6" stroke="${ARW[k]}" stroke-width="2.6" stroke-linecap="round"/><path d="M15 1.5L24 6L15 10.5z" fill="${ARW[k]}"/></svg>`;
 function duo(b,red,pv){ // the best move for the side to move and the other side's best answer
  if(!pv||!pv.length)return'';const nm=pvNames(b,red,pv,2);if(!nm.length)return'';const me=red?'Đỏ':'Đen',op=red?'Đen':'Đỏ';
@@ -471,12 +497,12 @@ function duo(b,red,pv){ // the best move for the side to move and the other side
         :`<div class="d1 none">${swatch('opp')}<span class="who">${op} đáp tốt nhất</span><span class="mv ld">…</span></div>`)+'</div>'}
 function evalHead(v){return `<div class="eh"><span class="big ${scCls(v)}">${scTxt(v)}</span><span class="w"><b>${scWord(v)}</b><small>theo phía Đỏ · đơn vị: tốt</small></span></div>`}
 function lineRows(i,b,red,toRed,lines){ // lines: [{u, s from the side to move, pv or null while loading}]
- return '<div class="lt">Các hướng chính <span class="lth">(số trên mũi tên)</span></div>'+lines.map((x,k)=>{const vv=toRed(x.s);
-  return `<button class="ln" data-play="${x.u}"><span class="nb">${k+1}</span><span class="sc ${scCls(vv)}">${scShort(vv)}</span><span class="pv">${pvHtml(i,pvNames(b,red,x.pv||[x.u],10))}${x.pv?'':'<span class="ld">…</span>'}</span></button>`}).join('')}
+ return '<div class="lt">Các hướng chính</div>'+lines.map(x=>{const vv=toRed(x.s);
+  return `<button class="ln" data-play="${x.u}"><span class="sc ${scCls(vv)}">${scShort(vv)}</span><span class="pv">${pvHtml(i,pvNames(b,red,x.pv||[x.u],10))}${x.pv?'':'<span class="ld">…</span>'}</span></button>`}).join('')}
 function drawBoard(){
  const b=P[G.cur],red=RT[G.cur],k=inCheck(b,red)?kingAt(b,red):null;
  const lm=G.cur>0?G.moves[G.cur-1].m:null,me=lm&&moveEval(G.cur-1);
- draw($('bd'),b,{flip:G.flip,last:lm,sel:SEL,dots:DOTS,check:k,arrows:engineArrows(),badge:me&&me.q!=='unk'?{r:lm[2],c:lm[3],q:me.q}:null});
+ draw($('bd'),b,{flip:G.flip,last:lm,sel:SEL,dots:DOTS,check:k,arrows:[...branchArrows(),...engineArrows()],badge:me&&me.q!=='unk'?{r:lm[2],c:lm[3],q:me.q}:null});
  $('eb').classList.toggle('flip',G.flip);
 }
 function renderStatus(){
@@ -485,13 +511,19 @@ function renderStatus(){
   const me=moveEval(i-1);if(me)t+=` <span class="pill p-${me.q}">${QUAL[me.q]}</span>`+(me.q!=='best'&&me.q!=='unk'?` · máy chọn ${esc(mvName(P[i-1],fromUci(me.best.u)))}`:'')}
  if(terminal(b,red))t+=`<br>${red?'Đỏ':'Đen'} ${inCheck(b,red)?'bị chiếu bí':'hết nước đi'}: <b>${red?'Đen':'Đỏ'} thắng</b>.`;
  else t+=`<br>Đến lượt <b>${red?'Đỏ':'Đen'}</b>${inCheck(b,red)?' (đang bị chiếu)':''}. Bấm quân để đi tiếp.`;
- if(BACK)t+=`<br>Đang đi thử nhánh khác. <button class="bk" data-back>Quay lại ván gốc (${BACK.moves.length} nước)</button>`;
- $('st').innerHTML=t;const bk=$('st').querySelector('[data-back]');if(bk)bk.onclick=restore;
+ const j=branchAt();if(j>=0){const{n:no,red:r}=plyNo(j);t+=`<br>Đang xem nhánh rẽ ở nước ${no} của ${r?'Đỏ':'Đen'}. <button class="bk" data-back>Về ván gốc</button>`}
+ $('st').innerHTML=t;const bk=$('st').querySelector('[data-back]');if(bk)bk.onclick=toMain;renderBranches();
+}
+function renderBranches(){ // the moves tried from this position, numbered like the green arrows
+ const N=nodeAt(G.cur),el=$('brs');if(N.kids.length<2){el.hidden=true;el.innerHTML='';return}
+ const main=onMain(N),red=RT[G.cur];el.hidden=false;
+ el.innerHTML=`<div class="bh">Các nhánh từ thế này <span>· số trên mũi tên xanh lá · bấm để xem</span></div>`+N.kids.map((k,i)=>`<div class="bri${i===(N.sel||0)?' on':''}"><button data-br="${i}"><span class="nb">${i+1}</span><span class="${red?'r':''}">${esc(NOT==='wx'?k.wx:k.vn)}</span>${i===0&&main?'<small class="g">ván gốc</small>':''}<small>${sizeOf(k)} nước</small></button>${i===0&&main?'<span class="x"></span>':`<button class="x" data-del="${i}" aria-label="Xóa nhánh ${i+1}" title="Xóa nhánh này">✕</button>`}</div>`).join('');
 }
 function renderMoves(){
  const n=G.moves.length;let h='';$('mcount').textContent=n?`${n} nước`:'';
  const cell=i=>{if(i<0)return '<span></span>';if(i>=n)return '<span></span>';const x=G.moves[i],me=moveEval(i),r=plyNo(i).red;
-  return `<button data-i="${i+1}" class="${G.cur===i+1?'on':''}" aria-label="${esc(x.vn)}${me?', '+QUAL[me.q]:''}"><span class="${r?'r':''}">${esc(NOT==='wx'?x.wx:x.vn)}</span>${me?`<span class="dot q-${me.q}" title="${QUAL[me.q]}"></span>`:''}</button>`};
+  const nb=x.par.kids.length>1?`<sup class="bn" title="Nhánh ${x.par.kids.indexOf(x)+1}/${x.par.kids.length}">${x.par.kids.indexOf(x)+1}</sup>`:'';
+  return `<button data-i="${i+1}" class="${G.cur===i+1?'on':''}" aria-label="${esc(x.vn)}${me?', '+QUAL[me.q]:''}"><span class="${r?'r':''}">${esc(NOT==='wx'?x.wx:x.vn)}${nb}</span>${me?`<span class="dot q-${me.q}" title="${QUAL[me.q]}"></span>`:''}</button>`};
  const off=G.startRed?0:1;
  for(let k=0;k<n+off;k+=2){const a=k-off,b=k+1-off;h+=`<span class="n">${k/2+1}.</span>`+(a<0?'<span class="n" style="text-align:left">…</span>':cell(a))+cell(b)}
  $('mvs').innerHTML=h||'<p class="note" style="grid-column:1/-1;margin:0">Chưa có nước nào. Bấm quân trên bàn để đi, hoặc bấm "Nhập ván" để dán một ván.</p>';
@@ -656,12 +688,17 @@ function pfLive(){
  if(PF.job&&PF.job.fen===fen&&PF.job.depth===want)return;
  pfSearch(fen,{mpv:3,depth:want},()=>{if(fenAt(G.cur)===fen)soon()}).then(j=>{if(!j.cancel&&fenAt(G.cur)===fen){render()}});
 }
-let BACK=null; // the game as it was before trying another line from the middle of it
-function play(m){
- const b=P[G.cur],u=toUci(m);
- if(G.cur<G.moves.length){if(G.moves[G.cur].u===u){go(G.cur+1);return}if(!BACK)BACK={moves:G.moves.slice(),cur:G.cur};G.moves=G.moves.slice(0,G.cur)}
- G.moves.push(mkMove(b,m));rebuild();go(G.cur+1);
+function play(m){ // a move already tried here is followed again; a new one becomes the next numbered branch
+ const N=nodeAt(G.cur),u=toUci(m);let k=N.kids.findIndex(x=>x.u===u);
+ if(k<0){N.kids.push(mkNode(P[G.cur],m,N));k=N.kids.length-1}
+ N.sel=k;relink();go(G.cur+1);
 }
+function pickBranch(k){const N=nodeAt(G.cur);if(!N.kids[k])return;N.sel=k;relink();go(G.cur+1)}
+function delBranch(k){const N=nodeAt(G.cur),x=N.kids[k];if(!x||(k===0&&onMain(N)))return; // the game itself is never deleted here
+ const n=sizeOf(x);
+ if(n>1&&!confirm(`Xóa nhánh ${k+1} (${n} nước)?`))return;N.kids.splice(k,1);if((N.sel||0)>=N.kids.length||(N.sel||0)>k)N.sel=Math.max(0,(N.sel||0)-1);relink();go(G.cur)}
+function branchAt(){for(let i=0;i<G.moves.length;i++)if(G.moves[i].par.kids[0]!==G.moves[i])return i;return -1} // where the line on view leaves the game
+function toMain(){const j=branchAt();for(let n=G.root;n.kids.length;n=n.kids[0])n.sel=0;relink();go(j<0?G.cur:j)}
 
 /* ---------- whole-game analysis ---------- */
 let gaRun=0;
@@ -757,7 +794,7 @@ function flashXq(){const x=$('xq');x.classList.add('hi');x.scrollIntoView({block
 function doImport(){
  const txt=$('tImp').value,r=parseGame(txt),link=/https?:\/\//i.test(txt);
  if(!r.moves.length){$('eImp').textContent=link?LINKMSG:r.err||'Chưa có nước nào để nhập.';if(link)flashXq();return}
- loadFrom(toFen(r.start.b,r.start.red),[]);let b=G.start;for(const m of r.moves){G.moves.push(mkMove(b,m));b=apply(b,m)}rebuild();
+ loadFrom(toFen(r.start.b,r.start.red),r.moves.map(toUci));
  $('eImp').textContent=r.err?r.err+' Bấm Hủy để xem phần đã nhập.':'';if(!r.err)$('dImp').close();
  go(G.moves.length);
 }
@@ -788,9 +825,9 @@ function next(){
 }
 $('fG').onclick=()=>setFollow('game');$('fB').onclick=()=>setFollow('best');setFollow(FOLLOW);
 $('nF').onclick=()=>go(0);$('nP').onclick=()=>go(G.cur-1);$('nN').onclick=next;$('nL').onclick=()=>go(G.moves.length);
+$('brs').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){delBranch(+d.dataset.del);return}const b=e.target.closest('[data-br]');if(b)pickBranch(+b.dataset.br)});
 $('mvs').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i)});
 $('gaSum').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(b)go(+b.dataset.go)});
-function restore(){if(!BACK)return;G.moves=BACK.moves;const c=BACK.cur;BACK=null;rebuild();go(c)}
 const playUci=u=>{const m=fromUci(u),b=P[G.cur];if(b[m[0]][m[1]]!=='.'&&legalFrom(b,m[0],m[1]).some(x=>x[2]===m[2]&&x[3]===m[3]))play(m)};
 $('eng').addEventListener('click',e=>{
  const q=e.target.closest('[data-seq]');if(q){for(const u of q.dataset.seq.split(' '))playUci(u);return}
@@ -801,7 +838,7 @@ $('cds').addEventListener('click',e=>{if(e.target.closest('[data-more]')){CDB_AL
 $('gr').addEventListener('click',e=>{const p=$('gr').createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform($('gr').getScreenCTM().inverse());const n=G.moves.length;if(n)go(Math.round((q.x-26)/(268)*n))});
 $('bNew').onclick=()=>{if(G.moves.length&&!confirm('Bắt đầu ván mới? Ván đang xem sẽ bị xóa (link cũ vẫn mở lại được).'))return;loadFrom(STARTFEN,[]);go(0)};
 $('bFlip').onclick=()=>{G.flip=!G.flip;store.set('pt-flip',G.flip?'1':'');render()};
-$('bUndo').onclick=()=>{if(!G.moves.length)return;G.moves.pop();rebuild();go(Math.min(G.cur,G.moves.length))};
+$('bUndo').onclick=()=>{if(!G.moves.length)return;const x=G.moves[G.moves.length-1],par=x.par;par.kids.splice(par.kids.indexOf(x),1);par.sel=0;relink();go(Math.min(G.cur,G.moves.length))};
 $('bImp').onclick=()=>{$('eImp').textContent='';$('bmS').textContent='';$('dImp').showModal();$('tImp').focus()};
 function bookmarklet(){ // runs on the game page the user has open: reads the move list shown there, opens this page with it
  const P='车車俥马馬傌相象仕士帅帥将將炮砲包兵卒',N='一二三四五六七八九1-9１-９',url=location.href.split('#')[0].split('?')[0];
@@ -840,7 +877,7 @@ window.addEventListener('hashchange',()=>{const h=new URLSearchParams(location.h
 G.flip=store.get('pt-flip','')==='1';ARROWS=store.get('pt-arw','1')==='1';$('arw').checked=ARROWS;
 $('lh').setAttribute('aria-pressed',LBL==='han');$('lv').setAttribute('aria-pressed',LBL==='vn');$('nv').setAttribute('aria-pressed',NOT==='vn');$('nw').setAttribute('aria-pressed',NOT==='wx');
 init();try{RUN=sessionStorage.getItem('pt-run')==='1'}catch(e){}save();render();wantEngine();if(SRC==='pf')pfStart();if(RUN_NOTE)$('gaSt').textContent=RUN_NOTE;
-window.__pt={G,C,EV,PF,parseGame,nameVN,nameWX,toFen,P:()=>P};
+window.__pt={G,C,EV,PF,parseGame,nameVN,nameWX,toFen,P:()=>P,RT:()=>RT,play,go,allLegal};
 }
 </script>
 <script>
