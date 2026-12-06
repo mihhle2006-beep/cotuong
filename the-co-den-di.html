@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phân tích thế cờ – Đen đi</title>
+<style>
+:root{--pri:#1f7a4d;--soft:#e7f3ec;--ink:#1d2a22;--mut:#5f6f66;--line:#d7e3dc;--red:#c0392b;--blk:#222}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#f6faf7}
+header{background:var(--pri);color:#fff;padding:14px 18px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;opacity:.9;font-size:14px}
+main{max-width:1060px;margin:0 auto;padding:14px;display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+svg{width:100%;display:block;touch-action:manipulation}
+.nav{display:flex;gap:6px;justify-content:center;margin-top:8px;flex-wrap:wrap}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;min-height:38px;padding:4px 12px;cursor:pointer;color:var(--ink)}
+button.on{border-color:var(--pri);background:var(--soft);color:var(--pri);font-weight:600}
+button:disabled{opacity:.4;cursor:default}
+h2{font-size:16px;margin:0 0 8px}
+.ev{font-size:22px;font-weight:700}.ev small{font-size:13px;font-weight:400;color:var(--mut)}
+.cand{display:flex;flex-direction:column;gap:6px;margin:6px 0 4px}
+.cand button{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:8px}
+.cand b{font-weight:600}.cand span{color:var(--mut);font-size:13px;white-space:nowrap}
+.mv{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.mv button{min-height:32px;padding:2px 8px;font-size:14px}
+.mv .r{color:var(--red)}.mv .b{color:var(--blk)}
+.mv button.cur{background:var(--soft);border-color:var(--pri)}
+.say{margin:10px 0 0;padding:10px 12px;background:var(--soft);border-radius:10px;min-height:2.6em}
+ul{margin:6px 0 0;padding-left:20px}li{margin:4px 0}
+.mut{color:var(--mut);font-size:13px}a{color:var(--pri)}
+</style></head><body>
+<header><h1>Thế cờ của bạn – đến lượt Đen</h1><p>Đỏ vừa đi Tướng 4 bình 5 (né chiếu của xe đen). Máy Pikafish, độ sâu 26.</p></header>
+<main>
+<div class="card"><svg id="bd" viewBox="0 0 380 434" role="img" aria-label="Bàn cờ"></svg>
+<div class="nav"><button id="b0">|‹</button><button id="bp">‹ Lùi</button><button id="bn">Tới ›</button><button id="bf">Lật bàn</button></div>
+<div class="say" id="say"></div></div>
+<div>
+<div class="card"><h2>Đánh giá</h2><div class="ev" id="ev"></div>
+<p style="margin:6px 0 0">Đen đang thiếu <b>một mã và hai tốt</b>. Nếu Đỏ đi chuẩn thì Đen rất khó giữ, nên mục tiêu là làm xe và pháo hoạt động hết cỡ, bắt tốt khi Đỏ sơ hở.</p></div>
+<div class="card" style="margin-top:12px"><h2>Nước cho Đen (bấm để xem mũi tên và biến)</h2><div class="cand" id="cand"></div>
+<div class="mut">Điểm tính theo phía Đỏ: +5,0 nghĩa là Đỏ hơn khoảng 5 tốt.</div>
+<div class="mv" id="mv"></div></div>
+<div class="card" style="margin-top:12px"><h2>Cần nhớ ở thế này</h2><ul>
+<li><b>Đỏ đang dọa Xe 9 bình 7</b>: xe đỏ sang cột 7 là bắt pháo đen, vì pháo đang đứng một mình trên cột đó, không quân nào giữ. Mỗi nước đều phải tính đến chuyện này.</li>
+<li><b>Vì sao Xe 6 tiến 3</b>: xe xuống hàng tốt của Đỏ, nhắm cùng lúc tốt giữa và tốt cột 1 của Đỏ. Cả hai chỉ có một con mã giữ, nên mã đỏ bị trói: mã mà rời chỗ là mất tốt. Ô xe đứng không quân đỏ nào ăn được.</li>
+<li>Đừng đổi xe: còn ít quân thì Đỏ hơn mã càng dễ thắng. Giữ xe và pháo trên bàn để còn cơ hội đánh tướng đỏ.</li>
+</ul>
+<p class="mut" style="margin:10px 0 0">Muốn máy chạy tiếp từ thế này: <a id="lk" target="_blank" rel="noopener">mở trong trang Phân tích</a>.</p></div>
+</div>
+</main>
+<script>
+const D={"fen": "4kab2/4a4/2c1b4/5rp2/p8/4C1P2/P3P3P/R3B1N2/4A4/2BAK4 b", "red": [{"s": -513, "mv": [{"u": "f6f3", "n": "Xe 6 tiến 3", "f": "4kab2/4a4/2c1b4/6p2/p8/4C1P2/P3Pr2P/R3B1N2/4A4/2BAK4 w"}, {"u": "e1f0", "n": "Sĩ 5 thoái 4", "f": "4kab2/4a4/2c1b4/6p2/p8/4C1P2/P3Pr2P/R3B1N2/9/2BAKA3 b"}, {"u": "e9d9", "n": "Tướng 5 bình 4", "f": "3k1ab2/4a4/2c1b4/6p2/p8/4C1P2/P3Pr2P/R3B1N2/9/2BAKA3 w"}, {"u": "a2d2", "n": "Xe 9 bình 6", "f": "3k1ab2/4a4/2c1b4/6p2/p8/4C1P2/P3Pr2P/3RB1N2/9/2BAKA3 b"}, {"u": "c7d7", "n": "Pháo 3 bình 4", "f": "3k1ab2/4a4/3cb4/6p2/p8/4C1P2/P3Pr2P/3RB1N2/9/2BAKA3 w"}, {"u": "d2d3", "n": "Xe 6 tiến 1", "f": "3k1ab2/4a4/3cb4/6p2/p8/4C1P2/P2RPr2P/4B1N2/9/2BAKA3 b"}, {"u": "f3g3", "n": "Xe 6 bình 7", "f": "3k1ab2/4a4/3cb4/6p2/p8/4C1P2/P2RP1r1P/4B1N2/9/2BAKA3 w"}, {"u": "g2e1", "n": "Mã 3 thoái 5", "f": "3k1ab2/4a4/3cb4/6p2/p8/4C1P2/P2RP1r1P/4B4/4N4/2BAKA3 b"}, {"u": "g3i3", "n": "Xe 7 bình 9", "f": "3k1ab2/4a4/3cb4/6p2/p8/4C1P2/P2RP3r/4B4/4N4/2BAKA3 w"}, {"u": "e1c2", "n": "Mã 5 tiến 7", "f": "3k1ab2/4a4/3cb4/6p2/p8/4C1P2/P2RP3r/2N1B4/9/2BAKA3 b"}, {"u": "i3i1", "n": "Xe 9 tiến 2", "f": "3k1ab2/4a4/3cb4/6p2/p8/4C1P2/P2RP4/2N1B4/8r/2BAKA3 w"}, {"u": "d3d6", "n": "Xe 6 tiến 3", "f": "3k1ab2/4a4/3cb4/3R2p2/p8/4C1P2/P3P4/2N1B4/8r/2BAKA3 b"}]}, {"s": -523, "mv": [{"u": "g6g5", "n": "Tốt 7 tiến 1", "f": "4kab2/4a4/2c1b4/5r3/p5p2/4C1P2/P3P3P/R3B1N2/4A4/2BAK4 w"}, {"u": "a2c2", "n": "Xe 9 bình 7", "f": "4kab2/4a4/2c1b4/5r3/p5p2/4C1P2/P3P3P/2R1B1N2/4A4/2BAK4 b"}, {"u": "c7d7", "n": "Pháo 3 bình 4", "f": "4kab2/4a4/3cb4/5r3/p5p2/4C1P2/P3P3P/2R1B1N2/4A4/2BAK4 w"}, {"u": "g4g5", "n": "Tốt 3 tiến 1", "f": "4kab2/4a4/3cb4/5r3/p5P2/4C4/P3P3P/2R1B1N2/4A4/2BAK4 b"}, {"u": "f6f3", "n": "Xe 6 tiến 3", "f": "4kab2/4a4/3cb4/9/p5P2/4C4/P3Pr2P/2R1B1N2/4A4/2BAK4 w"}, {"u": "e2g0", "n": "Tượng 5 thoái 3", "f": "4kab2/4a4/3cb4/9/p5P2/4C4/P3Pr2P/2R3N2/4A4/2BAK1B2 b"}, {"u": "e9d9", "n": "Tướng 5 bình 4", "f": "3k1ab2/4a4/3cb4/9/p5P2/4C4/P3Pr2P/2R3N2/4A4/2BAK1B2 w"}, {"u": "g5g6", "n": "Tốt 3 tiến 1", "f": "3k1ab2/4a4/3cb4/6P2/p8/4C4/P3Pr2P/2R3N2/4A4/2BAK1B2 b"}, {"u": "d7d5", "n": "Pháo 4 tiến 2", "f": "3k1ab2/4a4/4b4/6P2/p2c5/4C4/P3Pr2P/2R3N2/4A4/2BAK1B2 w"}, {"u": "c2d2", "n": "Xe 7 bình 6", "f": "3k1ab2/4a4/4b4/6P2/p2c5/4C4/P3Pr2P/3R2N2/4A4/2BAK1B2 b"}, {"u": "d5d8", "n": "Pháo 4 thoái 3", "f": "3k1ab2/3ca4/4b4/6P2/p8/4C4/P3Pr2P/3R2N2/4A4/2BAK1B2 w"}, {"u": "d2b2", "n": "Xe 6 bình 8", "f": "3k1ab2/3ca4/4b4/6P2/p8/4C4/P3Pr2P/1R4N2/4A4/2BAK1B2 b"}]}, {"s": -541, "mv": [{"u": "c7d7", "n": "Pháo 3 bình 4", "f": "4kab2/4a4/3cb4/5rp2/p8/4C1P2/P3P3P/R3B1N2/4A4/2BAK4 w"}, {"u": "a2d2", "n": "Xe 9 bình 6", "f": "4kab2/4a4/3cb4/5rp2/p8/4C1P2/P3P3P/3RB1N2/4A4/2BAK4 b"}, {"u": "d7a7", "n": "Pháo 4 bình 1", "f": "4kab2/4a4/c3b4/5rp2/p8/4C1P2/P3P3P/3RB1N2/4A4/2BAK4 w"}, {"u": "d2b2", "n": "Xe 6 bình 8", "f": "4kab2/4a4/c3b4/5rp2/p8/4C1P2/P3P3P/1R2B1N2/4A4/2BAK4 b"}, {"u": "a7d7", "n": "Pháo 1 bình 4", "f": "4kab2/4a4/3cb4/5rp2/p8/4C1P2/P3P3P/1R2B1N2/4A4/2BAK4 w"}, {"u": "g2h4", "n": "Mã 3 tiến 2", "f": "4kab2/4a4/3cb4/5rp2/p8/4C1PN1/P3P3P/1R2B4/4A4/2BAK4 b"}, {"u": "d7d9", "n": "Pháo 4 thoái 2", "f": "3ckab2/4a4/4b4/5rp2/p8/4C1PN1/P3P3P/1R2B4/4A4/2BAK4 w"}, {"u": "i3i4", "n": "Tốt 1 tiến 1", "f": "3ckab2/4a4/4b4/5rp2/p8/4C1PNP/P3P4/1R2B4/4A4/2BAK4 b"}, {"u": "f6d6", "n": "Xe 6 bình 4", "f": "3ckab2/4a4/4b4/3r2p2/p8/4C1PNP/P3P4/1R2B4/4A4/2BAK4 w"}, {"u": "b2b9", "n": "Xe 8 tiến 7", "f": "1R1ckab2/4a4/4b4/3r2p2/p8/4C1PNP/P3P4/4B4/4A4/2BAK4 b"}, {"u": "d6f6", "n": "Xe 4 bình 6", "f": "1R1ckab2/4a4/4b4/5rp2/p8/4C1PNP/P3P4/4B4/4A4/2BAK4 w"}, {"u": "b9b5", "n": "Xe 8 thoái 4", "f": "3ckab2/4a4/4b4/5rp2/pR7/4C1PNP/P3P4/4B4/4A4/2BAK4 b"}]}, {"s": -542, "mv": [{"u": "f6f5", "n": "Xe 6 tiến 1", "f": "4kab2/4a4/2c1b4/6p2/p4r3/4C1P2/P3P3P/R3B1N2/4A4/2BAK4 w"}, {"u": "a2c2", "n": "Xe 9 bình 7", "f": "4kab2/4a4/2c1b4/6p2/p4r3/4C1P2/P3P3P/2R1B1N2/4A4/2BAK4 b"}, {"u": "c7c5", "n": "Pháo 3 tiến 2", "f": "4kab2/4a4/4b4/6p2/p1c2r3/4C1P2/P3P3P/2R1B1N2/4A4/2BAK4 w"}, {"u": "i3i4", "n": "Tốt 1 tiến 1", "f": "4kab2/4a4/4b4/6p2/p1c2r3/4C1P1P/P3P4/2R1B1N2/4A4/2BAK4 b"}, {"u": "e9d9", "n": "Tướng 5 bình 4", "f": "3k1ab2/4a4/4b4/6p2/p1c2r3/4C1P1P/P3P4/2R1B1N2/4A4/2BAK4 w"}, {"u": "e4e6", "n": "Pháo 5 tiến 2", "f": "3k1ab2/4a4/4b4/4C1p2/p1c2r3/6P1P/P3P4/2R1B1N2/4A4/2BAK4 b"}, {"u": "g6g5", "n": "Tốt 7 tiến 1", "f": "3k1ab2/4a4/4b4/4C4/p1c2rp2/6P1P/P3P4/2R1B1N2/4A4/2BAK4 w"}, {"u": "c2d2", "n": "Xe 7 bình 6", "f": "3k1ab2/4a4/4b4/4C4/p1c2rp2/6P1P/P3P4/3RB1N2/4A4/2BAK4 b"}, {"u": "d9e9", "n": "Tướng 4 bình 5", "f": "4kab2/4a4/4b4/4C4/p1c2rp2/6P1P/P3P4/3RB1N2/4A4/2BAK4 w"}, {"u": "d2b2", "n": "Xe 6 bình 8", "f": "4kab2/4a4/4b4/4C4/p1c2rp2/6P1P/P3P4/1R2B1N2/4A4/2BAK4 b"}, {"u": "c5c9", "n": "Pháo 3 thoái 4", "f": "2c1kab2/4a4/4b4/4C4/p4rp2/6P1P/P3P4/1R2B1N2/4A4/2BAK4 w"}, {"u": "b2b9", "n": "Xe 8 tiến 7", "f": "1Rc1kab2/4a4/4b4/4C4/p4rp2/6P1P/P3P4/4B1N2/4A4/2BAK4 b"}]}, {"s": -544, "mv": [{"u": "a5a4", "n": "Tốt 1 tiến 1", "f": "4kab2/4a4/2c1b4/5rp2/9/p3C1P2/P3P3P/R3B1N2/4A4/2BAK4 w"}, {"u": "a2c2", "n": "Xe 9 bình 7", "f": "4kab2/4a4/2c1b4/5rp2/9/p3C1P2/P3P3P/2R1B1N2/4A4/2BAK4 b"}, {"u": "c7d7", "n": "Pháo 3 bình 4", "f": "4kab2/4a4/3cb4/5rp2/9/p3C1P2/P3P3P/2R1B1N2/4A4/2BAK4 w"}, {"u": "a3a4", "n": "Tốt 9 tiến 1", "f": "4kab2/4a4/3cb4/5rp2/9/P3C1P2/4P3P/2R1B1N2/4A4/2BAK4 b"}, {"u": "e9d9", "n": "Tướng 5 bình 4", "f": "3k1ab2/4a4/3cb4/5rp2/9/P3C1P2/4P3P/2R1B1N2/4A4/2BAK4 w"}, {"u": "c2b2", "n": "Xe 7 bình 8", "f": "3k1ab2/4a4/3cb4/5rp2/9/P3C1P2/4P3P/1R2B1N2/4A4/2BAK4 b"}, {"u": "e7c9", "n": "Tượng 5 thoái 3", "f": "2bk1ab2/4a4/3c5/5rp2/9/P3C1P2/4P3P/1R2B1N2/4A4/2BAK4 w"}, {"u": "e4e5", "n": "Pháo 5 tiến 1", "f": "2bk1ab2/4a4/3c5/5rp2/4C4/P5P2/4P3P/1R2B1N2/4A4/2BAK4 b"}, {"u": "f6d6", "n": "Xe 6 bình 4", "f": "2bk1ab2/4a4/3c5/3r2p2/4C4/P5P2/4P3P/1R2B1N2/4A4/2BAK4 w"}, {"u": "b2b9", "n": "Xe 8 tiến 7", "f": "1Rbk1ab2/4a4/3c5/3r2p2/4C4/P5P2/4P3P/4B1N2/4A4/2BAK4 b"}, {"u": "g9e7", "n": "Tượng 7 tiến 5", "f": "1Rbk1a3/4a4/3cb4/3r2p2/4C4/P5P2/4P3P/4B1N2/4A4/2BAK4 w"}, {"u": "g2f4", "n": "Mã 3 tiến 4", "f": "1Rbk1a3/4a4/3cb4/3r2p2/4C4/P4NP2/4P3P/4B4/4A4/2BAK4 b"}]}], "blackIf": {"s": 562, "mv": [{"u": "a2c2", "n": "Xe 9 bình 7", "f": "4kab2/4a4/2c1b4/5rp2/p8/4C1P2/P3P3P/2R1B1N2/4A4/2BAK4 b"}, {"u": "c7c6", "n": "Pháo 3 tiến 1", "f": "4kab2/4a4/4b4/2c2rp2/p8/4C1P2/P3P3P/2R1B1N2/4A4/2BAK4 w"}, {"u": "g2h4", "n": "Mã 3 tiến 2", "f": "4kab2/4a4/4b4/2c2rp2/p8/4C1PN1/P3P3P/2R1B4/4A4/2BAK4 b"}, {"u": "e9d9", "n": "Tướng 5 bình 4", "f": "3k1ab2/4a4/4b4/2c2rp2/p8/4C1PN1/P3P3P/2R1B4/4A4/2BAK4 w"}, {"u": "c2d2", "n": "Xe 7 bình 6", "f": "3k1ab2/4a4/4b4/2c2rp2/p8/4C1PN1/P3P3P/3RB4/4A4/2BAK4 b"}, {"u": "d9e9", "n": "Tướng 4 bình 5", "f": "4kab2/4a4/4b4/2c2rp2/p8/4C1PN1/P3P3P/3RB4/4A4/2BAK4 w"}]}, "depth": 26}, LAST='f0e0';
+const Q=40,M=30,T=36, CH={K:'帥',A:'仕',B:'相',E:'相',N:'傌',H:'傌',R:'俥',C:'炮',P:'兵',k:'將',a:'士',b:'象',e:'象',n:'馬',h:'馬',r:'車',c:'砲',p:'卒'};
+let flip=true, pick=0, step=0;
+const $=id=>document.getElementById(id);
+function parse(f){const b=[];for(const row of f.split(' ')[0].split('/')){const r=[];for(const ch of row){if(/\d/.test(ch))for(let i=0;i<+ch;i++)r.push('');else r.push(ch)}b.push(r)}return b}
+const sq=u=>[9-(+u[1]),u.charCodeAt(0)-97];
+const X=c=>M+(flip?8-c:c)*Q, Y=r=>T+(flip?9-r:r)*Q;
+function draw(){
+  const L=D.red[pick].mv, b=parse(step?L[step-1].f:D.fen), nx=L[step], pv=step?L[step-1].u:LAST;
+  let s='<rect x="6" y="12" width="368" height="408" rx="12" fill="#e9f1ea"/>';
+  const g='#7fa38c';
+  for(let r=0;r<10;r++)s+=`<line x1="${M}" y1="${T+r*Q}" x2="${M+8*Q}" y2="${T+r*Q}" stroke="${g}"/>`;
+  for(let c=0;c<9;c++){const x=M+c*Q;if(c===0||c===8)s+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${T+9*Q}" stroke="${g}"/>`;else s+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${T+4*Q}" stroke="${g}"/><line x1="${x}" y1="${T+5*Q}" x2="${x}" y2="${T+9*Q}" stroke="${g}"/>`}
+  for(const y0 of [T,T+7*Q])s+=`<line x1="${M+3*Q}" y1="${y0}" x2="${M+5*Q}" y2="${y0+2*Q}" stroke="${g}"/><line x1="${M+5*Q}" y1="${y0}" x2="${M+3*Q}" y2="${y0+2*Q}" stroke="${g}"/>`;
+  s+=`<text x="${M+2*Q}" y="${T+4.5*Q+6}" font-size="18" fill="#8fb39c" text-anchor="middle">楚 河</text><text x="${M+6*Q}" y="${T+4.5*Q+6}" font-size="18" fill="#8fb39c" text-anchor="middle">漢 界</text>`;
+  for(let i=0;i<9;i++){const c=flip?8-i:i;const top=flip?9-c:c+1, bot=flip?c+1:9-c;
+    s+=`<text x="${M+i*Q}" y="10" font-size="12" text-anchor="middle" fill="${flip?'#c0392b':'#333'}">${top}</text><text x="${M+i*Q}" y="432" font-size="12" text-anchor="middle" fill="${flip?'#333':'#c0392b'}">${bot}</text>`}
+  if(pv){const [r0,c0]=sq(pv.slice(0,2)),[r1,c1]=sq(pv.slice(2));s+=`<circle cx="${X(c0)}" cy="${Y(r0)}" r="6" fill="#f28c28"/><circle cx="${X(c1)}" cy="${Y(r1)}" r="19" fill="none" stroke="#f28c28" stroke-width="3"/>`}
+  for(let r=0;r<10;r++)for(let c=0;c<9;c++){const p=b[r][c];if(!p)continue;const red=p===p.toUpperCase(),col=red?'#c0392b':'#222';
+    s+=`<g><circle cx="${X(c)}" cy="${Y(r)}" r="17" fill="#fbf7ee" stroke="${col}" stroke-width="2"/><circle cx="${X(c)}" cy="${Y(r)}" r="13.5" fill="none" stroke="${col}" stroke-width="1"/><text x="${X(c)}" y="${Y(r)+6}" font-size="17" font-weight="700" text-anchor="middle" fill="${col}" font-family="'Noto Serif CJK SC','Songti SC',serif">${CH[p]}</text></g>`}
+  if(nx){const [r0,c0]=sq(nx.u.slice(0,2)),[r1,c1]=sq(nx.u.slice(2)),x0=X(c0),y0=Y(r0),x1=X(c1),y1=Y(r1),len=Math.hypot(x1-x0,y1-y0),ux=(x1-x0)/len,uy=(y1-y0)/len,ex=x1-ux*12,ey=y1-uy*12;
+    const col=step%2===0?'#1f7a4d':'#c0392b';
+    s+=`<line x1="${x0+ux*8}" y1="${y0+uy*8}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width="7" stroke-linecap="round" opacity=".8"/><polygon points="${x1},${y1} ${ex-uy*10},${ey+ux*10} ${ex+uy*10},${ey-ux*10}" fill="${col}" opacity=".85"/>`}
+  $('bd').innerHTML=s;
+  // move list
+  $('mv').innerHTML=L.map((m,i)=>`<button data-i="${i+1}" class="${i%2?'r':'b'}${step===i+1?' cur':''}">${i%2?'':'…'}${m.n}</button>`).join('');
+  $('mv').querySelectorAll('button').forEach(e=>e.onclick=()=>{step=+e.dataset.i;draw()});
+  $('cand').querySelectorAll('button').forEach((e,i)=>e.classList.toggle('on',i===pick));
+  $('b0').disabled=$('bp').disabled=step===0;$('bn').disabled=step>=L.length;
+  const who=i=>i%2===0?'Đen':'Đỏ';
+  $('say').innerHTML=step===0?`Mũi tên xanh: nước Đen nên đi – <b>${L[0].n}</b>. Bấm “Tới” để xem Đỏ đáp thế nào.`
+    :`Nước ${step}: ${who(step-1)} đi <b>${L[step-1].n}</b>.`+(nx?` Tiếp theo ${who(step)} đi <b>${nx.n}</b> (mũi tên ${step%2===0?'xanh':'đỏ'}).`:' Hết biến máy tính.');
+}
+const fmt=s=>{const v=-s/100;return (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1).replace('.',',')};
+$('ev').innerHTML=`Đỏ ${fmt(D.red[0].s)} <small>(Đen thua khoảng 5 tốt)</small>`;
+$('cand').innerHTML=D.red.map((x,i)=>`<button><b>${i?'':'★ '}${x.mv[0].n}</b><span>Đỏ ${fmt(x.s)}</span></button>`).join('');
+$('cand').querySelectorAll('button').forEach((e,i)=>e.onclick=()=>{pick=i;step=0;draw()});
+$('b0').onclick=()=>{step=0;draw()};$('bp').onclick=()=>{if(step)step--;draw()};$('bn').onclick=()=>{if(step<D.red[pick].mv.length)step++;draw()};$('bf').onclick=()=>{flip=!flip;draw()};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('bn').click();if(e.key==='ArrowLeft')$('bp').click()});
+$('lk').href='https://mihhle2006-beep.github.io/cotuong/phan-tich.html#f='+D.fen.replace(/ /g,'_')+'&m=';
+draw();
+</script></body></html>

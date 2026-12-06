@@ -158,6 +158,22 @@ main{max-width:1500px;margin:0 auto;padding:16px max(3vw,14px) 28px;display:grid
 .worst{display:grid;gap:4px;margin-top:8px}
 .worst button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
 .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--pri);width:0;transition:width .2s}
+#dSet{max-width:min(880px,96vw)}
+.setw{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"b p" "b o" "m o";grid-template-rows:auto 1fr auto;column-gap:16px;align-items:start}
+#sb{grid-area:b}.spal{grid-area:p}.sopt{grid-area:o}#sMsg{grid-area:m}
+@media(max-width:760px){.setw{grid-template-columns:1fr;grid-template-areas:"p" "b" "m" "o";grid-template-rows:none}.spal .slb:first-child{margin-top:0}}
+#sb{width:100%;max-width:440px;display:block;margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.pal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 4px}
+.pal button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:3px 2px 12px;cursor:pointer;position:relative;min-height:46px}
+.pal button[aria-pressed=true],.tg button[aria-pressed=true]{border-color:var(--pri);background:var(--soft2);color:var(--pri);font-weight:600}
+.pal svg{width:100%;max-width:38px;display:block;margin:0 auto}
+.pal small{position:absolute;left:0;right:0;bottom:1px;font-size:10.5px;color:var(--mut);text-align:center}
+.slb{font-size:13px;color:var(--mut);margin:10px 0 4px;font-weight:600}
+.tg{display:flex;gap:6px;flex-wrap:wrap}
+.tg button{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:38px;padding:4px 11px;cursor:pointer;font:inherit;font-size:14px;color:var(--ink)}
+#sf{width:100%;font:12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+#sMsg{font-size:14px;margin:8px 0 0;min-height:1.4em}#sMsg.bad{color:var(--bad)}#sMsg.ok{color:var(--ok)}
+#sMsg ul{margin:0;padding-left:18px}
 dialog{border:1px solid var(--line);border-radius:16px;padding:18px;max-width:min(640px,94vw);width:100%;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(8,20,40,.45)}
 dialog h2{margin:0 0 6px;font-size:18px}
@@ -186,8 +202,8 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px) 30px;color:var(--m
 </div></header>
 <div class="hero"><div class="hero-in">
 <div class="hero-tx"><h1>Phân tích ván cờ</h1>
-<p class="lead">Dán một ván hoặc tự đi trên bàn: máy Pikafish chạy ngay trên máy bạn chấm từng nước và chỉ nước tốt hơn.</p>
-<div class="hero-act" role="toolbar" aria-label="Công cụ"><button class="hbtn" id="bImp">Nhập ván</button><button class="hbtn o" id="bNew">Ván mới</button><button class="hbtn o" id="bExp">Chép ván</button><button class="hbtn o" id="bFlip">Lật bàn</button><button class="hbtn o" id="bUndo">Xóa nước cuối</button>
+<p class="lead">Dán một ván, tự đi trên bàn, hoặc xếp quân thành một thế bất kỳ: máy Pikafish chạy ngay trên máy bạn chấm từng nước và chỉ nước tốt hơn.</p>
+<div class="hero-act" role="toolbar" aria-label="Công cụ"><button class="hbtn" id="bImp">Nhập ván</button><button class="hbtn o" id="bSet">Xếp thế cờ</button><button class="hbtn o" id="bNew">Ván mới</button><button class="hbtn o" id="bExp">Chép ván</button><button class="hbtn o" id="bFlip">Lật bàn</button><button class="hbtn o" id="bUndo">Xóa nước cuối</button>
 <span class="seg" role="group" aria-label="Chữ trên quân"><button id="lh" aria-pressed="true">Chữ Hán</button><button id="lv" aria-pressed="false">Chữ Việt</button></span><span class="seg" role="group" aria-label="Kiểu ghi nước"><button id="nv" aria-pressed="true">Pháo 2 bình 5</button><button id="nw" aria-pressed="false">C2=5</button></span></div></div>
 <dl class="stats" id="heroS"></dl>
 </div></div>
@@ -233,6 +249,24 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px) 30px;color:var(--m
 <textarea id="tImp" spellcheck="false" placeholder="1. Pháo 2 bình 5   Mã 8 tiến 7&#10;2. Mã 2 tiến 3   Xe 9 bình 8"></textarea>
 <p class="err" id="eImp" role="alert"></p>
 <div class="row"><button class="btn" id="cImp">Hủy</button><button class="btn main" id="oImp">Nhập</button></div></dialog>
+
+<dialog id="dSet" aria-labelledby="sH"><h2 id="sH">Xếp thế cờ</h2>
+<p class="note" style="margin:0 0 10px">Chọn một quân trong bảng quân rồi bấm ô trên bàn để đặt (bấm lại vào quân đó để bỏ). Chế độ <b>Dời quân</b>: kéo một quân sang ô khác, hoặc bấm quân rồi bấm ô trống.</p>
+<div class="setw">
+<svg class="board" id="sb" viewBox="0 0 380 434" role="img" aria-label="Bàn xếp quân"></svg>
+<div class="spal">
+<div class="slb">Quân đỏ</div><div class="pal" id="sPR"></div>
+<div class="slb">Quân đen</div><div class="pal" id="sPB"></div>
+</div>
+<div class="sopt">
+<div class="slb">Công cụ</div><div class="tg" id="sTl"><button data-t="mv">Dời quân</button><button data-t="del">Xóa quân</button></div>
+<div class="slb">Đến lượt</div><div class="tg" id="sSide"><button data-s="r">Đỏ đi</button><button data-s="b">Đen đi</button></div>
+<div class="slb">Xếp nhanh</div><div class="tg"><button id="sCur">Thế đang xem</button><button id="sStart">Thế ban đầu</button><button id="sClr">Chỉ để hai tướng</button><button id="sFlip">Lật bàn</button></div>
+<div class="slb"><label for="sf">Chuỗi FEN (dán vào cũng được)</label></div><input id="sf" spellcheck="false" autocomplete="off">
+</div>
+<div id="sMsg" role="status"></div>
+</div>
+<div class="row"><button class="btn" id="sX">Hủy</button><button class="btn main" id="sOk">Phân tích thế này</button></div></dialog>
 
 <dialog id="dExp"><h2>Chép ván</h2>
 <p class="note" style="margin:0 0 8px">Gồm các nước đi, chuỗi FEN của thế đang xem, và đường link mở lại đúng ván này.</p>
@@ -803,7 +837,8 @@ const LINKMSG='Link ván không đọc trực tiếp được: xiangqi.com khôn
 function flashXq(){const x=$('xq');x.classList.add('hi');x.scrollIntoView({block:'nearest'});setTimeout(()=>x.classList.remove('hi'),2500)}
 function doImport(){
  const txt=$('tImp').value,r=parseGame(txt),link=/https?:\/\//i.test(txt);
- if(!r.moves.length){$('eImp').textContent=link?LINKMSG:r.err||'Chưa có nước nào để nhập.';if(link)flashXq();return}
+ if(!r.moves.length){const f=!link&&parseFen(txt);if(f&&!edCheck(f.b,f.red).length){loadFrom(toFen(f.b,f.red),[]);$('dImp').close();go(0);return} // a position alone
+  $('eImp').textContent=link?LINKMSG:r.err||'Chưa có nước nào để nhập.';if(link)flashXq();return}
  loadFrom(toFen(r.start.b,r.start.red),r.moves.map(toUci));
  $('eImp').textContent=r.err?r.err+' Bấm Hủy để xem phần đã nhập.':'';if(!r.err)$('dImp').close();
  go(G.moves.length);
@@ -815,6 +850,81 @@ function exportText(){
  lines.push('','Thế đang xem (FEN): '+fenAt(G.cur),'Mở lại ván: '+location.href.split('#')[0]+location.hash);
  return lines.join('\n');
 }
+
+/* ---------- position editor ---------- */
+// Set up any position: place, drag or remove pieces, pick the side to move, then analyse from there.
+const ED={b:null,red:true,tool:'mv',sel:null,flip:false,from:null,msg:''};
+const MAXN={K:1,A:2,E:2,H:2,R:2,C:2,P:5},PALS=['K','A','E','H','R','C','P'];
+const edCount=(b,ch)=>b.reduce((n,row)=>n+row.filter(x=>x===ch).length,0);
+const ADV={r:[[9,3],[9,5],[8,4],[7,3],[7,5]],b:[[0,3],[0,5],[1,4],[2,3],[2,5]]},ELE={r:[[9,2],[9,6],[7,0],[7,4],[7,8],[5,2],[5,6]],b:[[0,2],[0,6],[2,0],[2,4],[2,8],[4,2],[4,6]]};
+const onSq=(L,r,c)=>L.some(([a,b])=>a===r&&b===c);
+function edWhere(ch,r,c){ // can this piece stand on (r,c) in a real game?
+ const red=isR(ch),t=ch.toUpperCase(),k=red?'r':'b';
+ if(t==='K')return c>=3&&c<=5&&(red?r>=7:r<=2);
+ if(t==='A')return onSq(ADV[k],r,c);
+ if(t==='E')return onSq(ELE[k],r,c);
+ if(t==='P')return red?r<=4||(r<=6&&c%2===0):r>=5||(r>=3&&c%2===0);
+ return true}
+const NM=ch=>`${VN[ch.toUpperCase()].toLowerCase()} ${isR(ch)?'đỏ':'đen'}`;
+const WHY={K:'Tướng chỉ đứng trong cung.',A:'Sĩ chỉ đứng ở 5 điểm trong cung.',E:'Tượng chỉ đứng ở 7 điểm bên mình, không qua sông.',P:'Tốt không đi lùi; tốt chưa qua sông chỉ đứng ở cột 1, 3, 5, 7, 9.'};
+function edCheck(b,red){ // why this position cannot come up in a game (empty: it can)
+ const out=[];
+ for(const side of[true,false]){const n=edCount(b,side?'K':'k');if(n!==1)out.push(n?`Có ${n} tướng ${side?'đỏ':'đen'}.`:`Thiếu tướng ${side?'đỏ':'đen'}.`)}
+ for(const t of PALS)for(const ch of[t,t.toLowerCase()]){const n=edCount(b,ch);if(n>MAXN[t])out.push(`Có ${n} ${NM(ch)}, tối đa ${MAXN[t]}.`)}
+ const bad=new Set();b.forEach((row,r)=>row.forEach((ch,c)=>{if(ch!=='.'&&!edWhere(ch,r,c))bad.add(ch.toUpperCase())}));
+ for(const t of bad)out.push(WHY[t]+' Quân đứng sai được khoanh đỏ.');
+ if(!out.length){const kr=kingAt(b,true),kb=kingAt(b,false);let face=kr[1]===kb[1];
+  if(face)for(let r=kb[0]+1;r<kr[0];r++)if(b[r][kb[1]]!=='.'){face=false;break}
+  if(face)out.push('Hai tướng đối mặt trên một cột, không có quân nào chắn giữa.');
+  else if(inCheck(b,!red))out.push(`${red?'Đen':'Đỏ'} đang bị chiếu mà lại đến lượt ${red?'Đỏ':'Đen'}: đổi lượt đi, hoặc dời quân.`)}
+ return out}
+function edPal(el,red){el.innerHTML=PALS.map(t=>{const ch=red?t:t.toLowerCase(),s=[];piece(0,0,ch,s);
+ return `<button data-t="${ch}" aria-pressed="${ED.tool===ch}" aria-label="Đặt ${NM(ch)}" title="${NM(ch)[0].toUpperCase()+NM(ch).slice(1)}"><svg viewBox="-21 -21 44 44" aria-hidden="true">${s.join('')}</svg><small>${edCount(ED.b,ch)}/${MAXN[t]}</small></button>`}).join('')}
+function edDraw(){
+ const b=ED.b,errs=edCheck(b,ED.red),k=errs.length?null:inCheck(b,ED.red)?kingAt(b,ED.red):null;
+ draw($('sb'),b,{flip:ED.flip,sel:ED.sel,check:k});
+ const X=c=>M+(ED.flip?8-c:c)*Q,Y=r=>T+(ED.flip?9-r:r)*Q;let o='';
+ b.forEach((row,r)=>row.forEach((ch,c)=>{if(ch!=='.'&&!edWhere(ch,r,c))o+=`<circle cx="${X(c)}" cy="${Y(r)}" r="21" fill="none" stroke="#d6453b" stroke-width="2.6" stroke-dasharray="4 3"/>`}));
+ if(o)$('sb').innerHTML+=o;
+ edPal($('sPR'),true);edPal($('sPB'),false);
+ for(const x of $('sTl').querySelectorAll('[data-t]'))x.setAttribute('aria-pressed',ED.tool===x.dataset.t);
+ for(const x of $('sSide').querySelectorAll('[data-s]'))x.setAttribute('aria-pressed',(x.dataset.s==='r')===ED.red);
+ if(document.activeElement!==$('sf'))$('sf').value=toFen(b,ED.red);
+ const m=$('sMsg');
+ if(ED.msg){m.className='bad';m.textContent=ED.msg}
+ else if(errs.length){m.className='bad';m.innerHTML='<ul>'+errs.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>'}
+ else{m.className='ok';m.textContent=terminal(b,ED.red)?`${ED.red?'Đỏ':'Đen'} ${inCheck(b,ED.red)?'đã bị chiếu bí':'hết nước đi'}: thế này đã kết thúc.`:`Thế hợp lệ, đến lượt ${ED.red?'Đỏ':'Đen'}${k?' (đang bị chiếu)':''}.`}
+ $('sOk').disabled=errs.length>0;
+}
+function edOpen(){Object.assign(ED,{b:P[G.cur].map(r=>[...r]),red:RT[G.cur],tool:'mv',sel:null,flip:G.flip,from:null,msg:''});edDraw();$('dSet').showModal()}
+function edTap(sq,fr){
+ const[r,c]=sq,b=ED.b,p=b[r][c],t=ED.tool;ED.msg='';
+ if(t==='mv'){
+  if(fr&&(fr[0]!==r||fr[1]!==c)&&b[fr[0]][fr[1]]!=='.'){b[r][c]=b[fr[0]][fr[1]];b[fr[0]][fr[1]]='.';ED.sel=null} // dragged onto another square
+  else if(ED.sel&&ED.sel[0]===r&&ED.sel[1]===c)ED.sel=null;
+  else if(ED.sel&&p==='.'){b[r][c]=b[ED.sel[0]][ED.sel[1]];b[ED.sel[0]][ED.sel[1]]='.';ED.sel=null}
+  else ED.sel=p!=='.'?[r,c]:null}
+ else if(t==='del')b[r][c]='.';
+ else if(p===t)b[r][c]='.';
+ else if(t.toUpperCase()==='K'){const k=kingAt(b,isR(t));if(k)b[k[0]][k[1]]='.';b[r][c]=t} // one king: placing it moves it
+ else if(edCount(b,t)>=MAXN[t.toUpperCase()])ED.msg=`Đã đủ ${MAXN[t.toUpperCase()]} ${NM(t)}. Bấm vào một ${NM(t)} trên bàn để bỏ bớt trước.`;
+ else b[r][c]=t;
+ edDraw()}
+$('sb').addEventListener('pointerdown',e=>{ED.from=tap($('sb'),ED.flip,e);if(e.pointerType==='mouse')e.preventDefault()});
+$('sb').addEventListener('pointerup',e=>{const sq=tap($('sb'),ED.flip,e),fr=ED.from;ED.from=null;if(sq)edTap(sq,fr)});
+$('dSet').addEventListener('click',e=>{const t=e.target.closest('[data-t]');if(t){ED.tool=t.dataset.t;ED.sel=null;ED.msg='';edDraw();return}
+ const s=e.target.closest('[data-s]');if(s){ED.red=s.dataset.s==='r';ED.msg='';edDraw()}});
+$('sCur').onclick=()=>{ED.b=P[G.cur].map(r=>[...r]);ED.red=RT[G.cur];ED.sel=null;ED.msg='';edDraw()};
+$('sStart').onclick=()=>{ED.b=START.map(r=>[...r]);ED.red=true;ED.sel=null;ED.msg='';edDraw()};
+$('sClr').onclick=()=>{ED.b=Array.from({length:10},()=>Array(9).fill('.'));ED.b[0][4]='k';ED.b[9][4]='K';ED.sel=null;ED.msg='';edDraw()};
+$('sFlip').onclick=()=>{ED.flip=!ED.flip;edDraw()};
+$('sf').addEventListener('input',()=>{const f=parseFen($('sf').value);if(!f){ED.msg='Chuỗi FEN chưa đúng (cần 10 hàng và đủ hai tướng).';edDraw();return}ED.b=f.b;ED.red=f.red;ED.sel=null;ED.msg='';edDraw()});
+$('sf').addEventListener('blur',()=>{if(!ED.msg)$('sf').value=toFen(ED.b,ED.red)});
+$('sX').onclick=()=>$('dSet').close();
+$('sOk').onclick=()=>{if(edCheck(ED.b,ED.red).length)return;
+ if(G.moves.length&&!confirm('Phân tích thế mới? Ván đang xem sẽ được thay (link cũ vẫn mở lại được).'))return;
+ G.flip=ED.flip;store.set('pt-flip',G.flip?'1':'');loadFrom(toFen(ED.b,ED.red),[]);$('dSet').close();go(0)};
+$('bSet').onclick=edOpen;
 
 /* ---------- events ---------- */
 $('bd').addEventListener('click',e=>{

@@ -42,7 +42,10 @@ Dán một ván thật vào là trang chấm từng nước, giống các phần
 - danh sách nước có chấm màu (tốt nhất, tốt, chưa chính xác, sai, sai nặng), biểu đồ điểm cả ván, bảng tổng kết từng bên và các nước mất điểm nhiều nhất;
 - nhập ván theo cách ghi tiếng Việt (`Pháo 2 bình 5`, `P2-5`, `M2.3`), cách ghi quốc tế (`C2=5`, `N2+3`), chữ Hán (`炮二平五`, `马8进7`), hoặc tọa độ (`h2e2`, cả kiểu đếm hàng 1–10 của xiangqi.com); dán cả bảng nước đi chép từ trang khác cũng được; có thể bắt đầu từ một thế cờ (FEN ở dòng đầu);
 - ván chơi trên xiangqi.com: trang đó không cho trang khác đọc ván qua link, nên trong hộp "Nhập ván" có nút dấu trang **Gửi sang Phân tích**. Cài một lần: trên máy tính kéo nút thả vào thanh dấu trang (Safari trên Mac: thanh Mục ưa thích, ⇧⌘B để hiện; thả vào ô địa chỉ thì Safari báo "Failed to run JavaScript"); trên điện thoại chép mã rồi lưu thành dấu trang. Hộp nhập ván tự hiện đúng các bước cho trình duyệt đang dùng. Khi đang mở một ván trên xiangqi.com, bấm dấu trang đó: nó đọc danh sách nước đang hiện trên trang, mở trang phân tích với các nước đó (`#t=...&run=1`) và tự chấm cả ván bằng nguồn điểm đang chọn;
+- nút **Xếp thế cờ**: xếp quân thành một thế bất kỳ rồi cho máy phân tích từ đó, không cần đi lại từng nước. Bấm một quân trong bảng quân rồi bấm ô trên bàn để đặt (bấm lại để bỏ), kéo quân để dời, chọn bên đến lượt; có nút lấy thế đang xem, thế ban đầu, chỉ để hai tướng, và ô FEN để dán. Trang đếm số quân mỗi loại, khoanh đỏ quân đứng sai chỗ (sĩ ra ngoài cung, tượng qua sông, tốt đi lùi…) và báo thế không hợp lệ (thiếu tướng, hai tướng đối mặt, bên vừa đi còn bị chiếu). Dán một chuỗi FEN không kèm nước nào vào hộp "Nhập ván" cũng mở thế đó;
 - ván được lưu trong trình duyệt và trong đường link, nên chép link là gửi được cả ván.
+
+`the-co-den-di.html` là trang phân tích riêng một thế cờ (đến lượt Đen): bàn cờ Đen ở dưới, 5 nước cho Đen kèm điểm, bấm từng nước để xem mũi tên và đi theo biến của máy (Pikafish, độ sâu 26), cùng ghi chú điều cần nhớ ở thế đó. Kết quả tính sẵn bằng Pikafish nên trang mở là xem được ngay.
 
 Hai nguồn điểm, chọn ở đầu khung máy phân tích:
 
