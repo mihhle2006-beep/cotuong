@@ -206,6 +206,8 @@ main{grid-template-columns:minmax(0,min(calc(var(--bdw) + 16px),58%)) minmax(0,1
 .worst .kw{display:flex;flex-direction:column;gap:1px;min-width:0}.worst .kw small{color:var(--mut);font-size:12.5px}.worst .r{color:var(--red)}.worst button{align-items:center}
 .gs{margin-top:10px}.gs .note{margin:0 0 4px}.sd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:3px 0;font-size:14px}.sd b{min-width:34px}.sd b.r{color:var(--red)}.sd .note{margin:0;font-size:12.5px}
 .worst button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.dtip{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:45;max-width:min(560px,92vw);background:#1c2b23;color:#fff;padding:9px 16px;border-radius:12px;font-size:14.5px;line-height:1.4;box-shadow:0 8px 24px rgba(10,50,30,.25)}
+.dtip b{color:#bdf0d2}
 .bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--pri);width:0;transition:width .2s}
 #dSet{max-width:min(880px,96vw)}
 .setw{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"b p" "b o" "m o";grid-template-rows:auto 1fr auto;column-gap:16px;align-items:start}
@@ -288,7 +290,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px) 30px;color:var(--m
 <footer><p>Máy phân tích: <a href="https://github.com/official-pikafish/Pikafish" style="color:inherit">Pikafish</a> (GPLv3), chạy ngay trong trình duyệt. Mã nguồn: thư mục <code>pikafish/wasm</code>.</p></footer>
 
 <dialog id="dImp"><h2>Nhập ván</h2>
-<div class="xq" id="xq"><p><b>Ván chơi trên xiangqi.com.</b> Trang đó không cho trang khác đọc ván qua link, nên dùng nút dấu trang <b>Gửi sang Phân tích</b>: cài một lần, sau đó mở ván nào trên xiangqi.com, bấm dấu trang là ván tự mở ở đây và được chấm luôn. Trên Mac, dấu trang còn chép sẵn các nước: nếu bạn dùng trang này như app trên Dock, bấm Hủy ở hộp hỏi, mở app, bấm Nhập ván rồi ⌘V.</p>
+<div class="xq" id="xq"><p><b>Ván chơi trên xiangqi.com.</b> Trang đó không cho trang khác đọc ván qua link, nên dùng nút dấu trang <b>Gửi sang Phân tích</b>: cài một lần, sau đó mở ván nào trên xiangqi.com, bấm dấu trang là ván tự mở ở đây và được chấm luôn. Trên Mac, dấu trang còn chép sẵn các nước: nếu bạn dùng trang này như app trên Dock, bấm Hủy ở hộp hỏi, mở app rồi bấm ⌘V ở đâu cũng được.</p>
 <div class="bmr"><a class="bm" id="bmA" href="#">♟ Gửi sang Phân tích</a><button class="btn" id="bmC" type="button">Chép mã dấu trang</button><span class="note" id="bmS" role="status"></span></div>
 <p class="bmt" id="bmT"></p><ol id="bmH"></ol>
 <details class="bmo"><summary>Cách cài trên trình duyệt khác</summary><div id="bmO"></div></details></div>
@@ -1176,7 +1178,7 @@ function bookmarklet(){ // runs on the game page the user has open: reads the mo
  const P='车車俥马馬傌相象仕士帅帥将將炮砲包兵卒',N='一二三四五六七八九1-9１-９',url=location.href.split('#')[0].split('?')[0];
  // Short notation in English (C2=5, +R+1) and Vietnamese (P2-5, M8.7, P5/1, Tg5-6, Xt.1) look alike; the page sorts them out.
  // On xiangqi.com each move is a button.move, so those are read first, in order; elsewhere every text on the page is checked.
- const src=`(function(){var R=/^(?:[+-]?[A-Za-z]|Tg)(?:[1-9]|[tsTS+=-])?[+=.\/-][1-9]$|^[${P}前后後中][${P}${N}][进進退平][${N}]$/,o=[],q=document.querySelectorAll('button.move'),i,n,t,w;for(i=0;i<q.length;i++){t=(q[i].firstElementChild||q[i]).textContent.trim();if(R.test(t))o.push(t)}if(!o.length){w=document.createTreeWalker(document.body,4);while(n=w.nextNode()){t=n.nodeValue.trim();if(R.test(t))o.push(t)}}if(!o.length){alert('Không thấy nước đi nào trên trang này. Mở trang ván (play.xiangqi.com/game/…), chọn tab Nước đi (Moves) cho danh sách nước hiện ra, rồi bấm lại. Cửa sổ hẹp thì danh sách bị ẩn: kéo rộng cửa sổ hoặc thu nhỏ trang (⌘ − hoặc Ctrl −).');return}var t=o.join(' '),u='${url}#t='+encodeURIComponent(t)+'&run=1',A=navigator.userAgent,ok=false;function go(){location.href=u}function ask(){if(confirm('Đã chép '+o.length+' nước đi.\\n\\nDùng app Cờ tướng trên Dock: bấm Hủy, mở app, bấm Nhập ván rồi ⌘V. Ván tự vào và được chấm.\\n\\nMở luôn trong Safari: bấm OK.'))go()}if(/Macintosh/.test(A)&&/Safari/.test(A)&&!/Chrome|Chromium|Edg|OPR|Firefox|CocCoc/.test(A)){try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(e){}if(ok)return ask();if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(ask,go)}go()})()`;
+ const src=`(function(){var R=/^(?:[+-]?[A-Za-z]|Tg)(?:[1-9]|[tsTS+=-])?[+=.\/-][1-9]$|^[${P}前后後中][${P}${N}][进進退平][${N}]$/,o=[],q=document.querySelectorAll('button.move'),i,n,t,w;for(i=0;i<q.length;i++){t=(q[i].firstElementChild||q[i]).textContent.trim();if(R.test(t))o.push(t)}if(!o.length){w=document.createTreeWalker(document.body,4);while(n=w.nextNode()){t=n.nodeValue.trim();if(R.test(t))o.push(t)}}if(!o.length){alert('Không thấy nước đi nào trên trang này. Mở trang ván (play.xiangqi.com/game/…), chọn tab Nước đi (Moves) cho danh sách nước hiện ra, rồi bấm lại. Cửa sổ hẹp thì danh sách bị ẩn: kéo rộng cửa sổ hoặc thu nhỏ trang (⌘ − hoặc Ctrl −).');return}var t=o.join(' '),u='${url}#t='+encodeURIComponent(t)+'&run=1',A=navigator.userAgent,ok=false;function go(){location.href=u}function ask(){if(confirm('Đã chép '+o.length+' nước đi.\\n\\nDùng app Cờ tướng trên Dock: bấm Hủy, mở app rồi bấm ⌘V. Ván tự vào và được chấm.\\n\\nMở luôn trong Safari: bấm OK.'))go()}if(/Macintosh/.test(A)&&/Safari/.test(A)&&!/Chrome|Chromium|Edg|OPR|Firefox|CocCoc/.test(A)){try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(e){}if(ok)return ask();if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).then(ask,go)}go()})()`;
  return 'javascript:'+encodeURIComponent(src);
 }
 $('bmA').href=bookmarklet();
@@ -1193,6 +1195,19 @@ $('bmO').innerHTML=Object.keys(BMH).filter(k=>k!==BMK).map(k=>`<b class="h">${BM
 $('bmA').onclick=e=>{e.preventDefault();$('bmS').textContent=BMK==='macSafari'?'Đừng bấm ở đây: kéo nút này thả vào thanh Mục ưa thích (⇧⌘B để hiện).':BMK==='desktop'?'Đừng bấm ở đây: kéo nút này thả vào thanh dấu trang (Ctrl+Shift+B để hiện).':'Trên điện thoại hãy bấm “Chép mã dấu trang” rồi làm theo các bước bên dưới.'};
 $('bmC').onclick=async()=>{try{await navigator.clipboard.writeText(bookmarklet());$('bmS').textContent='Đã chép mã. Dán vào ô địa chỉ (URL) của dấu trang mới.'}catch(e){$('tImp').value=bookmarklet();$('tImp').select();$('bmS').textContent='Không chép tự động được: mã đã nằm trong ô bên dưới, chép tay rồi xóa ô đó đi.'}};
 // a game pasted from the clipboard (the bookmark copies it on a Mac, for the app on the Dock) goes straight in and is scored
+// ⌘V outside a text box works too, so in the app on the Dock it is just: switch to the app, ⌘V
+const editable=t=>t&&t.closest&&t.closest('input,textarea,select,[contenteditable]');
+document.addEventListener('beforepaste',e=>{if(!editable(e.target))e.preventDefault()}); // Safari offers Paste outside a text box only when this is cancelled
+document.addEventListener('paste',e=>{if(editable(e.target)||document.querySelector('dialog[open]'))return;
+ const t=(e.clipboardData&&e.clipboardData.getData('text'))||'',r=parseGame(t);if(r.moves.length<2||r.err)return;
+ e.preventDefault();$('tImp').value=t;toRv();RUN=true;doImport();dockTip(false)});
+// In the app on the Dock (a Safari web app on a Mac), coming back to it shows how to bring in the game just copied
+const DOCK=!IOS&&/Macintosh/.test(UA)&&['standalone','minimal-ui','fullscreen'].some(m=>matchMedia(`(display-mode: ${m})`).matches);
+let tipEl=null,tipT=0,away=0;
+function dockTip(on){if(!DOCK)return;if(!tipEl){tipEl=document.createElement('div');tipEl.className='dtip';tipEl.setAttribute('role','status');document.body.appendChild(tipEl)}
+ tipEl.hidden=!on;clearTimeout(tipT);if(on){tipEl.innerHTML='Vừa bấm <b>Gửi sang Phân tích</b> trong Safari? Bấm <b>⌘V</b> để dán ván vào đây.';tipT=setTimeout(()=>dockTip(false),9000)}}
+addEventListener('blur',()=>{away=Date.now()});
+addEventListener('focus',()=>{if(away&&Date.now()-away>1500&&!document.querySelector('dialog[open]'))dockTip(true)});
 $('tImp').addEventListener('paste',()=>setTimeout(()=>{const r=parseGame($('tImp').value);if(r.moves.length>=2&&!r.err){toRv();RUN=true;doImport()}},0));
 $('tImp').addEventListener('input',()=>{if(/xiangqi\.com\/(game|review)/i.test($('tImp').value)){$('eImp').textContent=LINKMSG;flashXq()}});
 $('cImp').onclick=()=>$('dImp').close();$('oImp').onclick=doImport;
