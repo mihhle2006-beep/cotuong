@@ -637,16 +637,17 @@ function cdbList(e,b,red,toRed){if(!e||e.st!=='ok')return'';const more=e.list.le
 function pfCard(){ // what the Pikafish source is doing while it is not ready
  const mb=x=>(x/1048576).toFixed(0);
  if(PF.st==='loading'||PF.st==='init'){const pct=PF.tot?Math.min(100,100*PF.got/PF.tot):0;
-  return `<div class="pfc"><p><b>${PF.st==='init'?'Đang khởi động Pikafish…':`Đang tải Pikafish: ${mb(PF.got)}/${mb(PF.tot||50308806)} MB`}</b> ${PF.cached?'(đã có sẵn trên máy)':'(chỉ tải lần đầu, lần sau dùng lại)'}</p><div class="bar"><i style="width:${PF.st==='init'?100:pct}%"></i></div></div><p class="note" style="margin:0 0 6px">Trong lúc chờ: điểm từ ChessDB.</p>`}
+  return `<div class="pfc"><p><b>${PF.st==='init'?'Đang khởi động Pikafish…':`Đang tải Pikafish: ${mb(PF.got)}/${mb(PF.tot||50308806)} MB`}</b> ${PF.cached?'(lấy bản đã lưu trên máy, không tải lại)':'(chỉ tải lần đầu, lần sau dùng lại)'}</p><div class="bar"><i style="width:${PF.st==='init'?100:pct}%"></i></div></div><p class="note" style="margin:0 0 6px">Trong lúc chờ: điểm từ ChessDB.</p>`}
  if(PF.st==='coi')return `<div class="pfc"><p><b>Đang bật chế độ chạy máy trong trình duyệt…</b> Trang sẽ tự tải lại một lần.</p></div>`;
  if(PF.st==='nosupport')return `<div class="pfc"><p><b>Trình duyệt này chưa chạy được Pikafish.</b> Cần trình duyệt mới (Chrome, Edge, Firefox) và trang mở qua https. Đang dùng ChessDB.</p><button class="btn" data-pfretry>Thử lại</button></div>`;
  if(PF.st==='error')return `<div class="pfc"><p><b>Pikafish gặp lỗi:</b> ${esc(PF.msg)}. Đang dùng ChessDB.</p><button class="btn" data-pfretry>Thử lại</button></div>`;
  return '';
 }
+const storeNote=()=>PF.store&&!PF.store.ok?`<p class="pfc" style="margin:0 0 10px"><b>Trình duyệt không cho lưu file máy (48 MB)</b>, nên lần sau mở trang sẽ phải tải lại. Thường do cửa sổ ẩn danh, ổ đĩa gần đầy, hoặc trình duyệt chặn lưu dữ liệu trang web. <small style="color:var(--mut)">Chi tiết: ${esc(PF.store.msg||'')}</small></p>`:'';
 function renderPf(i,fen,b,red,toRed){
- const v=EV.get(fen),run=PF.job&&PF.job.fen===fen&&!PF.job.ga;let h='';
+ const v=EV.get(fen),run=PF.job&&PF.job.fen===fen&&!PF.job.ga;let h=storeNote();
  $('src').textContent=v?`Pikafish · độ sâu ${v.d} · ${(v.nps/1e6).toFixed(1)} triệu thế/giây · ${PF.thr} luồng${run?' · đang tính':''}`:`Pikafish · ${PF.thr} luồng`;
- if(!v||!v.lines.length){$('eng').innerHTML=`<p class="ld">${gaRun?'Pikafish đang tính thế này trước, xong sẽ chấm tiếp cả ván…':'Pikafish đang tính…'}</p>`;renderEval(evalRed(i));return}
+ if(!v||!v.lines.length){$('eng').innerHTML=h+`<p class="ld">${gaRun?'Pikafish đang tính thế này trước, xong sẽ chấm tiếp cả ván…':'Pikafish đang tính…'}</p>`;renderEval(evalRed(i));return}
  const top=toRed(v.lines[0].s);renderEval(top);
  h+=evalHead(top)+duo(b,red,bestPv(fen))+lineRows(i,b,red,toRed,v.lines.map(x=>({u:x.u,s:x.s,pv:x.pv&&x.pv.length?x.pv:[x.u]})));
  if(!run&&!gaRun)h+=`<button class="more" data-deeper>Tính sâu hơn (độ sâu ${Math.min(40,v.d+4)}) ›</button>`;
@@ -707,7 +708,7 @@ function wantEngine(){
 function go(i){G.cur=Math.max(0,Math.min(G.moves.length,i));SEL=null;DOTS=[];save();render();wantEngine()}
 
 /* ---------- Pikafish in this browser (engine/pikafish.js, a Web Worker) ---------- */
-const PF={w:null,st:'off',thr:0,got:0,tot:0,cached:false,msg:'',mpv:0,out:0,job:null};
+const PF={w:null,st:'off',thr:0,got:0,tot:0,cached:false,msg:'',mpv:0,out:0,job:null,store:null};
 const LIVE=22,DEEP=new Map();
 const pfSend=c=>PF.w.postMessage(c);
 function pfStart(){
@@ -717,10 +718,12 @@ function pfStart(){
   if('serviceWorker' in navigator&&!tried&&location.protocol!=='file:'){PF.st='coi';renderEngine();enableIsolation()}else{PF.st='nosupport';renderEngine()}
   return}
  sessionStorage.removeItem('pt-coi');PF.st='loading';
+ try{if(navigator.storage&&navigator.storage.persist&&!/Firefox\//.test(navigator.userAgent))navigator.storage.persist().catch(()=>{})}catch(e){}
  try{PF.w=new Worker('engine/pikafish.js')}catch(err){PF.st='error';PF.msg=String(err);renderEngine();return}
  PF.w.onmessage=e=>{const d=e.data;
   if(d.type==='line')pfLine(d.line);
   else if(d.type==='progress'){PF.got=d.loaded;PF.tot=d.total;PF.cached=!!d.cached;if(d.loaded>=d.total)PF.st='init';soon()}
+  else if(d.type==='store'){PF.store=d;if(!d.ok)console.warn('Pikafish: không lưu được file mạng:',d.msg);soon()}
   else if(d.type==='ready'){PF.st='ready';PF.thr=d.threads;pfSend('setoption name Threads value '+d.threads);pfSend('setoption name Hash value 64');render();wantEngine()}
   else if(d.type==='error'){PF.st='error';PF.msg=d.msg;pfKill();render()}};
  PF.w.onerror=e=>{PF.st='error';PF.msg=e.message||'không chạy được';pfKill();render()};

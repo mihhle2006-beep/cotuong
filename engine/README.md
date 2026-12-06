@@ -15,7 +15,7 @@ Pikafish là phần mềm tự do theo giấy phép GNU GPL v3 (xem `COPYING.txt
 
 - `patch_uci.py` tách vòng đọc lệnh `UCIEngine::loop()` thành `UCIEngine::execute()` (chạy một lệnh), bản chạy trên máy tính vẫn như cũ;
 - `wasm_main.cpp` thay cho `src/main.cpp`: nhận lệnh qua hàm `uci_command()`, chuyển từng dòng máy in ra về trang mà không chặn luồng tìm kiếm;
-- `pre.js` là phần JavaScript của worker: tải và lưu file mạng (Cache API), xếp hàng lệnh tới khi máy sẵn sàng;
+- `pre.js` là phần JavaScript của worker: tải file mạng một lần rồi lưu trong trình duyệt (Cache API; nếu trình duyệt không có hoặc không chịu lưu thì IndexedDB), báo cho trang biết đã lưu ở đâu hoặc vì sao không lưu được, xếp hàng lệnh tới khi máy sẵn sàng. Đổi file mạng thì đổi tên `PF_CACHE` và `PF_KEY` để máy tải bản mới;
 - `build.sh` dịch lại tất cả.
 
 Dịch lại (cần Emscripten, đã thử với bản 3.1.6 của Ubuntu: `apt-get install emscripten`):

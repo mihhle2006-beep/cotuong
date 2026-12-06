@@ -55,7 +55,7 @@ Biểu tượng của trang (trên tab, khi lưu ra màn hình chính hoặc Doc
 
 Hai nguồn điểm, chọn ở đầu khung máy phân tích:
 
-- **Pikafish**: máy chạy ngay trong trình duyệt (WebAssembly, nhiều luồng; khoảng 1 triệu thế mỗi giây với 3 luồng). Lần đầu tải file mạng khoảng 48 MB, các lần sau dùng lại bản đã lưu. Xem thế đang mở tới độ sâu 22; chấm cả ván ở độ sâu 12, 16 hoặc 20 (ván 20 nước ở độ sâu 16 mất khoảng 6 giây). Các file máy ở thư mục `engine/`, cách dịch ở `pikafish/wasm/` (xem `engine/README.md`).
+- **Pikafish**: máy chạy ngay trong trình duyệt (WebAssembly, nhiều luồng; khoảng 1 triệu thế mỗi giây với 3 luồng). Lần đầu tải file mạng khoảng 48 MB, các lần sau dùng lại bản đã lưu trong trình duyệt (Cache API, hoặc IndexedDB nếu trình duyệt không cho dùng Cache API); cập nhật trang không làm tải lại file này. Nếu trình duyệt không cho lưu ở đâu cả, khung máy phân tích báo rõ lý do. Xem thế đang mở tới độ sâu 22; chấm cả ván ở độ sâu 12, 16 hoặc 20 (ván 20 nước ở độ sâu 16 mất khoảng 6 giây). Các file máy ở thư mục `engine/`, cách dịch ở `pikafish/wasm/` (xem `engine/README.md`).
 - **ChessDB**: cơ sở dữ liệu cờ tướng trực tuyến được máy chấm sẵn rất sâu; trang chỉ gửi thế cờ đang xem. Thế lạ mà ChessDB chưa có thì trang gửi yêu cầu phân tích và tự hỏi lại sau.
 
 ## Các biến khai cuộc được dựng thế nào
