@@ -774,7 +774,7 @@ function branchAt(){for(let i=0;i<G.moves.length;i++)if(G.moves[i].par.kids[0]!=
 function toMain(){const j=branchAt();for(let n=G.root;n.kids.length;n=n.kids[0])n.sel=0;relink();go(j<0?G.cur:j)}
 
 /* ---------- whole-game analysis ---------- */
-let gaRun=0;
+let gaRun=0;window.pageBusy=()=>!!gaRun; // the update check (end of page) waits while a whole-game analysis runs
 async function analyseGame(){
  if(gaRun){gaRun=0;pfStop();return}
  if(SRC==='pf'&&PF.st==='ready')return analyseGamePf();
@@ -1064,6 +1064,38 @@ window.__pt={G,C,EV,PF,parseGame,nameVN,nameWX,toFen,P:()=>P,RT:()=>RT,play,go,a
  document.addEventListener('click',e=>{if(!m.hidden&&!e.target.closest('.pick'))set(false)});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
  try{for(const[k,t]of[['hoc','kct-last-hoc'],['luyen','kct-last-luyen']]){const v=localStorage.getItem(t),a=document.querySelector(`.tabs a[data-t=${k}]`);if(v&&a)a.href=a.getAttribute('href').replace(/#.*$/,'#'+v)}}catch(e){}
+})();
+</script>
+<script>
+/* New version of the page: reload by itself. Useful when the page stays open for days, e.g. as an app in the Dock.
+   The page keeps a fingerprint of itself and asks the server again when you come back to it and every 15 minutes
+   (the browser revalidates with the ETag, so an unchanged page costs a tiny "not modified" reply). When it changed,
+   the page reloads at once if you are coming back to it, or shows a "Tải lại" button if you are in the middle of
+   something (an open dialog, or a whole-game analysis on the analysis page). The game, branches and lesson progress
+   are kept in the browser, so a reload loses nothing. */
+(function(){
+ if(location.protocol==='file:'||!window.fetch)return;
+ const url=location.pathname,fp=t=>{let x=2166136261;for(let i=0;i<t.length;i++){x^=t.charCodeAt(i);x=Math.imul(x,16777619)}return (x>>>0).toString(36)+'.'+t.length};
+ const get=mode=>fetch(url,{cache:mode,credentials:'same-origin'}).then(r=>r.ok?r.text():null).then(t=>t?fp(t):null).catch(()=>null);
+ const busy=()=>!!document.querySelector('dialog[open]')||!!(window.pageBusy&&window.pageBusy());
+ let base=null,newer=false,last=Date.now(),bar=null;
+ get('force-cache').then(x=>{base=x});
+ function reload(){try{sessionStorage.setItem('upd-at',Date.now())}catch(e){}location.reload()}
+ function show(){if(bar)return;bar=document.createElement('div');bar.setAttribute('role','status');
+  bar.style.cssText='position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:10px;align-items:center;background:#fff;color:#1c2b23;border:1px solid #bcd6c5;border-left:4px solid #1f7a4c;border-radius:12px;padding:8px 10px 8px 14px;box-shadow:0 8px 24px rgba(10,50,30,.18);font:14.5px/1.4 inherit';
+  bar.innerHTML='<span>Trang vừa có bản mới.</span><button type="button" style="font:inherit;font-weight:600;border:0;border-radius:9px;background:#1f7a4c;color:#fff;padding:6px 12px;cursor:pointer">Tải lại</button>';
+  bar.querySelector('button').onclick=reload;document.body.appendChild(bar)}
+ async function check(back,force){
+  if(!base)return;
+  if(!newer){if(!force&&Date.now()-last<60000)return;last=Date.now();const x=await get('no-cache');if(!x||x===base)return;newer=true}
+  let recent=0;try{recent=+sessionStorage.getItem('upd-at')||0}catch(e){}
+  if((back||document.hidden)&&!busy()&&Date.now()-recent>120000){reload();return}
+  show();
+ }
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check(true)});
+ addEventListener('focus',()=>check(true));
+ addEventListener('pageshow',e=>{if(e.persisted)check(true,true)});
+ setInterval(()=>check(false,true),15*60000);
 })();
 </script>
 </body>

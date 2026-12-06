@@ -47,6 +47,8 @@ Dán một ván thật vào là trang chấm từng nước, giống các phần
 - nút **Xếp thế cờ**: xếp quân thành một thế bất kỳ rồi cho máy phân tích từ đó, không cần đi lại từng nước. Bấm một quân trong bảng quân rồi bấm ô trên bàn để đặt (bấm lại để bỏ), kéo quân để dời, chọn bên đến lượt; có nút lấy thế đang xem, thế ban đầu, chỉ để hai tướng, và ô FEN để dán. Trang đếm số quân mỗi loại, khoanh đỏ quân đứng sai chỗ (sĩ ra ngoài cung, tượng qua sông, tốt đi lùi…) và báo thế không hợp lệ (thiếu tướng, hai tướng đối mặt, bên vừa đi còn bị chiếu). Dán một chuỗi FEN không kèm nước nào vào hộp "Nhập ván" cũng mở thế đó;
 - ván được lưu trong trình duyệt và trong đường link, nên chép link là gửi được cả ván.
 
+Trang tự cập nhật khi để mở lâu (ví dụ cài thành ứng dụng trên Dock): mỗi khi quay lại cửa sổ và cứ 15 phút, trang hỏi lại máy chủ xem có bản mới không (trình duyệt hỏi bằng ETag nên trang không đổi thì gần như không tốn gì). Có bản mới thì trang tự tải lại khi bạn quay lại; nếu đang dở việc (hộp thoại đang mở, đang chấm cả ván) thì hiện nút "Tải lại" ở góc dưới. Ván, các nhánh và tiến độ bài học được lưu trong trình duyệt nên tải lại không mất gì.
+
 Biểu tượng của trang (trên tab, khi lưu ra màn hình chính hoặc Dock) là một quân cờ: 帥 cho trang học, 炮 cho trang phân tích, 將 cho trang thế cờ. Các file ở thư mục `icons/` (ảnh PNG nhiều cỡ và file `.webmanifest` để cài trang như một ứng dụng).
 
 `the-co-den-di.html` là trang phân tích riêng một thế cờ (đến lượt Đen): bàn cờ Đen ở dưới, 5 nước cho Đen kèm điểm, bấm từng nước để xem mũi tên và đi theo biến của máy (Pikafish, độ sâu 26), cùng ghi chú điều cần nhớ ở thế đó. Kết quả tính sẵn bằng Pikafish nên trang mở là xem được ngay.
