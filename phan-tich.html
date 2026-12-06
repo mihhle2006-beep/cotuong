@@ -646,7 +646,7 @@ function pfCard(){ // what the Pikafish source is doing while it is not ready
 function renderPf(i,fen,b,red,toRed){
  const v=EV.get(fen),run=PF.job&&PF.job.fen===fen&&!PF.job.ga;let h='';
  $('src').textContent=v?`Pikafish · độ sâu ${v.d} · ${(v.nps/1e6).toFixed(1)} triệu thế/giây · ${PF.thr} luồng${run?' · đang tính':''}`:`Pikafish · ${PF.thr} luồng`;
- if(!v||!v.lines.length){$('eng').innerHTML=`<p class="ld">${gaRun?'Đang chấm cả ván, thế này sẽ có điểm khi tới lượt…':'Pikafish đang tính…'}</p>`;renderEval(evalRed(i));return}
+ if(!v||!v.lines.length){$('eng').innerHTML=`<p class="ld">${gaRun?'Pikafish đang tính thế này trước, xong sẽ chấm tiếp cả ván…':'Pikafish đang tính…'}</p>`;renderEval(evalRed(i));return}
  const top=toRed(v.lines[0].s);renderEval(top);
  h+=evalHead(top)+duo(b,red,bestPv(fen))+lineRows(i,b,red,toRed,v.lines.map(x=>({u:x.u,s:x.s,pv:x.pv&&x.pv.length?x.pv:[x.u]})));
  if(!run&&!gaRun)h+=`<button class="more" data-deeper>Tính sâu hơn (độ sâu ${Math.min(40,v.d+4)}) ›</button>`;
@@ -752,7 +752,8 @@ function pfSearch(fen,{mpv=3,depth=LIVE,ga=false}={},onInfo){
 function pfStop(){if(PF.job&&PF.w)pfSend('stop')}
 let rq=0;function soon(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;drawBoard();renderEngine();renderStatus();renderHero()})}
 function pfLive(){
- if(SRC!=='pf'||PF.st!=='ready'||gaRun)return;
+ if(SRC!=='pf'||PF.st!=='ready')return;
+ if(gaRun){gaNudge();return}
  const i=G.cur,fen=fenAt(i),b=P[i],red=RT[i];
  if(terminal(b,red)){pfStop();return}
  const want=DEEP.get(fen)||LIVE,e=EV.get(fen);
@@ -789,16 +790,31 @@ async function analyseGame(){
  render();
 }
 
+// While the game is being scored, the position on the board is never left waiting: if it has no score yet,
+// the engine stops what it is doing, scores that position, then goes back to the list.
+let GA_D=16;const gaDone=new Set();
+const gaNeed=fen=>{const e=EV.get(fen);return !gaDone.has(fen)&&!(e&&e.lines.length&&e.d>=GA_D)};
+const gaWantsView=()=>!terminal(P[G.cur],RT[G.cur])&&gaNeed(fenAt(G.cur));
+function gaNudge(){if(PF.job&&PF.job.fen!==fenAt(G.cur)&&gaWantsView()){PF.job.nudged=1;pfStop()}}
 async function analyseGamePf(){
- const my=gaRun=Date.now(),n=G.moves.length,D=+$('gaD').value;if(!n){$('gaSt').textContent='Chưa có nước nào để chấm.';gaRun=0;return}
- $('bGA').textContent='Dừng';$('gaBar').hidden=false;const t0=Date.now();
- for(let i=0;i<=n&&gaRun===my;i++){
-  $('gaSt').textContent=`Pikafish đang chấm thế ${i}/${n} (độ sâu ${D})…`;$('gaBi').style.width=(100*i/n)+'%';
-  const fen=fenAt(i),e=EV.get(fen);if(terminal(P[i],RT[i])||(e&&e.d>=D))continue;
-  await pfSearch(fen,{mpv:1,depth:D,ga:true});
-  if(i%2===0||i===n){renderMoves();renderGraph();renderSummary();renderStatus();renderHero();if(i===G.cur)renderEngine()}
+ const my=gaRun=Date.now(),n=G.moves.length,D=GA_D=+$('gaD').value;if(!n){$('gaSt').textContent='Chưa có nước nào để chấm.';gaRun=0;return}
+ $('bGA').textContent='Dừng';$('gaBar').hidden=false;const t0=Date.now();gaDone.clear();
+ // the line on view when the button was pressed: looking at another branch meanwhile does not change what gets scored
+ const L=[];for(let i=0;i<=n;i++)L.push(terminal(P[i],RT[i])?null:fenAt(i));
+ let k=0,cnt=0;
+ while(gaRun===my&&PF.st==='ready'){
+  let fen,j;
+  if(gaWantsView()){fen=fenAt(G.cur);renderEngine();j=await pfSearch(fen,{mpv:3,depth:D},()=>{if(fenAt(G.cur)===fen)soon()})}
+  else{
+   while(k<=n&&(!L[k]||!gaNeed(L[k])))k++;
+   if(k>n)break;
+   fen=L[k];$('gaSt').textContent=`Pikafish đang chấm thế ${k}/${n} (độ sâu ${D})…`;$('gaBi').style.width=(100*k/n)+'%';
+   j=await pfSearch(fen,{mpv:1,depth:D,ga:true});
+  }
+  if(!j.cancel&&!j.nudged)gaDone.add(fen); // a search cut short to look at the board first is done again later
+  if(++cnt%2===0||fen===fenAt(G.cur)||k>=n){renderMoves();renderGraph();renderSummary();renderStatus();renderHero();renderEngine()}
  }
- const done=gaRun===my;gaRun=0;$('bGA').textContent='Chấm từng nước của ván';$('gaBar').hidden=true;
+ const done=gaRun===my&&PF.st==='ready';gaRun=0;$('bGA').textContent='Chấm từng nước của ván';$('gaBar').hidden=true;
  $('gaSt').textContent=done?`Đã chấm xong ${n} nước bằng Pikafish (độ sâu ${D}) trong ${Math.round((Date.now()-t0)/1000)} giây.`:'Đã dừng.';
  render();wantEngine();
 }
