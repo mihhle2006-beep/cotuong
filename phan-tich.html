@@ -117,9 +117,9 @@ main{max-width:1500px;margin:0 auto;padding:16px max(3vw,14px) 28px;display:grid
 .mvs button.on{background:var(--soft);border-color:var(--pri)}
 .mvs .r{color:var(--red)}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
-.q-best{background:#1f7a4c}.q-good{background:#7cc49e}.q-inacc{background:#e0a21b}.q-mist{background:#e8590c}.q-blun{background:#c62828}.q-unk{background:transparent;border:1px dashed var(--mut)}
+.q-brill{background:#139e9a}.q-best{background:#1f7a4c}.q-exc{background:#8a4fc4}.q-good{background:#2f80d1}.q-inacc{background:#e0a21b}.q-mist{background:#e8590c}.q-blun{background:#c62828}.q-unk{background:transparent;border:1px dashed var(--mut)}
 .pill{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:999px;white-space:nowrap}
-.p-best{background:#dff1e6;color:var(--pri)}.p-good{background:var(--okbg);color:var(--ok)}.p-inacc{background:var(--warnbg);color:var(--acc)}.p-mist,.p-blun{background:var(--badbg);color:var(--bad)}.p-unk{background:var(--soft);color:var(--mut);border:1px solid var(--line)}
+.p-brill{background:#d9f2f1;color:#0b7672}.p-best{background:#dff1e6;color:var(--pri)}.p-exc{background:#efe5f8;color:#6b33a3}.p-good{background:#e3eefa;color:#1d5fa6}.p-inacc{background:var(--warnbg);color:var(--acc)}.p-mist,.p-blun{background:var(--badbg);color:var(--bad)}.p-unk{background:var(--soft);color:var(--mut);border:1px solid var(--line)}
 .eh{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
 .eh .big{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;padding:9px 12px;border-radius:12px;background:var(--soft2);color:var(--pri);white-space:nowrap}
 .eh .big.r{background:#fdecea;color:var(--red)}.eh .big.b{background:#eceff0;color:#2b3530}
@@ -261,7 +261,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px) 30px;color:var(--m
 <label class="gd" id="gdW" hidden>Độ sâu Pikafish <select id="gaD"><option value="12">Nhanh · 12</option><option value="16" selected>Vừa · 16</option><option value="20">Kỹ · 20</option></select></label>
 <button class="btn main" id="bGA" style="width:100%">Chấm từng nước của ván</button>
 <div class="bar" id="gaBar" hidden><i id="gaBi"></i></div>
-<p class="note" id="gaSt">Máy chấm điểm sau mỗi nước, rồi so nước đã đi với nước tốt nhất: <b>Tốt nhất</b>, <b>Tốt</b> (mất tối đa 0.5 tốt), <b>Chưa chính xác</b> (đến 1.5), <b>Sai</b> (đến 3), <b>Sai nặng</b> (hơn 3).</p>
+<p class="note" id="gaSt">Máy chấm điểm sau mỗi nước, rồi so nước đã đi với nước tốt nhất: <b>Tuyệt diệu</b> (!!: nước tốt nhất mà để quân cho đối phương ăn, ăn vào là mắc bẫy), <b>Tốt nhất</b>, <b>Tuyệt vời</b> (mất dưới 0.2 tốt), <b>Tốt</b> (đến 0.5), <b>Không chính xác</b> (đến 1.5), <b>Sai lầm</b> (đến 3), <b>Sai lầm nghiêm trọng</b> (hơn 3). <b>Độ chính xác</b> tính từ cơ hội thắng mất đi sau mỗi nước, nên gần với số của xiangqi.com chứ không trùng hẳn.</p>
 <svg class="graph" id="gr" viewBox="0 0 300 120" role="img" aria-label="Biểu đồ điểm theo từng nước"></svg>
 <div id="gaSum"></div></div>
 </section>
@@ -474,7 +474,8 @@ function scShort(v){if(Math.abs(v)>=MATE)return (v>0?'+':'−')+'M'+Math.ceil((3
 function scWord(v){return v>=MATE?'Đỏ thắng':v<=-MATE?'Đen thắng':v>=300?'Đỏ hơn rõ':v>=50?'Đỏ hơn':v<=-300?'Đen hơn rõ':v<=-50?'Đen hơn':'Cân bằng'}
 const scCls=v=>v>=50?'r':v<=-50?'b':'e';
 const redPct=v=>Math.abs(v)>=MATE?(v>0?100:0):100/(1+Math.exp(-v/250));
-const QUAL={best:'Tốt nhất',good:'Tốt',inacc:'Chưa chính xác',mist:'Sai',blun:'Sai nặng',unk:'Chưa có dữ liệu'};
+const QUAL={brill:'Tuyệt diệu',best:'Tốt nhất',exc:'Tuyệt vời',good:'Tốt',inacc:'Không chính xác',mist:'Sai lầm',blun:'Sai lầm nghiêm trọng',unk:'Chưa có dữ liệu'}; // the names xiangqi.com's review uses
+const QK=['brill','best','exc','good','inacc','mist','blun'];
 let SRC=store.get('pt-src','cdb'); // 'pf' = Pikafish in this browser, 'cdb' = ChessDB
 const EV=new Map(); // fen -> Pikafish result {d, lines:[{u,s,pv,d}], nps}; scores from the side to move
 function bestOf(fen){ // best move and score from the side to move, from the chosen source (Pikafish falls back to ChessDB)
@@ -482,14 +483,31 @@ function bestOf(fen){ // best move and score from the side to move, from the cho
  const b=best(C.get(fen));return b?{u:b.u,s:b.s,src:'cdb'}:null}
 function scoreOf(fen,u,src){if(src==='pf'){const e=EV.get(fen),l=e&&e.lines.find(x=>x.u===u);return l?l.s:null}
  const e=C.get(fen),h=e&&e.st==='ok'&&e.list.find(x=>x.u===u);return h?h.s:null}
+// Piece values in pawns, for spotting a sacrifice (a pawn across the river counts 2)
+const PVAL={R:9,C:4.5,H:4,E:2,A:2,P:1,K:0},pval=(p,r)=>{const t=p.toUpperCase();return t==='P'&&(isR(p)?r<=4:r>=5)?2:PVAL[t]};
+const SAC=new Map();
+function sacOf(i){ // the piece move i leaves where the other side can take it and come out ahead: {p, net} or null
+ const key=fenAt(i)+' '+G.moves[i].u;if(SAC.has(key))return SAC.get(key);
+ const m=G.moves[i].m,b0=P[i],b1=P[i+1],red=RT[i],r=m[2],c=m[3],mine=b1[r][c],gain=b0[r][c]!=='.'?pval(b0[r][c],r):0;let take=0;
+ for(const x of allLegal(b1,!red)){if(x[2]!==r||x[3]!==c)continue;
+  const b2=apply(b1,x),back=allLegal(b2,red).some(y=>y[2]===r&&y[3]===c); // can the mover take back on that square?
+  take=Math.max(take,pval(mine,r)-(back?pval(b2[r][c],r):0))}
+ const out=take-gain>=2?{p:mine,net:take-gain}:null;SAC.set(key,out);return out;
+}
+const wpc=cp=>100/(1+Math.exp(-cp/250)); // chance to win (%) for a score, same curve as the eval bar
 function moveEval(i){ // move i goes from P[i] to P[i+1]; scores from the mover's side
  const b0=bestOf(fenAt(i));if(!b0)return null;
  const u=G.moves[i].u;let s=scoreOf(fenAt(i),u,b0.src);
  if(s===null){if(terminal(P[i+1],RT[i+1]))s=29999;else{const b1=bestOf(fenAt(i+1));if(b1)s=-b1.s}}
  if(s===null)return{best:b0,s:null,q:'unk'};
  const loss=Math.max(0,b0.s-s);
- const q=u===b0.u||loss===0?'best':loss<=50?'good':loss<=150?'inacc':loss<=300?'mist':'blun';
- return{best:b0,s,loss,q};
+ let q=u===b0.u||loss===0?'best':loss<=20?'exc':loss<=50?'good':loss<=150?'inacc':loss<=300?'mist':'blun';
+ // Tuyệt diệu (!!): the best move (or within 0.2) that leaves a piece to be taken at a loss, and taking it is a trap.
+ // Not when the mover was already far ahead (unless it leads to mate) or is losing after it.
+ if((q==='best'||q==='exc')&&(b0.s<500||b0.s>=MATE)&&s>-200&&sacOf(i))q='brill';
+ // accuracy of the move: how much chance to win it gives away (the formula Lichess uses)
+ const acc=Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*Math.max(0,wpc(b0.s)-wpc(s)))-3.1669));
+ return{best:b0,s,loss,q,acc};
 }
 function evalRed(i){ // evaluation of position i from Red's side, if known
  if(terminal(P[i],RT[i]))return RT[i]?-29999:29999;const b=bestOf(fenAt(i));if(b)return RT[i]?b.s:-b.s;
@@ -504,7 +522,7 @@ function piece(x,y,ch,s){
  else{const w=VN[ch.toUpperCase()],long=w.length>=4,fs=long?13.5:15;s.push(`<text x="${x}" y="${y+fs/2.8}" text-anchor="middle"${long?' textLength="28" lengthAdjust="spacingAndGlyphs"':''} style="font:700 ${fs}px 'Be Vietnam Pro',sans-serif;fill:${ink}">${w}</text>`)}
 }
 const ARW={me:'#2f7fd6',opp:'#e2566b',br:'#2b8f55'},LM='#d99a1e'; // arrows: engine's best move (blue), the other side's answer (pink), numbered branches tried here (green); last move (gold)
-const QB={best:'#1f9d55',good:'#5bb283',inacc:'#e0a21b',mist:'#e8590c',blun:'#c62828'}; // move-quality badge colours
+const QB={brill:'#139e9a',best:'#1f9d55',exc:'#8a4fc4',good:'#2f80d1',inacc:'#e0a21b',mist:'#e8590c',blun:'#c62828'}; // move-quality badge colours
 function draw(svg,pos,o={}){
  const F=!!o.flip,X=c=>M+(F?8-c:c)*Q,Y=r=>T+(F?9-r:r)*Q,LN='#7fa28d',s=[];
  const ln=(a,b,c,d,w)=>s.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${LN}" stroke-width="${w||1}"/>`);
@@ -541,7 +559,7 @@ function draw(svg,pos,o={}){
  if(o.badge){const{r,c,q}=o.badge,x=X(c)+14.5,y=Y(r)-14.5,g=QB[q];if(g){ // quality of the move just played, on the piece that moved
   const star=[...Array(10)].map((_,j)=>{const t=-Math.PI/2+j*Math.PI/5,rr=j%2?2.3:5.2;return (j?'L':'M')+(x+rr*Math.cos(t)).toFixed(2)+' '+(y+rr*Math.sin(t)).toFixed(2)}).join('')+'z';
   s.push(`<circle cx="${x}" cy="${y}" r="8.6" fill="${g}" stroke="#fff" stroke-width="1.6"/>`+(q==='best'?`<path d="${star}" fill="#fff"/>`:q==='good'?`<path d="M${x-3.6} ${y+.2}L${x-1.1} ${y+2.7}L${x+3.7} ${y-2.4}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
-   :`<text x="${x}" y="${y+3.4}" text-anchor="middle" style="font:700 9.5px 'Be Vietnam Pro',sans-serif;fill:#fff">${{inacc:'?!',mist:'?',blun:'??'}[q]}</text>`))}}
+   :`<text x="${x}" y="${y+3.4}" text-anchor="middle" style="font:700 9.5px 'Be Vietnam Pro',sans-serif;fill:#fff">${{brill:'!!',exc:'!',inacc:'?!',mist:'?',blun:'??'}[q]}</text>`))}}
  svg.innerHTML=s.join('');
 }
 function tap(svg,flip,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());
@@ -580,7 +598,9 @@ function drawBoard(){
 function renderStatus(){
  const i=G.cur,b=P[i],red=RT[i],n=G.moves.length;let t=`<b>Nước ${i}/${n}</b>`;
  if(i>0){const{n:no,red:r}=plyNo(i-1),x=G.moves[i-1];t+=` · <span class="lm" aria-hidden="true"></span>${no}. ${r?'Đỏ':'Đen'} vừa đi <b>${esc(NOT==='wx'?x.wx:x.vn)}</b>`;
-  const me=moveEval(i-1);if(me)t+=` <span class="pill p-${me.q}">${QUAL[me.q]}</span>`+(me.q!=='best'&&me.q!=='unk'?` · máy chọn ${esc(mvName(P[i-1],fromUci(me.best.u)))}`:'')}
+  const me=moveEval(i-1);if(me){t+=` <span class="pill p-${me.q}">${QUAL[me.q]}</span>`;
+   if(me.q==='brill'){const sc=sacOf(i-1);t+=` · để ${VN[sc.p.toUpperCase()]} cho ${r?'Đen':'Đỏ'} ăn, nhưng ăn vào là mắc bẫy`}
+   if(me.q!=='unk'&&me.best.u!==x.u)t+=` · máy chọn ${esc(mvName(P[i-1],fromUci(me.best.u)))}`}}
  if(terminal(b,red))t+=`<br>${red?'Đỏ':'Đen'} ${inCheck(b,red)?'bị chiếu bí':'hết nước đi'}: <b>${red?'Đen':'Đỏ'} thắng</b>.`;
  else t+=`<br>Đến lượt <b>${red?'Đỏ':'Đen'}</b>${inCheck(b,red)?' (đang bị chiếu)':''}. Bấm quân để đi tiếp.`;
  const j=branchAt();if(j>=0){const{n:no,red:r}=plyNo(j);t+=`<br>Đang xem nhánh rẽ ở nước ${no} của ${r?'Đỏ':'Đen'}. <button class="bk" data-back>Về ván gốc</button>`}
@@ -661,28 +681,32 @@ function renderGraph(){
  const pts=[];for(let i=0;i<=n;i++){const v=evalRed(i);pts.push(v==null?null:[X(i),Y(v)])}
  let d='',open=false;pts.forEach(p=>{if(p){d+=(open?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1);open=true}else open=false});
  if(d)s+=`<path d="${d}" fill="none" stroke="#1f7a4c" stroke-width="2" stroke-linejoin="round"/>`;
- for(let i=0;i<n;i++){const me=moveEval(i),p=pts[i+1];if(me&&p&&['mist','blun','inacc'].includes(me.q))s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${me.q==='inacc'?2.6:3.4}" fill="${{inacc:'#e0a21b',mist:'#e8590c',blun:'#c62828'}[me.q]}"/>`}
+ for(let i=0;i<n;i++){const me=moveEval(i),p=pts[i+1];if(me&&p&&['brill','mist','blun','inacc'].includes(me.q))s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${me.q==='inacc'?2.6:3.4}" fill="${QB[me.q]}"/>`}
  s+=`<line x1="${X(G.cur)}" y1="${y0}" x2="${X(G.cur)}" y2="${y1}" stroke="#1f7a4c" stroke-width="1.5" opacity=".6"/>`;
  s+=`<text x="${x0}" y="${H-2}" font-size="9" fill="currentColor" opacity=".7">Đầu ván</text><text x="${x1}" y="${H-2}" text-anchor="end" font-size="9" fill="currentColor" opacity=".7">${n?'Nước '+n:''}</text>`;
  $('gr').innerHTML=s;
 }
+function tally(){ // per side: count of each label, points lost, accuracy
+ const n=G.moves.length,t={r:{c:{},l:0,a:0,k:0},b:{c:{},l:0,a:0,k:0}},bad=[],brill=[];
+ for(let i=0;i<n;i++){const me=moveEval(i);if(!me||me.q==='unk')continue;const x=t[plyNo(i).red?'r':'b'];
+  x.c[me.q]=(x.c[me.q]||0)+1;x.l+=Math.min(me.loss,1000);x.a+=me.acc;x.k++;if(me.loss>150)bad.push([me.loss,i]);if(me.q==='brill')brill.push(i)}
+ return{t,bad,brill,known:t.r.k+t.b.k};
+}
+const accTxt=x=>x.k?Math.round(x.a/x.k)+'%':'–';
 function renderSummary(){
  const n=G.moves.length;if(!n){$('gaSum').innerHTML='';return}
- const cnt={r:{},b:{}},loss={r:[0,0],b:[0,0]},bad=[];let known=0;
- for(let i=0;i<n;i++){const me=moveEval(i);if(!me||me.q==='unk')continue;known++;const sd=plyNo(i).red?'r':'b';cnt[sd][me.q]=(cnt[sd][me.q]||0)+1;loss[sd][0]+=Math.min(me.loss,1000);loss[sd][1]++;if(me.loss>150)bad.push([me.loss,i])}
- if(!known){$('gaSum').innerHTML='';return}
- const row=(q,l)=>`<span>${l}</span><span>${cnt.r[q]||0}</span><span>${cnt.b[q]||0}</span>`;
- const avg=sd=>loss[sd][1]?(loss[sd][0]/loss[sd][1]/100).toFixed(2)+' tốt':'–';
- let h=`<div class="sum"><span class="h">Đã chấm ${known}/${n} nước</span><span class="h" style="color:var(--red)">Đỏ</span><span class="h">Đen</span>${row('best','Tốt nhất')}${row('good','Tốt')}${row('inacc','Chưa chính xác')}${row('mist','Sai')}${row('blun','Sai nặng')}<span>Mất trung bình mỗi nước</span><span>${avg('r')}</span><span>${avg('b')}</span></div>`;
+ const{t,bad,brill,known}=tally();if(!known){$('gaSum').innerHTML='';return}
+ const row=q=>`<span><i class="dot q-${q}" style="display:inline-block;vertical-align:-1px;margin-right:6px"></i>${QUAL[q]}</span><span>${t.r.c[q]||0}</span><span>${t.b.c[q]||0}</span>`;
+ const avg=x=>x.k?(x.l/x.k/100).toFixed(2)+' tốt':'–';
+ let h=`<div class="sum"><span class="h">Đã chấm ${known}/${n} nước</span><span class="h" style="color:var(--red)">Đỏ</span><span class="h">Đen</span><b>Độ chính xác</b><b>${accTxt(t.r)}</b><b>${accTxt(t.b)}</b>${QK.map(row).join('')}<span>Mất trung bình mỗi nước</span><span>${avg(t.r)}</span><span>${avg(t.b)}</span></div>`;
+ const btn=(i,pill,to=i)=>{const{n:no,red}=plyNo(i),x=G.moves[i];return `<button data-go="${to}"><span>${no}. ${red?'Đỏ':'Đen'} ${esc(NOT==='wx'?x.wx:x.vn)}</span>${pill}</button>`};
+ if(brill.length)h+=`<p class="note" style="margin-top:10px">Nước tuyệt diệu (bấm để xem):</p><div class="worst">`+brill.map(i=>btn(i,`<span class="pill p-brill">!! để ${VN[sacOf(i).p.toUpperCase()]}</span>`,i+1)).join('')+'</div>';
  bad.sort((a,b)=>b[0]-a[0]);
- if(bad.length)h+=`<p class="note" style="margin-top:10px">Các nước mất nhiều nhất (bấm để xem):</p><div class="worst">`+bad.slice(0,6).map(([l,i])=>{const{n:no,red}=plyNo(i),x=G.moves[i],me=moveEval(i);
-  return `<button data-go="${i}"><span>${no}. ${red?'Đỏ':'Đen'} ${esc(NOT==='wx'?x.wx:x.vn)}</span><span class="pill p-${me.q}">mất ${(l/100).toFixed(1)}</span></button>`}).join('')+'</div>';
+ if(bad.length)h+=`<p class="note" style="margin-top:10px">Các nước mất nhiều nhất (bấm để xem):</p><div class="worst">`+bad.slice(0,6).map(([l,i])=>btn(i,`<span class="pill p-${moveEval(i).q}">mất ${(l/100).toFixed(1)}</span>`)).join('')+'</div>';
  $('gaSum').innerHTML=h;
 }
-function renderHero(){const n=G.moves.length,loss={r:[0,0],b:[0,0]};
- for(let i=0;i<n;i++){const me=moveEval(i);if(!me||me.q==='unk')continue;const sd=plyNo(i).red?'r':'b';loss[sd][0]+=Math.min(me.loss,1000);loss[sd][1]++}
- const avg=sd=>loss[sd][1]?(loss[sd][0]/loss[sd][1]/100).toFixed(2):'–';
- $('heroS').innerHTML=[[`${G.cur}/${n}`,'Nước'],[avg('r'),'Đỏ mất TB'],[avg('b'),'Đen mất TB']].map(([v,l])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}
+function renderHero(){const n=G.moves.length,{t}=tally();
+ $('heroS').innerHTML=[[`${G.cur}/${n}`,'Nước'],[accTxt(t.r),'Đỏ chính xác'],[accTxt(t.b),'Đen chính xác']].map(([v,l])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}
 function render(){drawBoard();renderStatus();renderMoves();renderEngine();renderGraph();renderSummary();renderHero()}
 
 /* ---------- engine requests for the current position ---------- */
