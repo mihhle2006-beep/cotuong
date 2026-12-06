@@ -34,7 +34,7 @@ Gặp Tiên nhân chỉ lộ, cách đáp tốt nhất cho Đen là Tốt để 
 
 ## Trang phân tích ván (`phan-tich.html`)
 
-Dán một ván thật vào là trang chấm từng nước, giống các phần mềm phân tích cờ tướng. Trên máy tính và máy tính bảng, cả trang nằm gọn trong một màn hình: hàng nút thu thành một dòng, bàn cờ tự co theo chiều cao cửa sổ, cột nước đi và cột máy phân tích tự cuộn bên trong.
+Dán một ván thật vào là trang chấm từng nước, giống các phần mềm phân tích cờ tướng. Trên máy tính và máy tính bảng, cả trang nằm gọn trong một màn hình: hàng nút thu thành một dòng, bàn cờ chiếm hết chiều cao cửa sổ (dòng "vừa đi nước gì" chuyển lên đầu cột máy phân tích, các nút đi nước và nút "đi theo" nằm chung một hàng dưới bàn cờ), cột nước đi và cột máy phân tích tự cuộn bên trong.
 
 
 - bàn cờ có thanh điểm; nước vừa đi được đánh dấu bằng vòng tròn ở chỗ quân rời đi và quầng sáng dưới quân vừa đi, kèm huy hiệu chất lượng nước (sao: tốt nhất, dấu tích: tốt, ?!, ?, ??); mũi tên mảnh: xanh dương là nước tốt nhất của bên đến lượt, hồng là nước bên kia đáp lại; xanh lá có số 1, 2, 3… là các nhánh đã đi thử ở thế này, đánh số theo thứ tự đi (1 là nước trong ván); số nằm ngay ô quân đến (ăn quân thì ở góc quân bị ăn) nên các nhánh chung một đường vẫn tách bạch, rê chuột lên một nhánh trong danh sách thì mũi tên của nhánh đó đậm lên, các nhánh khác mờ đi;
