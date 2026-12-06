@@ -117,8 +117,30 @@ main{max-width:1500px;margin:0 auto;padding:16px max(3vw,14px) 28px;display:grid
 .eh{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
 .eh .big{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;padding:9px 12px;border-radius:12px;background:var(--soft2);color:var(--pri);white-space:nowrap}
 .eh .big.r{background:#fdecea;color:var(--red)}.eh .big.b{background:#eceff0;color:#2b3530}
-.eh .w{display:flex;flex-direction:column;line-height:1.35}.eh .w b{font-weight:600;font-size:15.5px}.eh .w small{color:var(--mut);font-size:12.5px}
+.eh .w{display:flex;flex-direction:column;line-height:1.35;min-width:0}.eh .w b{font-weight:600;font-size:15.5px}.eh .w small{color:var(--mut);font-size:12.5px}
 .duo{display:grid;gap:6px;margin:0 0 12px}
+@media(min-width:781px) and (min-height:540px){
+.hero .lead{display:none}
+.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero-in{padding:8px max(3vw,14px) 9px;align-items:center;gap:8px 24px}
+.hero-act{margin-top:0}
+.hero-act{gap:6px}.hero .hbtn{min-height:36px;padding:4px 11px;font-size:14px}.hero .seg button{min-height:34px;padding:3px 9px;font-size:13.5px}
+.stats{gap:16px}.stats>div{flex-direction:row;align-items:baseline;gap:5px}.stats dd{font-size:18px}.stats dt{font-size:12.5px}
+.fol{gap:6px}.fol .sg button{padding:3px 10px;min-height:32px}
+main{padding-top:12px;padding-bottom:12px;--bdw:min(600px,calc((var(--avail,700px) - var(--res,170px)) * 380 / 434))}
+#mid .bw{max-width:calc(var(--bdw) + 16px);margin:0 auto}
+.nav{margin-top:4px}.fol{margin-top:6px}.st{margin-top:8px}
+#left,#right{max-height:var(--avail,none);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#left .panel:last-child,#right .panel:last-child{margin-bottom:0}
+.mvs{max-height:max(150px,calc(var(--avail,700px) - 400px))}
+}
+@media(min-width:781px) and (max-width:1340px) and (min-height:540px){.stats{display:none}}
+@media(min-width:1181px) and (min-height:540px){main{grid-template-columns:minmax(250px,320px) minmax(340px,calc(var(--bdw) + 16px)) minmax(300px,1fr)}}
+@media(min-width:781px) and (max-width:1180px) and (min-height:540px){
+main{grid-template-columns:minmax(0,min(calc(var(--bdw) + 16px),58%)) minmax(0,1fr);grid-template-areas:"mid right" "mid left";grid-template-rows:auto minmax(0,1fr)}
+#right{max-height:calc(var(--avail,700px) * .56)}#left{max-height:calc(var(--avail,700px) * .44 - 16px)}
+.mvs{max-height:max(120px,calc(var(--avail,700px) * .44 - 90px))}
+}
 .d1{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:10px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer}
 .d1 .sw{grid-row:1/3;width:26px;height:12px}
 .d1 .who{font-size:12.5px;color:var(--mut);line-height:1.3}
@@ -197,7 +219,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px) 30px;color:var(--m
 <header class="tb"><div class="tb-in">
 <a class="brand" href="index.html#bai-1"><span class="mk" aria-hidden="true">帥</span>Cờ tướng</a>
 <div class="pick"><button class="pick-b" id="pickB" aria-haspopup="true" aria-expanded="false" aria-controls="pickM"><span class="g" id="pickG">Phân tích</span><span class="n" id="pickN">Phân tích ván cờ</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="pick-m" id="pickM" hidden><p class="pg">Nhập môn</p><a href="index.html#bai-1" data-k="bai-1"><b>1</b>Quân cờ và cách đi</a><a href="index.html#bai-2" data-k="bai-2"><b>2</b>Thói quen trước mỗi nước</a><p class="pg">Khai cuộc</p><a href="index.html#bai-3" data-k="bai-3"><b>3</b>Quá cung pháo<small>cầm Đỏ</small></a><a href="index.html#bai-4" data-k="bai-4"><b>4</b>Uyên ương pháo<small>cầm Đen</small></a><a href="index.html#bai-5" data-k="bai-5"><b>5</b>Khi Đỏ không đi pháo đầu<small>cầm Đen</small></a><p class="pg">Luyện tập</p><a href="index.html#bai-6" data-k="bai-6"><b>6</b>Bàn tập</a><a href="index.html#bai-7" data-k="bai-7"><b>7</b>Tàn cuộc</a><a href="index.html#bai-8" data-k="bai-8"><b>8</b>Ván của bạn</a><p class="pg">Phân tích</p><a href="phan-tich.html" data-k="pt" aria-current="page"><b>♟</b>Phân tích ván cờ<small>Pikafish</small></a></div></div>
+<div class="pick-m" id="pickM" hidden><p class="pg">Nhập môn</p><a href="index.html#bai-1" data-k="bai-1"><b>1</b>Quân cờ và cách đi</a><a href="index.html#bai-2" data-k="bai-2"><b>2</b>Thói quen trước mỗi nước</a><p class="pg">Khai cuộc</p><a href="index.html#bai-3" data-k="bai-3"><b>3</b>Pháo đầu<small>cầm Đỏ</small></a><a href="index.html#bai-4" data-k="bai-4"><b>4</b>Bình phong mã<small>cầm Đen</small></a><a href="index.html#bai-5" data-k="bai-5"><b>5</b>Khi Đỏ không đi pháo đầu<small>cầm Đen</small></a><p class="pg">Luyện tập</p><a href="index.html#bai-6" data-k="bai-6"><b>6</b>Bàn tập</a><a href="index.html#bai-7" data-k="bai-7"><b>7</b>Tàn cuộc</a><a href="index.html#bai-8" data-k="bai-8"><b>8</b>Ván của bạn</a><p class="pg">Phân tích</p><a href="phan-tich.html" data-k="pt" aria-current="page"><b>♟</b>Phân tích ván cờ<small>Pikafish</small></a></div></div>
 <nav class="tabs" aria-label="Mục chính"><a href="index.html#bai-1" data-t="hoc">Bài học</a><a href="index.html#bai-6" data-t="luyen">Luyện tập</a><a href="phan-tich.html" data-t="pt" aria-current="page">Phân tích ván</a></nav>
 </div></header>
 <div class="hero"><div class="hero-in">
@@ -539,7 +561,7 @@ function duo(b,red,pv){ // the best move for the side to move and the other side
  return `<div class="duo"><button class="d1${red?' r':''}" data-seq="${pv[0]}" title="Đi thử nước này">${swatch('me')}<span class="who">${me} nên đi</span><span class="mv">${esc(nm[0])}</span></button>`+
   (nm[1]?`<button class="d1${red?'':' r'}" data-seq="${pv[0]} ${pv[1]}" title="Đi thử cả hai nước">${swatch('opp')}<span class="who">${op} đáp tốt nhất</span><span class="mv">${esc(nm[1])}</span></button>`
         :`<div class="d1 none">${swatch('opp')}<span class="who">${op} đáp tốt nhất</span><span class="mv ld">…</span></div>`)+'</div>'}
-function evalHead(v){return `<div class="eh"><span class="big ${scCls(v)}">${scTxt(v)}</span><span class="w"><b>${scWord(v)}</b><small>theo phía Đỏ · đơn vị: tốt</small></span></div>`}
+function evalHead(v){const m=Math.abs(v)>=MATE;return `<div class="eh"><span class="big ${scCls(v)}">${m?scShort(v):scTxt(v)}</span><span class="w"><b>${m?scTxt(v):scWord(v)}</b><small>theo phía Đỏ${m?'':' · đơn vị: tốt'}</small></span></div>`}
 function lineRows(i,b,red,toRed,lines){ // lines: [{u, s from the side to move, pv or null while loading}]
  return '<div class="lt">Các hướng chính</div>'+lines.map(x=>{const vv=toRed(x.s);
   return `<button class="ln" data-play="${x.u}"><span class="sc ${scCls(vv)}">${scShort(vv)}</span><span class="pv">${pvHtml(i,pvNames(b,red,x.pv||[x.u],10))}${x.pv?'':'<span class="ld">…</span>'}</span></button>`}).join('')}
@@ -925,6 +947,12 @@ $('sOk').onclick=()=>{if(edCheck(ED.b,ED.red).length)return;
  if(G.moves.length&&!confirm('Phân tích thế mới? Ván đang xem sẽ được thay (link cũ vẫn mở lại được).'))return;
  G.flip=ED.flip;store.set('pt-flip',G.flip?'1':'');loadFrom(toFen(ED.b,ED.red),[]);$('dSet').close();go(0)};
 $('bSet').onclick=edOpen;
+
+/* ---------- fit the board and both side columns into one screen ---------- */
+function fitScreen(){const m=document.querySelector('main'),R=document.documentElement.style,h=id=>{const e=document.querySelector(id),c=getComputedStyle(e);return e.offsetHeight+parseFloat(c.marginTop)};
+ R.setProperty('--avail',Math.max(420,Math.floor(innerHeight-(m.getBoundingClientRect().top+scrollY)-24))+'px');
+ R.setProperty('--res',Math.ceil(h('#mid .nav')+h('#mid .fol')+Math.max(h('#st'),78)+4)+'px')}
+addEventListener('resize',fitScreen);if(window.ResizeObserver)new ResizeObserver(fitScreen).observe(document.querySelector('.hero'));fitScreen();
 
 /* ---------- events ---------- */
 $('bd').addEventListener('click',e=>{
