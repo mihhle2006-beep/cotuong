@@ -489,7 +489,7 @@ const scCls=v=>v>=50?'r':v<=-50?'b':'e';
 const redPct=v=>Math.abs(v)>=MATE?(v>0?100:0):100/(1+Math.exp(-v/250));
 const QUAL={brill:'Tuyệt diệu',best:'Tốt nhất',good:'Tốt',inacc:'Chưa chính xác',mist:'Sai',blun:'Sai nặng',unk:'Chưa có dữ liệu'};
 const QK=['brill','best','good','inacc','mist','blun'];
-let SRC=store.get('pt-src','cdb'); // 'pf' = Pikafish in this browser, 'cdb' = ChessDB
+let SRC=store.get('pt-src',/iPhone|iPad|iPod|Android|Mobile/.test(navigator.userAgent)?'cdb':'pf'); // 'pf' = Pikafish in this browser, 'cdb' = ChessDB (default on phones: no 48 MB download)
 const EV=new Map(); // fen -> Pikafish result {d, lines:[{u,s,pv,d}], nps}; scores from the side to move
 function bestOf(fen){ // best move and score from the side to move, from the chosen source (Pikafish falls back to ChessDB)
  if(SRC==='pf'){const e=EV.get(fen);if(e&&e.lines.length)return{u:e.lines[0].u,s:e.lines[0].s,src:'pf'}}
@@ -876,6 +876,11 @@ let gaRun=0;window.pageBusy=()=>!!gaRun; // the update check (end of page) waits
 async function analyseGame(){
  if(gaRun){gaRun=0;pfStop();return}
  if(SRC==='pf'&&PF.st==='ready')return analyseGamePf();
+ // ChessDB lacks most positions deep in a real game, so the whole game is scored with Pikafish whenever this browser
+ // can run it: switch to it (the page may reload once to turn it on) and start as soon as it is ready
+ if(!['nosupport','error'].includes(PF.st)){RUN=true;try{sessionStorage.setItem('pt-run','1')}catch(e){}
+  $('gaSt').textContent=SRC==='pf'?'Pikafish đang khởi động, xong sẽ chấm cả ván…':'Đang bật Pikafish để chấm cả ván (ChessDB không có đủ các thế giữa và cuối ván)…';
+  if(SRC!=='pf')setSrc('pf');return}
  const my=gaRun=Date.now(),n=G.moves.length;if(!n){$('gaSt').textContent='Chưa có nước nào để chấm.';gaRun=0;return}
  $('bGA').textContent='Dừng';$('gaBar').hidden=false;let unk=0,err=0;
  for(let i=0;i<=n&&gaRun===my;i++){
