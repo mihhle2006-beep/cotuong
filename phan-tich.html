@@ -1041,7 +1041,9 @@ $('bUndo').onclick=()=>{if(!G.moves.length)return;const x=G.moves[G.moves.length
 $('bImp').onclick=()=>{$('eImp').textContent='';$('bmS').textContent='';$('dImp').showModal();$('tImp').focus()};
 function bookmarklet(){ // runs on the game page the user has open: reads the move list shown there, opens this page with it
  const P='车車俥马馬傌相象仕士帅帥将將炮砲包兵卒',N='一二三四五六七八九1-9１-９',url=location.href.split('#')[0].split('?')[0];
- const src=`(function(){var R=/^(?:[KAEHRCPkaehrcp][1-9]|[+-][KAEHRCPkaehrcp])[+=.-][1-9]$|^[${P}前后後中][${P}${N}][进進退平][${N}]$/,o=[],w=document.createTreeWalker(document.body,4),n,t;while(n=w.nextNode()){t=n.nodeValue.trim();if(R.test(t))o.push(t)}if(!o.length){alert('Không thấy nước đi nào trên trang này. Danh sách nước đi phải đang hiện trên màn hình: kéo rộng cửa sổ hoặc thu nhỏ trang (Ctrl -), hoặc khi ván đã xong thì bấm Annotate để mở trang xem lại ván, rồi bấm lại.');return}var u='${url}#t='+encodeURIComponent(o.join(' '))+'&run=1';location.href=u})()`;
+ // Short notation in English (C2=5, +R+1) and Vietnamese (P2-5, M8.7, P5/1, Tg5-6, Xt.1) look alike; the page sorts them out.
+ // On xiangqi.com each move is a button.move, so those are read first, in order; elsewhere every text on the page is checked.
+ const src=`(function(){var R=/^(?:[+-]?[A-Za-z]|Tg)(?:[1-9]|[tsTS+=-])?[+=.\/-][1-9]$|^[${P}前后後中][${P}${N}][进進退平][${N}]$/,o=[],q=document.querySelectorAll('button.move'),i,n,t,w;for(i=0;i<q.length;i++){t=(q[i].firstElementChild||q[i]).textContent.trim();if(R.test(t))o.push(t)}if(!o.length){w=document.createTreeWalker(document.body,4);while(n=w.nextNode()){t=n.nodeValue.trim();if(R.test(t))o.push(t)}}if(!o.length){alert('Không thấy nước đi nào trên trang này. Mở trang ván (play.xiangqi.com/game/…), chọn tab Nước đi (Moves) cho danh sách nước hiện ra, rồi bấm lại. Cửa sổ hẹp thì danh sách bị ẩn: kéo rộng cửa sổ hoặc thu nhỏ trang (⌘ − hoặc Ctrl −).');return}var u='${url}#t='+encodeURIComponent(o.join(' '))+'&run=1';location.href=u})()`;
  return 'javascript:'+encodeURIComponent(src);
 }
 $('bmA').href=bookmarklet();
