@@ -1,0 +1,30 @@
+{
+ "name": "Phân tích ván cờ tướng",
+ "short_name": "Phân tích cờ",
+ "lang": "vi",
+ "start_url": "../phan-tich.html",
+ "scope": "../",
+ "display": "standalone",
+ "background_color": "#edf6f0",
+ "theme_color": "#176b42",
+ "icons": [
+  {
+   "src": "phantich-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "phantich-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "phantich-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "name": "Khóa cờ tướng",
+ "short_name": "Cờ tướng",
+ "lang": "vi",
+ "start_url": "../index.html",
+ "scope": "../",
+ "display": "standalone",
+ "background_color": "#edf6f0",
+ "theme_color": "#176b42",
+ "icons": [
+  {
+   "src": "hoc-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "hoc-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "hoc-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
