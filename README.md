@@ -1,4 +1,4 @@
-# Khóa cờ tướng: Quá cung pháo và Uyên ương pháo
+# Khóa cờ tướng: Pháo đầu và Bình phong mã
 
 Trang học cờ tướng (`index.html`) và trang phân tích ván (`phan-tich.html`), mở thẳng bằng trình duyệt.
 Bản trên mạng: https://mihhle2006-beep.github.io/cotuong/
@@ -7,12 +7,28 @@ Thanh trên cùng giống nhau ở cả hai trang: nút chọn bài bên trái (
 
 **Bài học**
 - Bài 1–2: quân cờ, thói quen trước mỗi nước.
-- Bài 3: Quá cung pháo (cầm Đỏ): bộ khung, bẫy cần tránh, cách đáp 6 kiểu đi hay gặp của Đen.
-- Bài 4: Uyên ương pháo (cầm Đen): bộ khung, bản tốt 7 cũ (lỗi cần tránh), cách chống 6 kiểu đi của Đỏ.
-- Bài 5: khi Đỏ không đi pháo đầu (cầm Đen): phi tượng, tiến tốt, khởi mã, sĩ giác pháo, quá cung pháo.
+- Bài 3: Pháo đầu (cầm Đỏ): bộ khung gặp Bình phong mã, cách đáp các kiểu chống hay gặp của Đen (Mã 2 tiến 3, Thuận pháo, Nghịch pháo, tiến tốt 7, phi tượng).
+- Bài 4: Bình phong mã (cầm Đen): bộ khung gặp xe quá hà, cách chống xe tuần hà, Ngũ thất pháo, Ngũ lục pháo, tiến tốt 3, hoành xa.
+- Bài 5: khi Đỏ không đi pháo đầu (cầm Đen): phi tượng, Tiên nhân chỉ lộ (đáp Tốt để pháo), khởi mã, sĩ giác pháo, quá cung pháo.
+
+Mỗi bài khai cuộc có **Sơ đồ nhánh**: các biến vẽ thành cây, nước chung ghi một lần, chỗ rẽ nhánh tách ra; mỗi chỗ rẽ là một nước đối thủ có thể đi, đi tiếp theo nhánh là nước tối ưu để đáp. Bấm một nước để xem thế cờ ở nước đó, bấm tên nhánh để xem cả nhánh.
+
+### Vì sao chọn Pháo đầu và Bình phong mã
+
+Pikafish chấm ở độ sâu 26 (điểm theo phía Đỏ, đơn vị tốt):
+
+| Đỏ đi nước đầu | Điểm | Đen gặp pháo đầu | Điểm |
+| --- | --- | --- | --- |
+| Pháo đầu | +0.16 | Bình phong mã (Mã 8 tiến 7) | +0.12 |
+| Tiên nhân chỉ lộ | +0.15 | Mã 2 tiến 3 | +0.21 |
+| Phi tượng | +0.06 | Nghịch pháo | +0.26 |
+| Quá cung pháo | +0.01 | Thuận pháo | +0.32 |
+| Sĩ giác pháo | +0.01 | Uyên ương pháo (sau 6 nước) | +0.48 |
+
+Gặp Tiên nhân chỉ lộ, cách đáp tốt nhất cho Đen là Tốt để pháo (+0.10), nên Bài 5 dùng nó. Theo các bài viết về lịch sử khai cuộc trên xiangqi.com, pháo đầu chiếm hơn một nửa số ván ở các giải lớn, và pháo đầu đối bình phong mã là hệ khai cuộc gặp nhiều nhất. Ở giải vô địch thế giới 2025, Lại Lý Huynh cầm Đen thắng cả hai ván gặp pháo đầu bằng bình phong mã, thắng cả hai ván gặp Tiên nhân chỉ lộ bằng Tốt để pháo. Quá cung pháo và Uyên ương pháo (hai bài cũ) đã bỏ.
 
 **Luyện tập**
-- Bài 6: bàn tập, máy đi nước đối thủ, bạn tự đi nước của mình.
+- Bài 6: bàn tập. Máy cầm quân đối thủ, ở mỗi chỗ rẽ nhánh chọn ngẫu nhiên một nước đối thủ có thể đi (nhánh bạn chưa gặp được chọn trước); bạn đáp nước tối ưu. Chế độ **Học** chỉ sẵn nước tối ưu bằng mũi tên kèm lý do, chế độ **Tự đi** để bạn tự tìm (có nút Gợi ý). Vẫn chọn được từng nhánh riêng. Nút trên đầu mỗi bài khai cuộc mở thẳng bàn tập của khai cuộc đó.
 - Bài 7: tàn cuộc, đánh với máy ngay trên trình duyệt.
 - Bài 8: xem lại 8 ván của bạn, chấm bằng máy Pikafish: tự tìm nước tốt hơn rồi so với máy.
 

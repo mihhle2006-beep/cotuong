@@ -18,41 +18,38 @@ OUT = sys.argv[3] if len(sys.argv) > 3 else 'lines_gen.json'
 TOL = 20
 
 PREF = {
-    'qc': ['h0g2', 'i0h0', 'c3c4', 'b0c2', 'd0e1', 'g3g4', 'a0a1', 'a0b0', 'g0e2', 'c0e2', 'f0e1'],
-    'uu': ['b7b8', 'b8h8', 'i9i7', 'h9g7', 'g9e7', 'c9e7', 'f9e8', 'd9e8', 'a9a8', 'g6g5'],
     'kh': ['h7e7', 'b7e7', 'h9g7', 'b9c7', 'i9h9', 'a9b9', 'g6g5', 'c6c5', 'i9i8', 'a9a8', 'g9e7', 'c9e7',
            'f9e8', 'd9e8'],
+    # Pháo đầu (you are Red): right horse, right rook, pawn 7, left horse, then the rook goes out
+    'pd': ['h0g2', 'i0h0', 'c3c4', 'b0c2', 'h0h6', 'g3g4', 'a0b0', 'b2c2', 'g0e2', 'c0e2', 'f0e1', 'd0e1'],
+    # Bình phong mã (you are Black): both horses, rook to file 8, pawns 7/3, elephant, advisor
+    'bp': ['h9g7', 'i9h9', 'b9c7', 'g6g5', 'c6c5', 'c9e7', 'g9e7', 'a9b9', 'a9a8', 'f9e8', 'd9e8'],
 }
-QC = ['h2d2']
-UU = ['h2e2', 'b9c7', 'h0g2', 'c6c5', 'i0h0', 'i9i7']
+# A line can use its own preferences instead of its lesson's (Tốt để pháo inside lesson 5)
+PREF_LINE = {
+    'kh_tn': ['c9e7', 'h9g7', 'i9h9', 'g6g5', 'f9e8', 'd9e8', 'a9a8', 'b9a7'],
+}
+BP = ['h2e2', 'h9g7', 'h0g2', 'i9h9', 'i0h0', 'b9c7']  # Pháo 2 bình 5 Mã 8 tiến 7, Mã 2 tiến 3 Xe 9 bình 8, Xe 1 bình 2 Mã 2 tiến 3
 SPEC = [
     # op, side, id, prefix, target plies
-    ('qc', 'r', 'qc_k', QC + ['h7e7'], 20),
-    ('qc', 'r', 'qc_x', QC + ['h7e7', 'b0c2', 'e7e3'], 10),
-    ('qc', 'r', 'qc_m87', QC + ['h9g7'], 18),
-    ('qc', 'r', 'qc_t7', QC + ['g6g5'], 18),
-    ('qc', 'r', 'qc_m23', QC + ['b9c7'], 18),
-    ('qc', 'r', 'qc_p25', QC + ['b7e7'], 18),
-    ('qc', 'r', 'qc_x91', QC + ['i9i8'], 18),
-    ('qc', 'r', 'qc_p24', QC + ['b7d7'], 18),
-    ('qc', 'r', 'qc_px', QC + ['h9g7', 'h0g2', 'i9h9', 'i0h0', 'h7h3'], 18),
-    ('uu', 'b', 'uu_k', UU + ['b0c2'], 20),
-    ('uu', 'b', 'u_57', UU + ['b2c2'], 20),
-    ('uu', 'b', 'u_56', UU + ['b2d2'], 20),
-    ('uu', 'b', 'u_th', UU + ['b2b4'], 20),
-    ('uu', 'b', 'u_mb', UU + ['b0a2'], 20),
-    ('uu', 'b', 'u_x4', UU + ['h0h4'], 20),
-    ('uu', 'b', 'u_x6', UU + ['h0h6'], 20),
-    ('uu', 'b', 'u_t3', UU[:4] + ['g3g4'], 18),
     ('kh', 'b', 'kh_pt', ['g0e2'], 18),
-    ('kh', 'b', 'kh_tn', ['c3c4'], 18),
+    ('kh', 'b', 'kh_tn', ['c3c4', 'b7c7'], 18),
     ('kh', 'b', 'kh_km', ['h0g2'], 18),
     ('kh', 'b', 'kh_sg', ['h2f2'], 18),
     ('kh', 'b', 'kh_qc', ['h2d2'], 18),
-    # The old tốt 7 line kept as a mistake to avoid: all moves fixed, only scored.
-    ('uu', 'b', 'uy_D', ['h2e2', 'b9c7', 'h0g2', 'g6g5', 'i0h0', 'i9i7', 'b2b4', 'i6i5', 'e3e4', 'b7b8', 'b4c4',
-                         'h9g7', 'e4e5', 'b8h8', 'e5e6', 'd9e8', 'e6d6', 'c9e7', 'h0h7', 'i7h7', 'c4c7', 'a9b9',
-                         'b0c2', 'c6c5', 'a0a1', 'b9b6', 'a1d1'], 27),
+    ('pd', 'r', 'pd_k', ['h2e2', 'h9g7'], 20),
+    ('pd', 'r', 'pd_x', ['h2e2', 'h9g7', 'e2e6', 'g7e6'], 8),
+    ('pd', 'r', 'pd_m23', ['h2e2', 'b9c7'], 18),
+    ('pd', 'r', 'pd_tp', ['h2e2', 'h7e7'], 18),
+    ('pd', 'r', 'pd_np', ['h2e2', 'b7e7'], 18),
+    ('pd', 'r', 'pd_t7', ['h2e2', 'g6g5'], 18),
+    ('pd', 'r', 'pd_pt', ['h2e2', 'c9e7'], 18),
+    ('bp', 'b', 'bp_k', BP + ['c3c4', 'g6g5', 'h0h6'], 20),
+    ('bp', 'b', 'bp_th', BP + ['c3c4', 'g6g5', 'h0h4'], 20),
+    ('bp', 'b', 'bp_57', BP + ['b2c2'], 20),
+    ('bp', 'b', 'bp_56', BP + ['b2d2'], 20),
+    ('bp', 'b', 'bp_t3', ['h2e2', 'h9g7', 'g3g4'], 18),
+    ('bp', 'b', 'bp_hx', ['h2e2', 'h9g7', 'h0g2', 'i9h9', 'i0i1'], 18),
 ]
 ONLY = set(sys.argv[4].split(',')) if len(sys.argv) > 4 else None
 if ONLY:
@@ -94,7 +91,7 @@ for op, side, lid, prefix, target in SPEC:
             u = prefix[i]
         elif mine:
             ok = [x['move'] for x in top if top[0]['score'] - x['score'] <= TOL]
-            pref = [p for p in PREF[op] if p in ok]
+            pref = [p for p in PREF_LINE.get(lid, PREF[op]) if p in ok]
             u = pref[0] if pref else top[0]['move']
         else:
             u = top[0]['move']

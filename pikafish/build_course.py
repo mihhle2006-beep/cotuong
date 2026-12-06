@@ -37,12 +37,12 @@ for lid in ORDER:
                  'mv': mv, 'notes': {str(k): t for k, t in T.get('notes', {}).items()}, 'ev': ev, 'alt': alt,
                  'final': final})
 
-# Fork ply: first move that differs from the group's main line ('Bài học' line of the same op, else ply 1).
+# Fork ply: first move that differs from the lesson's main line (the id ending in _k), else ply 1.
 for x in data:
-    if x['g'] == 'Bài học' and x['id'] in ('qc_k', 'uu_k'):
+    if x['g'] == 'Bài học' and x['id'].endswith('_k'):
         x['f'] = 1
         continue
-    main = next((y for y in data if y['op'] == x['op'] and y['id'] in ('qc_k', 'uu_k')), None)
+    main = next((y for y in data if y['op'] == x['op'] and y['id'].endswith('_k')), None)
     f = 1
     if main:
         while f <= min(len(main['mv']), len(x['mv'])) and main['mv'][f - 1][:4] == x['mv'][f - 1][:4]:
