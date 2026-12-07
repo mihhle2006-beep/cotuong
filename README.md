@@ -34,6 +34,8 @@ Gặp Tiên nhân chỉ lộ, cách đáp tốt nhất cho Đen là Tốt để 
 
 ## Trang phân tích ván (`phan-tich.html`)
 
+Trên điện thoại, đầu trang gọn lại cho bàn cờ lên cao: một hàng thẻ (Bài học, Luyện tập, Phân tích ván), một hàng nút Nhập ván, Ván mới, Lật bàn, còn Xếp thế cờ, Chép ván, Xóa nước cuối và hai nút chọn chữ trên quân, cách ghi nước nằm trong nút ⋯.
+
 Trang có hai chế độ, chuyển bằng hai nút ở đầu cột bên phải (trên điện thoại: ngay dưới bàn cờ). Hai chế độ không lặp nội dung của nhau:
 
 - **Phân tích**: xem từng thế cờ. Máy Pikafish tính thế đang hiện và chỉ nước tốt nhất: điểm thế cờ, mũi tên, thẻ "Đỏ nên đi / Đen đáp tốt nhất", 3 hướng chính, nút "Tính sâu hơn", nút › đi theo ván hay theo máy. Không có nhãn chấm nước hay lời giải thích.

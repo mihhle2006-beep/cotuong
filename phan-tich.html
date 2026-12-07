@@ -73,6 +73,33 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 .hero .hbtn{min-height:40px;padding:6px 14px;font-size:14.5px}
 .hero .seg button{min-height:37px;padding:5px 11px;font-size:14px}
 @media(max-width:720px){.hero .lead,.hero .kicker{display:none}.hero-in{padding:14px 14px 16px}}
+/* bigger screens: the tools in one group, in this order; the "⋯" button only on a phone */
+.hmore{display:contents}.hm-l,#bMore{display:none}
+#bImp{order:1}#bSet{order:2}#bNew{order:3}#bExp{order:4}#bFlip{order:5}#bUndo{order:6}.hero-act .seg,.hm-l{order:7}#bMore{order:8}
+/* a phone: tabs in one row with the mark (the lesson menu is on the lessons page), no title (the tab says it), the three
+   tools used most across the width and the rest in a menu under "⋯" */
+@media(max-width:720px){
+.tb .pick{display:none}.tb-in{flex-wrap:nowrap;padding:8px 14px;gap:10px}.tabs{flex:1;width:auto;min-width:0}
+.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero-in{padding:10px 14px}
+.hero-act{margin-top:0;flex-wrap:nowrap;position:relative;gap:6px}
+.hero-act>.hbtn{flex:1 1 auto;justify-content:center;padding:6px 8px;white-space:nowrap}
+.hero-act>#bMore{display:inline-flex;flex:0 0 46px;padding:0;color:#fff}
+#bMore svg{fill:currentColor}
+#bMore[aria-expanded=true]{background:#fff;color:var(--pri);border-color:#fff}
+.hmore{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:35;width:min(280px,calc(100vw - 28px));box-sizing:border-box;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(10,50,30,.22);padding:8px;flex-direction:column;gap:6px}
+.hmore.open{display:flex}
+.hero .hmore .hbtn.o,.hero .hmore .hbtn.o:hover{background:#fff;color:var(--pri);border-color:var(--line2);font-weight:600;justify-content:flex-start;width:100%}
+.hero .hmore .hbtn.o:active{background:var(--soft)}
+.hmore .hm-l{display:block;font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:6px 4px -2px}
+.hero .hmore .seg{display:flex;border-color:var(--line2)}
+.hero .hmore .seg button,.hero .hmore .seg button:hover{flex:1;color:var(--ink);background:#fff}
+.hero .hmore .seg button[aria-pressed=true]{background:var(--pri);color:#fff}
+}
+@media(max-width:360px){.hero-act>.hbtn{padding:6px 6px;font-size:14px}.hero-act>#bMore{flex-basis:40px}.tabs a{flex:1 1 auto;font-size:13.5px;padding:5px 6px}}
+/* a touch screen: a tapped button does not stay lit */
+@media(hover:none){.hbtn:hover{background:#fff}.hbtn.o:hover{background:transparent;border-color:rgba(255,255,255,.5)}.hero .seg button:not([aria-pressed=true]):hover{background:transparent}.tabs a:not([aria-current=page]):hover{background:none;color:#e1f5e9}.pick-b:hover{background:rgba(255,255,255,.12)}
+ #bMore[aria-expanded=true]:hover{background:#fff}}
 /* two modes: Phân tích (the engine on the position on view) and Xem lại ván (the whole game scored and explained) */
 [data-mode=pt] .rv-only,[data-mode=rv] .pt-only{display:none!important}
 .mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:0 0 12px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
@@ -254,8 +281,9 @@ footer{max-width:1500px;margin:0 auto;padding:0 max(3vw,14px) 30px;color:var(--m
 <div class="hero"><div class="hero-in">
 <div class="hero-tx"><h1>Phân tích ván cờ</h1>
 <p class="lead"><b>Phân tích</b>: đi từng nước hoặc xếp một thế, máy chỉ nước tốt nhất. <b>Xem lại ván</b>: máy chấm cả ván và giải thích nước nào hay, nước nào hỏng.</p>
-<div class="hero-act" role="toolbar" aria-label="Công cụ"><button class="hbtn" id="bImp">Nhập ván</button><button class="hbtn o" id="bSet">Xếp thế cờ</button><button class="hbtn o" id="bNew">Ván mới</button><button class="hbtn o" id="bExp">Chép ván</button><button class="hbtn o" id="bFlip">Lật bàn</button><button class="hbtn o" id="bUndo">Xóa nước cuối</button>
-<span class="seg" role="group" aria-label="Chữ trên quân"><button id="lh" aria-pressed="true">Chữ Hán</button><button id="lv" aria-pressed="false">Chữ Việt</button></span><span class="seg" role="group" aria-label="Kiểu ghi nước"><button id="nv" aria-pressed="true">Pháo 2 bình 5</button><button id="nw" aria-pressed="false">C2=5</button></span></div></div>
+<div class="hero-act" role="toolbar" aria-label="Công cụ"><button class="hbtn" id="bImp">Nhập ván</button><button class="hbtn o" id="bNew">Ván mới</button><button class="hbtn o" id="bFlip">Lật bàn</button>
+<div class="hmore" id="hMore"><button class="hbtn o" id="bSet">Xếp thế cờ</button><button class="hbtn o" id="bExp">Chép ván</button><button class="hbtn o" id="bUndo">Xóa nước cuối</button>
+<span class="hm-l" aria-hidden="true">Chữ trên quân</span><span class="seg" role="group" aria-label="Chữ trên quân"><button id="lh" aria-pressed="true">Chữ Hán</button><button id="lv" aria-pressed="false">Chữ Việt</button></span><span class="hm-l" aria-hidden="true">Cách ghi nước</span><span class="seg" role="group" aria-label="Kiểu ghi nước"><button id="nv" aria-pressed="true">Pháo 2 bình 5</button><button id="nw" aria-pressed="false">C2=5</button></span></div><button class="hbtn o" id="bMore" aria-expanded="false" aria-controls="hMore" aria-label="Thêm công cụ" title="Thêm công cụ"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.9"/><circle cx="10" cy="10" r="1.9"/><circle cx="16" cy="10" r="1.9"/></svg></button></div></div>
 </div></div>
 
 <main>
@@ -1212,6 +1240,12 @@ addEventListener('focus',()=>{if(away&&Date.now()-away>1500&&!document.querySele
 $('tImp').addEventListener('paste',()=>setTimeout(()=>{const v=$('tImp').value,r=parseGame(v);if(r.moves.length>=2&&!r.err){toRv();RUN=true;doImport()}else if(r.moves.length<2&&!/https?:\/\//i.test(v)&&!parseFen(v))$('eImp').innerHTML=NOGAME(v)},0));
 $('tImp').addEventListener('input',()=>{if(/xiangqi\.com\/(game|review)/i.test($('tImp').value)){$('eImp').textContent=LINKMSG;flashXq()}else $('eImp').textContent=''}); // an old message goes once the text changes
 $('cImp').onclick=()=>$('dImp').close();$('oImp').onclick=doImport;
+(()=>{const b=$('bMore'),m=$('hMore'),set=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o)}; // "⋯" on a phone
+ b.addEventListener('click',e=>{e.stopPropagation();set(!m.classList.contains('open'))});
+ m.addEventListener('click',e=>{if(e.target.closest('.hbtn'))set(false)}); // a tool closes it; the two switches leave it open so you see them change
+ document.addEventListener('click',e=>{if(m.classList.contains('open')&&!e.target.closest('#hMore,#bMore'))set(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
+ addEventListener('resize',()=>{if(innerWidth>720)set(false)})})();
 $('bExp').onclick=()=>{$('tExp').value=exportText();$('eExp').textContent='';$('dExp').showModal()};
 $('cExp').onclick=()=>$('dExp').close();
 $('oExp').onclick=async()=>{try{await navigator.clipboard.writeText($('tExp').value);$('eExp').textContent='Đã chép.'}catch(e){$('tExp').select();$('eExp').textContent='Trình duyệt không cho chép tự động: chữ đã được chọn sẵn, bấm Ctrl+C (hoặc giữ tay để chép trên điện thoại).'}};
