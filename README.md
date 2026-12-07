@@ -3,7 +3,7 @@
 Trang học cờ tướng (`index.html`) và trang phân tích ván (`phan-tich.html`), mở thẳng bằng trình duyệt.
 Bản trên mạng: https://mihhle2006-beep.github.io/cotuong/
 
-Thanh trên cùng giống nhau ở cả hai trang: nút chọn bài bên trái (mở danh sách các bài theo nhóm), ba mục bên phải (**Bài học**, **Luyện tập**, **Phân tích ván**). Mỗi bài là một trang riêng, có khung tiêu đề xanh với số liệu của bài (số biến, số bài đã tập xong…) và nút sang bài trước, bài sau. Đường link giữ đúng bài đang xem (`#bai-3`).
+Thanh trên cùng có nút chọn bài bên trái (mở danh sách các bài theo nhóm), ba mục bên phải (**Bài học**, **Luyện tập**, **Phân tích ván**). Trên điện thoại, trang phân tích chỉ giữ ba mục (nút chọn bài nằm ở trang bài học). Ở trang bài học trên điện thoại, đầu trang gọn lại để vào bài ngay màn hình đầu: tên bài đã có ở nút chọn bài nên không nhắc lại, lời dẫn hiện hai dòng kèm **Xem thêm**, nút sang bài sau ghi ngắn (Bài 2 ›, Tập với máy ›) và các con số nằm trên một dòng. Mỗi bài là một trang riêng, có khung tiêu đề xanh với số liệu của bài (số biến, số bài đã tập xong…) và nút sang bài trước, bài sau. Đường link giữ đúng bài đang xem (`#bai-3`).
 
 **Bài học**
 - Bài 1–2: quân cờ, thói quen trước mỗi nước.

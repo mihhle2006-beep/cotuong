@@ -136,6 +136,28 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 @media(max-width:430px){.pick-b .g{display:none}.brand{font-size:0;gap:0}}
 .hero{padding:0 max(5vw,16px)}.hero-in{max-width:1180px;padding:clamp(20px,2.8vw,34px) 0}
 .lesson[hidden]{display:none}.lesson .head{display:none}
+/* a phone: the top stays short so the lesson starts on the first screen. The lesson menu above already names the lesson,
+   so the title is for screen readers only; the opening text shows two lines and "Xem thêm" opens the rest */
+.hero-more{display:none}
+@media(max-width:720px){
+.tb-in{padding:8px 14px;gap:8px 10px}.pick-b{min-height:36px;padding:5px 14px}
+.hero-in{padding:12px 0 14px;gap:8px}
+.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero .kicker{font-size:13.5px;margin:0 0 3px}
+.hero .lead{font-size:14.5px;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.hero.open .lead{display:block;-webkit-line-clamp:unset;line-clamp:none}
+.hero-more{display:inline-block;background:none;border:0;padding:2px 0;margin:2px 0 0;color:#fff;font:inherit;font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.hero-more[hidden]{display:none}
+.hero-act{margin-top:10px;gap:8px}
+.hero .hbtn{min-height:36px;padding:5px 12px;font-size:14px}
+.hero .seg button{min-height:34px;padding:4px 10px;font-size:13.5px}
+.hbtn .lg{display:none}
+.stats{gap:4px 16px;width:100%}
+.stats>div{flex-direction:row;align-items:baseline;gap:5px}
+.stats dd{font-size:15.5px}.stats dt{font-size:13.5px}
+}
+/* a touch screen: a tapped button does not stay lit */
+@media(hover:none){.hbtn:hover{background:#fff}.hbtn.o:hover{background:transparent;border-color:rgba(255,255,255,.5)}.hero .seg button:not([aria-pressed=true]):hover{background:transparent}.tabs a:not([aria-current=page]):hover{background:none;color:#e1f5e9}.pick-b:hover{background:rgba(255,255,255,.12)}}
 .lesson.band{padding-top:clamp(20px,2.6vw,32px)}.lesson .head+*{margin-top:0}
 .pn{display:flex;justify-content:space-between;gap:10px;margin-top:32px;border-top:1px solid var(--line);padding-top:18px;flex-wrap:wrap}
 .pn a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:min(240px,100%);font-weight:600}
@@ -153,7 +175,7 @@ select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1
 <nav class="tabs" aria-label="Mục chính"><a href="#bai-1" data-t="hoc" aria-current="page">Bài học</a><a href="#bai-6" data-t="luyen">Luyện tập</a><a href="phan-tich.html" data-t="pt">Phân tích ván</a></nav>
 </div></header>
 <div class="hero"><div class="hero-in">
-<div class="hero-tx"><div id="heroH"></div>
+<div class="hero-tx"><div id="heroH"></div><button class="hero-more" id="heroM" type="button" aria-expanded="false" hidden>Xem thêm</button>
 <div class="hero-act"><a class="hbtn" id="heroB" href="#bai-2">Bài tiếp ›</a><div class="seg" id="heroL" role="group" aria-label="Chữ trên quân cờ"><button id="lh" aria-pressed="true">Chữ Hán</button><button id="lv" aria-pressed="false">Chữ Việt</button></div></div></div>
 <dl class="stats" id="heroS"></dl>
 </div></div>
@@ -595,15 +617,20 @@ function heroStats(id){
  if(id==='bai-8'){const all=GK.flatMap(g=>GAMES[g].pos),v=all.map(p=>verdict(p)[0]),ok=v.filter(x=>x==='tot').length;return[[GK.length,'Ván'],[all.length,'Thế'],[ok,'Bạn đi tốt'],[v.filter(x=>x!=='tot'&&x!=='can').length,'Cần sửa']]}
  return[];
 }
+function heroClamp(){ // "Xem thêm" only when the opening text is cut (on a phone)
+ const L=$('heroH').querySelector('.lead'),m=$('heroM'),open=document.querySelector('.hero').classList.contains('open');
+ m.hidden=!L||(!open&&L.scrollHeight<=L.clientHeight+1);m.textContent=open?'Thu gọn':'Xem thêm';m.setAttribute('aria-expanded',open)}
 function renderHero(){
  const id=CUR,k=LES.findIndex(x=>x[0]===id),[,g,nm]=LES[k],hd=$('L-'+id).querySelector('.head');
  $('heroH').innerHTML=hd.innerHTML.replace('<p class="kicker">',`<p class="kicker">${g} · `).replace('<h2>','<h1>').replace('</h2>','</h1>');
  const b=$('heroB'),nx=LES[k+1];
- if(OPS[id]){b.textContent='Tập với máy: đối thủ đi, bạn đáp ›';b.href='#bai-6';b.dataset.op=OPS[id]}
+ if(OPS[id]){b.innerHTML='Tập với máy<span class="lg">: đối thủ đi, bạn đáp</span>&nbsp;›';b.href='#bai-6';b.dataset.op=OPS[id]}
  else if(id==='bai-8'){b.textContent='Phân tích một ván mới ›';b.href='phan-tich.html';delete b.dataset.op}
- else{b.textContent=`Bài ${k+2}: ${nx[2]} ›`;b.href='#'+nx[0];delete b.dataset.op}
+ else{b.innerHTML=`Bài ${k+2}<span class="lg">: ${nx[2]}</span>&nbsp;›`;b.href='#'+nx[0];delete b.dataset.op}
+ b.setAttribute('aria-label',b.textContent.replace(/\s*›$/,''));
  $('heroL').hidden=id==='bai-2';
  $('heroS').innerHTML=heroStats(id).map(([v,l])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('');
+ document.querySelector('.hero').classList.remove('open');heroClamp();
  $('pickG').textContent=g;$('pickN').textContent=nm;
  const cur=(a,on)=>on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  document.querySelectorAll('#pickM a').forEach(a=>cur(a,a.dataset.k===id));
@@ -621,6 +648,8 @@ function route(first){
  if(id==='bai-6'&&WANT_OP){const op=WANT_OP;WANT_OP='';tstart('*'+op)}
  if(!same)window.scrollTo(0,0);
 }
+$('heroM').addEventListener('click',()=>{document.querySelector('.hero').classList.toggle('open');heroClamp()});
+addEventListener('resize',heroClamp);if(document.fonts)document.fonts.ready.then(heroClamp);
 $('heroB').addEventListener('click',e=>{const op=e.currentTarget.dataset.op;if(op)WANT_OP=op});
 addEventListener('hashchange',()=>route(false));
 route(true);
