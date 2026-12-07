@@ -1198,7 +1198,7 @@ $('bmC').onclick=async()=>{try{await navigator.clipboard.writeText(bookmarklet()
 // ⌘V outside a text box works too, so in the app on the Dock it is just: switch to the app, ⌘V
 const editable=t=>t&&t.closest&&t.closest('input,textarea,select,[contenteditable]');
 document.addEventListener('beforepaste',e=>{if(!editable(e.target))e.preventDefault()}); // Safari offers Paste outside a text box only when this is cancelled
-const NOGAME=t=>`Bộ nhớ tạm chưa có ván${t.trim()?` (chỉ có “${esc(t.trim().slice(0,30))}${t.trim().length>30?'…':''}”)`:''}. Trên trang ván xiangqi.com, bấm dấu trang <b>Gửi sang Phân tích</b>, bấm <b>Chép ván</b> trong khung hiện ra, rồi quay lại bấm <b>⌘V</b>.`;
+const NOGAME=t=>`Bộ nhớ tạm chưa có ván${t.trim()?` (chỉ có “${esc(t.trim().slice(0,30))}${t.trim().length>30?'…':''}”)`:''}. ${BMK==='macSafari'?'Trên trang ván xiangqi.com, bấm dấu trang <b>Gửi sang Phân tích</b>, bấm <b>Chép ván</b> trong khung hiện ra, rồi quay lại bấm <b>⌘V</b>.':'Mở ván trên xiangqi.com (trong trình duyệt, không phải app xiangqi) rồi bấm dấu trang <b>Gửi sang Phân tích</b>: ván tự mở ở đây.'}`;
 document.addEventListener('paste',e=>{if(editable(e.target)||document.querySelector('dialog[open]'))return;
  const t=(e.clipboardData&&e.clipboardData.getData('text'))||'',r=parseGame(t);if(r.moves.length<2||r.err){if(DOCK)dockTip(true,NOGAME(t));return}
  e.preventDefault();$('tImp').value=t;toRv();RUN=true;doImport();dockTip(false)});
